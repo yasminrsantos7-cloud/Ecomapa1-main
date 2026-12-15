@@ -1,0 +1,213 @@
+<div class="ecomapa-container">
+  <header class="navbar">
+    <div class="navbar-left">
+      <div class="logo">
+        <span class="logo-icon" aria-hidden="true">🌱</span>
+        <span class="logo-text">EcoMapa</span>
+      </div>
+    </div>
+
+    <div class="navbar-right">
+      <nav class="menu">
+        <a *ngFor="let item of menuCabecalho" [routerLink]="item.link">
+          {{ item.rotulo }}
+        </a>
+      </nav>
+
+      <button type="button" class="btn-sair" (click)="sair()" title="Sair do sistema">
+        Sair
+      </button>
+      <button
+        type="button"
+        class="theme-toggle-btn"
+        (click)="tema.alternar()"
+        [attr.aria-label]="tema.modoEscuro() ? 'Desativar modo escuro' : 'Ativar modo escuro'"
+        [title]="tema.modoEscuro() ? 'Desativar modo escuro' : 'Ativar modo escuro'"
+      >
+        <span class="material-symbols-outlined" aria-hidden="true">{{ tema.modoEscuro() ? 'bedtime_off' : 'dark_mode' }}</span>
+      </button>
+    </div>
+  </header>
+
+  <header class="header">
+    <button
+      type="button"
+      class="menu-toggle-btn"
+      aria-label="Abrir menu"
+      [attr.aria-expanded]="menuAberto"
+      (click)="alternarMenu()"
+    >
+      <span class="material-symbols-outlined" aria-hidden="true">menu</span>
+    </button>
+
+    <nav class="sidebar-nav" [class.ativo]="menuAberto">
+      <ul>
+        <li *ngFor="let item of menuItens">
+          <a [routerLink]="item.link" (click)="fecharMenu()">
+            {{ item.rotulo }}
+          </a>
+        </li>
+        <li><a routerLink="/conquistas" (click)="fecharMenu()">Conquistas</a></li>
+      </ul>
+    </nav>
+
+    <div
+      class="menu-overlay"
+      [class.ativo]="menuAberto"
+      (click)="fecharMenu()"
+    ></div>
+  </header>
+
+  <main class="main-content">
+    <section class="hero-section">
+      <h1>Pequenas atitudes,<br>um planeta mais feliz!</h1>
+      <p>Entenda os impactos do descarte e compare materiais.</p>
+
+      <div class="search-bar">
+        <input
+          type="text"
+          [(ngModel)]="termoBusca"
+          placeholder="O que você quer descartar?"
+          (keyup.enter)="buscarResiduo()"
+        >
+
+        <button *ngIf="modoDashboard" type="button" class="btn-clear" (click)="limparBusca()" title="Limpar busca">
+          Limpar
+        </button>
+
+        <button type="button" (click)="buscarResiduo()">Buscar</button>
+      </div>
+    </section>
+
+    <div class="dashboard-header" *ngIf="modoDashboard">
+      <div class="dashboard-title">
+        <span>Informações sobre: <strong>"{{ itemPesquisadoNome }}"</strong></span>
+      </div>
+      <button class="btn-reset-dashboard" (click)="limparBusca()">
+        Voltar às Categorias
+      </button>
+    </div>
+
+    <section class="categories-list-section" aria-label="Categorias e informações de descarte">
+      <div class="categories-grid category-cards-grid" *ngIf="!modoDashboard">
+        <article
+          class="category-card"
+          *ngFor="let categoria of categorias"
+          [class.comparison-selected]="estaSelecionadaParaComparar(categoria)"
+          [style.--cor-categoria]="categoria.corCategoria"
+          [style.--cor-categoria-clara]="categoria.corCategoriaClara"
+        >
+          <button
+            type="button"
+            class="category-open"
+            (click)="selecionarCategoria(categoria)"
+            [attr.aria-label]="'Ver informações sobre ' + categoria.nome"
+          >
+            <span class="icon-box">
+              <span class="material-symbols-outlined" aria-hidden="true">{{ categoria.icone }}</span>
+            </span>
+            <span class="category-name">{{ categoria.nome }}</span>
+          </button>
+
+          <button
+            type="button"
+            class="compare-toggle"
+            [class.selected]="estaSelecionadaParaComparar(categoria)"
+            [disabled]="idsComparacao.length >= 3 && !estaSelecionadaParaComparar(categoria)"
+            [attr.aria-pressed]="estaSelecionadaParaComparar(categoria)"
+            (click)="alternarComparacao(categoria)"
+          >
+            <span class="compare-check" aria-hidden="true">{{ estaSelecionadaParaComparar(categoria) ? '✓' : '+' }}</span>
+            {{ estaSelecionadaParaComparar(categoria) ? 'Selecionado' : 'Comparar' }}
+          </button>
+        </article>
+      </div>
+
+      <div class="categories-grid dashboard-cards-grid" *ngIf="modoDashboard">
+        <div
+          class="dashboard-card"
+          *ngFor="let metrica of metricasDashboard"
+        >
+          <div class="card-header">
+            <span class="metric-icon material-symbols-outlined" aria-hidden="true">{{ metrica.icone }}</span>
+            <span class="metric-title">{{ metrica.titulo }}</span>
+          </div>
+
+          <div class="metric-comparison">
+            <div class="value-box current">
+              <span class="value-label">{{ itemPesquisadoNome }}</span>
+              <span class="value-main">{{ metrica.valorPesquisado }}</span>
+            </div>
+          </div>
+
+          <p class="metric-dica">{{ metrica.dica }}</p>
+          <a
+            *ngIf="metrica.fonteUrl"
+            class="metric-source"
+            [href]="metrica.fonteUrl"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Fonte: {{ metrica.fonteNome }}
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="compare-action-bar" *ngIf="idsComparacao.length > 0" aria-live="polite">
+    <span>{{ idsComparacao.length }} de 3 materiais selecionados</span>
+    <button type="button" class="compare-action" [disabled]="idsComparacao.length < 2" (click)="abrirComparacao()">
+      Comparar ({{ idsComparacao.length }})
+    </button>
+    <button type="button" class="clear-comparison" (click)="limparComparacao()">Limpar</button>
+  </div>
+
+  <div class="comparison-layer" *ngIf="comparacaoAberta">
+    <button type="button" class="comparison-backdrop" aria-label="Fechar comparação" (click)="fecharComparacao()"></button>
+    <section
+      class="comparison-panel"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="comparison-title"
+    >
+      <header class="comparison-header">
+        <div>
+          <p class="comparison-eyebrow">Comparação de materiais</p>
+          <h2 id="comparison-title">Veja as diferenças</h2>
+        </div>
+        <button type="button" class="comparison-close" aria-label="Fechar comparação" (click)="fecharComparacao()">×</button>
+      </header>
+
+      <div class="comparison-columns">
+        <article
+          class="comparison-material"
+          *ngFor="let categoria of categoriasEmComparacao"
+          [style.--cor-categoria]="categoria.corCategoria"
+          [style.--cor-categoria-clara]="categoria.corCategoriaClara"
+        >
+          <div class="comparison-material-title">
+            <span class="material-symbols-outlined" aria-hidden="true">{{ categoria.icone }}</span>
+            <h3>{{ categoria.nome }}</h3>
+          </div>
+          <div class="comparison-metric">
+            <span>Indicador publicado</span>
+            <strong>{{ categoria.taxaReciclagem === null ? 'Sem percentual único' : categoria.taxaReciclagem.toLocaleString('pt-BR') + '%' }}</strong>
+            <small>{{ categoria.escopoIndicador }}</small>
+          </div>
+          <div class="comparison-metric">
+            <span>Observação</span>
+            <strong>{{ categoria.observacao }}</strong>
+          </div>
+          <div class="comparison-metric">
+            <span>Destino</span>
+            <strong>{{ categoria.destino }}</strong>
+          </div>
+          <a class="comparison-source" [href]="categoria.fonteUrl" target="_blank" rel="noopener noreferrer">
+            Fonte: {{ categoria.fonteNome }}
+          </a>
+        </article>
+      </div>
+    </section>
+  </div>
+</div>

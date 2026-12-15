@@ -1,0 +1,394 @@
+import { HttpClient, HttpErrorResponse } from '@angular/common/http';
+import { Component, ElementRef, HostBinding, HostListener, inject, Input, OnDestroy, OnInit, signal, ViewChild } from '@angular/core';
+import { NgTemplateOutlet } from '@angular/common';
+import { RouterLink } from '@angular/router';
+
+type MaterialResiduo = 'vidro' | 'metal' | 'outro';
+type LixeiraResiduo = 'verde' | 'amarela' | 'descarte especial';
+type ConfiancaAnalise = 'alta' | 'média' | 'baixa';
+
+interface ResultadoAnalise {
+  item: string;
+  material: MaterialResiduo;
+  lixeira: LixeiraResiduo;
+  reciclavel: boolean;
+  dica: string;
+  confianca: ConfiancaAnalise;
+}
+
+interface MensagemChat {
+  role: 'user' | 'model';
+  texto: string;
+  imagemUrl?: string;
+}
+
+@Component({
+  selector: 'app-analisar-residuo',
+  standalone: true,
+  imports: [NgTemplateOutlet, RouterLink],
+  templateUrl: './analisar-residuo.html',
+  styleUrl: './analisar-residuo.css',
+})
+export class AnalisarResiduo implements OnInit, OnDestroy {
+  private readonly http = inject(HttpClient);
+
+  private static nextInputId = 0;
+
+  @Input() popupMode = false;
+  @HostBinding('class.popup-host')
+  get isPopupHost(): boolean {
+    return this.popupMode;
+  }
+
+  readonly inputId = `foto-residuo-${AnalisarResiduo.nextInputId++}`;
+  readonly resultado = signal<ResultadoAnalise | null>(null);
+  readonly carregando = signal(false);
+  readonly erro = signal('');
+  readonly apiOnline = signal<boolean | null>(null);
+  readonly arquivoSelecionado = signal<File | null>(null);
+  readonly previaUrl = signal<string | null>(null);
+  readonly popupAberto = signal(false);
+  private readonly mensagemInicialChat: MensagemChat = {
+    role: 'model',
+    texto: 'Olá! Envie uma foto ou pergunte sobre o descarte de resíduos.',
+  };
+  readonly mensagensChat = signal<MensagemChat[]>([this.mensagemInicialChat]);
+  readonly mensagemChat = signal('');
+  readonly fotoChat = signal<File | null>(null);
+  readonly fotoChatUrl = signal<string | null>(null);
+  readonly cameraAberta = signal(false);
+
+  readonly chatFotoInputId = `chat-foto-${AnalisarResiduo.nextInputId++}`;
+  private readonly urlsChat = new Set<string>();
+  private cameraStream: MediaStream | null = null;
+  private cameraVideoElement: HTMLVideoElement | null = null;
+  private cameraRequestId = 0;
+  private chatRequestId = 0;
+
+  @ViewChild('cameraPreview')
+  set cameraPreview(element: ElementRef<HTMLVideoElement> | undefined) {
+    this.cameraVideoElement = element?.nativeElement ?? null;
+    if (this.cameraVideoElement && this.cameraStream) {
+      this.cameraVideoElement.srcObject = this.cameraStream;
+      void this.cameraVideoElement.play().catch(() => {
+        this.erro.set('Não foi possível iniciar a prévia da câmera.');
+        this.fecharCamera();
+      });
+    }
+  }
+
+  ngOnInit(): void {
+    this.verificarApi();
+  }
+
+  verificarApi(): void {
+    this.apiOnline.set(null);
+    this.http.get<{ status: string }>('http://localhost:3000/api/health').subscribe({
+      next: (resposta) => this.apiOnline.set(resposta.status === 'ok'),
+      error: () => this.apiOnline.set(false),
+    });
+  }
+
+  abrirPopup(): void {
+    this.popupAberto.set(true);
+  }
+
+  fecharPopup(): void {
+    this.chatRequestId += 1;
+    this.fecharCamera();
+    this.mensagensChat.set([this.mensagemInicialChat]);
+    this.mensagemChat.set('');
+    this.limparFotoChatPendente();
+    this.erro.set('');
+    this.carregando.set(false);
+    for (const url of this.urlsChat) {
+      URL.revokeObjectURL(url);
+    }
+    this.urlsChat.clear();
+    this.popupAberto.set(false);
+  }
+
+  @HostListener('document:keydown.escape')
+  fecharPopupComEscape(): void {
+    if (this.popupMode && this.popupAberto()) {
+      if (this.cameraAberta()) {
+        this.fecharCamera();
+      } else {
+        this.fecharPopup();
+      }
+    }
+  }
+
+  selecionar(event: Event): void {
+    const input = event.target as HTMLInputElement;
+    const arquivo = input.files?.[0];
+    input.value = '';
+    if (!arquivo) return;
+
+    this.limparPrevia();
+    this.resultado.set(null);
+    this.erro.set('');
+
+    if (!arquivo.type.startsWith('image/')) {
+      this.erro.set('Selecione um arquivo de imagem.');
+      input.value = '';
+      return;
+    }
+
+    if (arquivo.size > 7 * 1024 * 1024) {
+      this.erro.set('A imagem deve ter no máximo 7 MB.');
+      input.value = '';
+      return;
+    }
+
+    this.arquivoSelecionado.set(arquivo);
+    this.previaUrl.set(URL.createObjectURL(arquivo));
+  }
+
+  atualizarMensagemChat(event: Event): void {
+    this.mensagemChat.set((event.target as HTMLTextAreaElement).value);
+  }
+
+  selecionarFotoChat(event: Event): void {
+    const input = event.target as HTMLInputElement;
+    const arquivo = input.files?.[0];
+    input.value = '';
+    if (!arquivo) return;
+
+    if (!arquivo.type.startsWith('image/')) {
+      this.erro.set('Selecione um arquivo de imagem.');
+      input.value = '';
+      return;
+    }
+
+    if (arquivo.size > 7 * 1024 * 1024) {
+      this.erro.set('A imagem deve ter no máximo 7 MB.');
+      input.value = '';
+      return;
+    }
+
+    this.selecionarFotoChatArquivo(arquivo);
+  }
+
+  removerFotoChat(): void {
+    this.limparFotoChatPendente();
+  }
+
+  async abrirCamera(): Promise<void> {
+    this.erro.set('');
+    if (!navigator.mediaDevices?.getUserMedia) {
+      this.erro.set('A câmera não está disponível. Acesse o site por HTTPS ou localhost.');
+      return;
+    }
+
+    this.cameraAberta.set(true);
+    const requestId = ++this.cameraRequestId;
+    try {
+      const stream = await navigator.mediaDevices.getUserMedia({
+        audio: false,
+        video: { facingMode: { ideal: 'environment' } },
+      });
+      if (requestId !== this.cameraRequestId) {
+        stream.getTracks().forEach((track) => track.stop());
+        return;
+      }
+
+      this.cameraStream = stream;
+      if (this.cameraVideoElement) {
+        this.cameraVideoElement.srcObject = this.cameraStream;
+        await this.cameraVideoElement.play();
+      }
+    } catch (error) {
+      if (requestId !== this.cameraRequestId) return;
+      this.fecharCamera();
+      if (error instanceof DOMException && error.name === 'NotAllowedError') {
+        this.erro.set('Permita o acesso à câmera nas configurações do navegador e tente novamente.');
+      } else if (error instanceof DOMException && error.name === 'NotFoundError') {
+        this.erro.set('Nenhuma câmera foi encontrada neste dispositivo.');
+      } else {
+        this.erro.set('Não foi possível abrir a câmera. Verifique a conexão e a permissão do navegador.');
+      }
+    }
+  }
+
+  capturarFotoChat(): void {
+    const video = this.cameraVideoElement;
+    if (!video?.videoWidth || !video.videoHeight) {
+      this.erro.set('A câmera ainda está carregando. Tente novamente em instantes.');
+      return;
+    }
+
+    const canvas = document.createElement('canvas');
+    canvas.width = video.videoWidth;
+    canvas.height = video.videoHeight;
+    const context = canvas.getContext('2d');
+    if (!context) {
+      this.erro.set('Não foi possível capturar a foto. Tente novamente.');
+      return;
+    }
+
+    context.drawImage(video, 0, 0, canvas.width, canvas.height);
+    canvas.toBlob((blob) => {
+      if (!blob) {
+        this.erro.set('Não foi possível gerar a foto. Tente novamente.');
+        return;
+      }
+
+      const arquivo = new File([blob], `foto-residuo-${Date.now()}.jpg`, { type: 'image/jpeg' });
+      if (arquivo.size > 7 * 1024 * 1024) {
+        this.erro.set('A foto deve ter no máximo 7 MB.');
+        return;
+      }
+
+      this.selecionarFotoChatArquivo(arquivo);
+      this.fecharCamera();
+    }, 'image/jpeg', 0.9);
+  }
+
+  fecharCamera(): void {
+    this.cameraRequestId += 1;
+    this.cameraStream?.getTracks().forEach((track) => track.stop());
+    this.cameraStream = null;
+    this.cameraVideoElement?.pause();
+    if (this.cameraVideoElement) this.cameraVideoElement.srcObject = null;
+    this.cameraAberta.set(false);
+  }
+
+  enviarChatPorEnter(event: Event): void {
+    const teclado = event as KeyboardEvent;
+    if (teclado.key === 'Enter' && !teclado.shiftKey) {
+      teclado.preventDefault();
+      this.enviarMensagemChat();
+    }
+  }
+
+  enviarMensagemChat(): void {
+    const texto = this.mensagemChat().trim();
+    const foto = this.fotoChat();
+    if ((!texto && !foto) || this.carregando()) return;
+
+    const historico = this.mensagensChat();
+    const requestId = this.chatRequestId;
+    const fotoUrl = this.fotoChatUrl() ?? undefined;
+    this.mensagensChat.set([
+      ...historico,
+      { role: 'user', texto, imagemUrl: fotoUrl },
+    ]);
+
+    const formData = new FormData();
+    if (texto) formData.append('mensagem', texto);
+    if (foto) formData.append('foto', foto);
+    formData.append('historico', JSON.stringify(
+      historico.map(({ role, texto: conteudo }) => ({ role, text: conteudo })),
+    ));
+
+    this.mensagemChat.set('');
+    this.limparFotoChatPendente(false);
+    this.erro.set('');
+    this.carregando.set(true);
+
+    this.http
+      .post<{ resposta: string }>('http://localhost:3000/api/chat-residuo', formData)
+      .subscribe({
+        next: ({ resposta }) => {
+          if (requestId !== this.chatRequestId) return;
+          this.mensagensChat.update((mensagens) => [
+            ...mensagens,
+            { role: 'model', texto: resposta },
+          ]);
+          this.carregando.set(false);
+        },
+        error: (error: HttpErrorResponse) => {
+          if (requestId !== this.chatRequestId) return;
+          const mensagem = error.error?.erro;
+          this.erro.set(
+            typeof mensagem === 'string'
+              ? mensagem
+              : this.mensagemErroPorStatus(error.status),
+          );
+          this.carregando.set(false);
+        },
+      });
+  }
+
+  analisar(): void {
+    const arquivo = this.arquivoSelecionado();
+    if (!arquivo) return;
+
+    this.erro.set('');
+    this.resultado.set(null);
+
+    const formData = new FormData();
+    formData.append('foto', arquivo);
+    this.carregando.set(true);
+
+    this.http
+      .post<ResultadoAnalise>('http://localhost:3000/api/analisar-residuo', formData)
+      .subscribe({
+        next: (resultado) => {
+          this.resultado.set(resultado);
+          this.carregando.set(false);
+        },
+        error: (error: HttpErrorResponse) => {
+          const mensagem = error.error?.erro;
+          const mensagemPorStatus =
+            error.status === 0
+              ? 'API não conectada. Confira se npm run start:api está rodando na porta 3000.'
+              : error.status === 429
+                ? 'Limite de uso atingido. A quota do Gemini pode estar esgotada; aguarde o reset do limite.'
+                : error.status === 503
+              ? 'Serviço ocupado, tente novamente'
+                : error.status === 504
+                  ? 'O serviço demorou para responder. Tente novamente.'
+                  : error.status >= 500
+                    ? `Erro interno da API (HTTP ${error.status}). Confira o terminal onde ela está rodando.`
+                    : `Não foi possível analisar a foto (HTTP ${error.status}).`;
+          this.erro.set(typeof mensagem === 'string' ? mensagem : mensagemPorStatus);
+          this.carregando.set(false);
+        },
+      });
+  }
+
+  ngOnDestroy(): void {
+    this.fecharCamera();
+    this.limparPrevia();
+    for (const url of this.urlsChat) {
+      URL.revokeObjectURL(url);
+    }
+  }
+
+  private mensagemErroPorStatus(status: number): string {
+    if (status === 0) {
+      return 'API não conectada. Confira se npm run start:api está rodando na porta 3000.';
+    }
+    if (status === 429) {
+      return 'Limite de uso atingido. Aguarde a renovação da quota do Gemini.';
+    }
+    if (status === 503) return 'Serviço ocupado, tente novamente';
+    if (status === 504) return 'O serviço demorou para responder. Tente novamente.';
+    return `Não foi possível enviar a mensagem (HTTP ${status}).`;
+  }
+
+  private limparFotoChatPendente(limparUrl = true): void {
+    const url = this.fotoChatUrl();
+    if (limparUrl && url) URL.revokeObjectURL(url);
+    this.fotoChat.set(null);
+    this.fotoChatUrl.set(null);
+  }
+
+  private selecionarFotoChatArquivo(arquivo: File): void {
+    this.limparFotoChatPendente();
+    const url = URL.createObjectURL(arquivo);
+    this.urlsChat.add(url);
+    this.fotoChat.set(arquivo);
+    this.fotoChatUrl.set(url);
+    this.erro.set('');
+  }
+
+  private limparPrevia(): void {
+    const url = this.previaUrl();
+    if (url) URL.revokeObjectURL(url);
+    this.previaUrl.set(null);
+    this.arquivoSelecionado.set(null);
+  }
+}

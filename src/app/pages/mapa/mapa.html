@@ -1,0 +1,326 @@
+<div class="ecomapa-container">
+  <header class="navbar">
+    <div class="logo">
+      <span class="logo-icon" aria-hidden="true">🌱</span>
+      <span class="logo-text">EcoMapa</span>
+    </div>
+
+    <nav class="menu">
+      <a *ngFor="let item of menuCabecalho" [routerLink]="item.link">
+        {{ item.rotulo }}
+      </a>
+    </nav>
+    <button type="button" class="btn-sair" (click)="sair()" title="Sair do sistema">
+      Sair
+    </button>
+    <button
+      type="button"
+      class="theme-toggle-btn"
+      (click)="tema.alternar()"
+      [attr.aria-label]="tema.modoEscuro() ? 'Desativar modo escuro' : 'Ativar modo escuro'"
+      [title]="tema.modoEscuro() ? 'Desativar modo escuro' : 'Ativar modo escuro'"
+    >
+      <span class="material-symbols-outlined" aria-hidden="true">{{ tema.modoEscuro() ? 'bedtime_off' : 'dark_mode' }}</span>
+    </button>
+  </header>
+
+  <header class="header">
+    <button
+      type="button"
+      class="menu-toggle-btn"
+      aria-label="Abrir menu"
+      [attr.aria-expanded]="menuAberto"
+      (click)="alternarMenu()"
+    >
+      <span class="material-symbols-outlined" aria-hidden="true">menu</span>
+    </button>
+
+    <nav class="sidebar-nav" [class.ativo]="menuAberto" aria-label="Menu principal">
+      <ul>
+        <li *ngFor="let item of menuItens">
+          <a
+            [routerLink]="item.link"
+            routerLinkActive="atual"
+            (click)="fecharMenu()"
+          >
+            {{ item.rotulo }}
+          </a>
+        </li>
+      </ul>
+    </nav>
+
+    <div
+      class="menu-overlay"
+      [class.ativo]="menuAberto"
+      (click)="fecharMenu()"
+    ></div>
+  </header>
+
+  <div class="mapa-container">
+    <header class="header-mapa">
+      <h1>Pontos de Coleta</h1>
+      <p>Encontre o local mais próximo para descartar seus resíduos corretamente.</p>
+
+      <div class="busca-box">
+        <span class="material-symbols-outlined busca-lupa" aria-hidden="true">search</span>
+        <input
+          aria-label="Buscar por bairro, endereço ou nome do ecoponto"
+          type="text"
+          placeholder="Buscar por bairro, endereço ou nome do ecoponto..."
+          [value]="termoBusca()"
+          (input)="atualizarBusca($event)"
+        />
+        <button
+          type="button"
+          class="icone-busca"
+          aria-label="Pesquisar este endereço no Google Maps"
+          title="Pesquisar no Google Maps"
+          (click)="pesquisarNoGoogleMaps()"
+        >
+          <span class="material-symbols-outlined" aria-hidden="true">search</span>
+        </button>
+        <button
+          type="button"
+          class="localizacao-busca"
+          aria-label="Usar minha localização"
+          title="Usar minha localização"
+          (click)="usarMinhaLocalizacao()"
+        >
+          <span class="material-symbols-outlined" aria-hidden="true">my_location</span>
+        </button>
+      </div>
+      <p class="localizacao-feedback" role="status" aria-live="polite">{{ mensagemLocalizacao() }}</p>
+
+      <div class="chips-filtros">
+        @for (cat of categorias(); track cat.id) {
+          <button
+            type="button"
+            class="chip-item"
+            [class.ativo]="categoriasFiltro().includes(cat.id) || (!categoriasFiltro().length && cat.id === categoriaFiltro())"
+            [attr.aria-pressed]="categoriasFiltro().includes(cat.id) || (!categoriasFiltro().length && cat.id === categoriaFiltro())"
+            [style.--cor-categoria]="corCategoria(cat.id)"
+            [style.--cor-categoria-clara]="corCategoriaClara(cat.id)"
+            (click)="filtrarPorCategoria(cat.id)"
+          >
+            <span
+              class="chip-icone"
+              [class.plastico]="cat.id === 'plasticos'"
+              [class.papel]="cat.id === 'papel'"
+              [class.vidro]="cat.id === 'vidro'"
+              [class.metal]="cat.id === 'metais'"
+              [class.eletronico]="cat.id === 'eletronicos'"
+              [class.pilhas]="cat.id === 'pilhas'"
+              [class.medicamento]="cat.id === 'medicamentos'"
+            >
+              @if (cat.icone === 'water_bottle_large' || cat.icone === 'description' || cat.icone === 'glass_cup' || cat.icone === 'home_improvement_and_tools' || cat.icone === 'devices_other' || cat.icone === 'battery_profile' || cat.icone === 'medication_liquid') {
+                <span
+                  class="material-symbols-outlined"
+                  [class.icone-metal]="cat.id === 'metais'"
+                  [class.icone-eletronico]="cat.id === 'eletronicos'"
+                  [class.icone-pilhas]="cat.id === 'pilhas'"
+                  [class.icone-medicamento-symbol]="cat.id === 'medicamentos'"
+                >{{ cat.icone }}</span>
+              } @else {
+                {{ cat.icone }}
+              }
+            </span>
+            <span class="chip-nome">{{ cat.nome }}</span>
+          </button>
+        }
+        <button
+          type="button"
+          class="limpar-filtros"
+          *ngIf="categoriasFiltro().length || termoBusca()"
+          (click)="limparFiltros()"
+        >
+          Limpar filtros
+        </button>
+      </div>
+    </header>
+
+    <main class="conteudo-mapa" [class.lista-recolhida]="listaRecolhida()">
+      <section class="lista-pontos" aria-label="Pontos de coleta próximos">
+        @if (categoriasFiltro().length || categoriaFiltro()) {
+          <div class="lista-toolbar">
+            <div class="resultado-count">
+              <strong>{{ pontosFiltrados().length }} pontos perto de você</strong>
+            </div>
+            <label class="ordenacao-pontos">
+              <span>Ordenar:</span>
+              <select [value]="ordemPontos()" (change)="atualizarOrdem($event)">
+                <option value="proximos">Mais próximo</option>
+                <option value="abertos">Aberto agora</option>
+              </select>
+            </label>
+          </div>
+
+          <button type="button" class="recolher-lista" (click)="alternarListaMobile()">
+            {{ listaRecolhida() ? 'Expandir lista' : 'Recolher lista' }}
+          </button>
+
+          <div class="cards-scroll">
+            @for (ponto of pontosFiltrados(); track ponto.id) {
+              <article
+                class="card-ponto"
+                [id]="'ponto-' + ponto.id"
+                [class.selecionado]="ponto.id === pontoSelecionado()?.id"
+                [class.pin-em-hover]="ponto.id === pontoEmHover()"
+                [style.--cor-categoria]="corCategoria(ponto.categoriasAceitas[0])"
+                [style.--cor-categoria-clara]="corCategoriaClara(ponto.categoriasAceitas[0])"
+                (mouseenter)="pontoEmHover.set(ponto.id)"
+                (mouseleave)="pontoEmHover.set(null)"
+                (click)="selecionarPonto(ponto)"
+              >
+              <div class="card-header">
+                <span class="categoria-avatar" aria-hidden="true">
+                  <span class="material-symbols-outlined">{{ categoriaDoPonto(ponto)?.icone ?? 'location_on' }}</span>
+                </span>
+                <div class="card-titulo">
+                  <h3>{{ ponto.nome }}</h3>
+                  <span class="status-badge" [class.aberto]="ponto.status.includes('Aberto')">
+                    <span class="status-dot"></span>
+                    {{ ponto.status }}
+                  </span>
+                </div>
+                <span class="distancia">{{ ponto.distanciaKm | number:'1.1-1' }} km</span>
+              </div>
+
+              <div class="status-info">
+                <span class="horario-curto">{{ textoHorarioStatus(ponto) }}</span>
+                <span class="avaliacao"><span aria-hidden="true">★</span> {{ ponto.avaliacao }}</span>
+              </div>
+
+              <p class="endereco">
+                <span class="material-symbols-outlined" aria-hidden="true">location_on</span>
+                <span>{{ ponto.endereco }}</span>
+              </p>
+
+              <div class="tags-residuos">
+                @for (catId of ponto.categoriasAceitas; track catId) {
+                  <span
+                    class="tag-item"
+                    [style.--cor-categoria]="corCategoria(catId)"
+                    [style.--cor-categoria-clara]="corCategoriaClara(catId)"
+                  >{{ nomeCategoria(catId) }}</span>
+                }
+              </div>
+
+              <button
+                type="button"
+                class="btn-rota"
+                (click)="tracarRota(ponto); $event.stopPropagation()"
+              >
+                <span class="material-symbols-outlined" aria-hidden="true">directions</span>
+                Como chegar
+              </button>
+              </article>
+            } @empty {
+              <div class="empty-points">
+                <span class="material-symbols-outlined" aria-hidden="true">location_off</span>
+                <p>Nenhum ponto encontrado. Tente outra categoria ou bairro.</p>
+              </div>
+            }
+          </div>
+        } @else {
+          <div class="empty-points empty-selection">
+            <span class="material-symbols-outlined" aria-hidden="true">recycling</span>
+            <p>Escolha um tipo de resíduo acima para ver os pontos de coleta e seus endereços.</p>
+          </div>
+        }
+      </section>
+
+      <section class="visualizacao-mapa" aria-label="Mapa ilustrativo dos pontos de coleta">
+        <div class="mapa-mock">
+          <div class="mapa-canvas" [style.transform]="'scale(' + zoomMapa() + ')'">
+          @for (marcador of marcadoresMapa(); track marcador.id) {
+            @let ponto = marcador.pontos[0];
+            <div
+              class="pin-mapa"
+              [class.pin-ativo]="marcadorSelecionado(marcador)"
+              [class.pin-hover]="marcadorEmHover(marcador)"
+              [class.pin-cluster]="marcador.pontos.length > 1"
+              [style.--cor-categoria]="corCategoria(marcador.categoriaId)"
+              [style.left]="marcador.posicao.left"
+              [style.top]="marcador.posicao.top"
+              [attr.aria-label]="marcador.pontos.length > 1 ? marcador.pontos.length + ' pontos próximos' : ponto.nome"
+              role="button"
+              tabindex="0"
+              (click)="selecionarMarcador(marcador)"
+              (keydown.enter)="selecionarMarcador(marcador)"
+              (keydown.space)="selecionarMarcador(marcador); $event.preventDefault()"
+            >
+              @if (marcador.pontos.length > 1) {
+                <span class="pin-cluster-count">{{ marcador.pontos.length }}</span>
+              } @else {
+                <span class="material-symbols-outlined pin-icone" aria-hidden="true">{{ categoriaDoPonto(ponto)?.icone ?? 'location_on' }}</span>
+              }
+              <span class="pin-label">{{ marcador.pontos.length > 1 ? marcador.pontos.length + ' pontos próximos' : ponto.nome }}</span>
+            </div>
+          }
+
+          </div>
+
+          <div class="map-controls">
+            <button type="button" aria-label="Aumentar zoom" title="Aumentar zoom" (click)="ajustarZoom(0.1)">+</button>
+            <button type="button" aria-label="Diminuir zoom" title="Diminuir zoom" (click)="ajustarZoom(-0.1)">−</button>
+            <button type="button" aria-label="Abrir pontos próximos à minha localização" title="Pontos próximos" (click)="abrirMapaComLocaisProximos()">
+              <span class="material-symbols-outlined" aria-hidden="true">my_location</span>
+            </button>
+          </div>
+        </div>
+
+        @if (pontoSelecionado(); as selecionado) {
+          <div class="painel-detalhes" role="dialog" aria-label="Detalhes do ponto selecionado">
+            <header class="detalhes-cabecalho">
+              <div>
+                <h2>{{ selecionado.nome }}</h2>
+                <div class="detalhes-meta">
+                  <span class="avaliacao"><span aria-hidden="true">★</span> {{ selecionado.avaliacao }}</span>
+                  <span class="status-badge" [class.aberto]="selecionado.status.includes('Aberto')">
+                    <span class="status-dot"></span>{{ selecionado.status }}
+                  </span>
+                </div>
+              </div>
+              <button class="btn-fechar" type="button" aria-label="Fechar detalhes" (click)="pontoSelecionado.set(null)">
+                <span class="material-symbols-outlined" aria-hidden="true">close</span>
+              </button>
+            </header>
+            <p class="detalhe-endereco">
+              <span class="material-symbols-outlined" aria-hidden="true">location_on</span>
+              <span>{{ selecionado.endereco }}</span>
+              <button type="button" class="copiar-endereco" aria-label="Copiar endereço" title="Copiar endereço" (click)="copiarEndereco(selecionado.endereco)">
+                <span class="material-symbols-outlined" aria-hidden="true">content_copy</span>
+              </button>
+            </p>
+            <p class="detalhe-horario">
+              <span class="material-symbols-outlined" aria-hidden="true">schedule</span>
+              <span>{{ selecionado.horario }}</span>
+            </p>
+            <p class="copy-feedback" aria-live="polite">{{ mensagemCopia() }}</p>
+            <div class="detalhes-acoes">
+              <button type="button" class="btn-rota-lg" (click)="tracarRota(selecionado)">
+                <span class="material-symbols-outlined" aria-hidden="true">directions</span>
+                Traçar rota
+              </button>
+            </div>
+          </div>
+        }
+      </section>
+    </main>
+
+    <nav class="bottom-nav-mobile" aria-label="Navegação rápida">
+      <button class="nav-item" type="button" (click)="navegarPara('inicio')">
+        <span class="nav-label">Início</span>
+      </button>
+      <button class="nav-item ativo" type="button" (click)="navegarPara('mapa')">
+        <span class="nav-label">Mapa</span>
+      </button>
+      <button class="nav-item" type="button" (click)="navegarPara('guia')">
+        <span class="nav-label">Guia</span>
+      </button>
+      <button class="nav-item" type="button" (click)="navegarPara('conquistas')">
+        <span class="nav-label">Conquistas</span>
+      </button>
+    </nav>
+  </div>
+</div>

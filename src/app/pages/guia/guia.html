@@ -1,0 +1,176 @@
+<div class="ecomapa-container">
+  <header class="navbar">
+    <div class="logo">
+      <span class="logo-icon" aria-hidden="true">🌱</span>
+      <span class="logo-text">EcoMapa</span>
+    </div>
+
+    <nav class="menu" aria-label="Navegação principal">
+      <a *ngFor="let item of menuCabecalho" [routerLink]="item.link">
+        {{ item.rotulo }}
+      </a>
+    </nav>
+    <button type="button" class="btn-sair" (click)="sair()" title="Sair do sistema">
+      Sair
+    </button>
+    <button
+      type="button"
+      class="theme-toggle-btn"
+      (click)="tema.alternar()"
+      [attr.aria-label]="tema.modoEscuro() ? 'Desativar modo escuro' : 'Ativar modo escuro'"
+      [title]="tema.modoEscuro() ? 'Desativar modo escuro' : 'Ativar modo escuro'"
+    >
+      <span class="material-symbols-outlined" aria-hidden="true">{{ tema.modoEscuro() ? 'bedtime_off' : 'dark_mode' }}</span>
+    </button>
+  </header>
+
+  <header class="header">
+    <button
+      type="button"
+      class="menu-toggle-btn"
+      aria-label="Abrir menu"
+      [attr.aria-expanded]="menuAberto"
+      (click)="alternarMenu()"
+    >
+      <span class="material-symbols-outlined" aria-hidden="true">menu</span>
+    </button>
+
+    <nav class="sidebar-nav" [class.ativo]="menuAberto">
+      <ul>
+        <li *ngFor="let item of menuItens">
+          <a [routerLink]="item.link" (click)="fecharMenu()">
+            {{ item.rotulo }}
+          </a>
+        </li>
+        <li><a routerLink="/conquistas" (click)="fecharMenu()">Conquistas</a></li>
+      </ul>
+    </nav>
+
+    <div
+      class="menu-overlay"
+      [class.ativo]="menuAberto"
+      (click)="fecharMenu()"
+    ></div>
+  </header>
+
+  <main class="guia-container">
+    <section class="atalhos-section">
+      <h1 class="secao-label">Selecione o tipo de resíduo:</h1>
+      <div class="atalhos-grid">
+        @for (cat of categorias(); track cat.id) {
+          <button
+            class="card-atalho"
+            [class.plastico]="cat.id === 'plastico'"
+            [class.papel]="cat.id === 'papel'"
+            [class.vidro]="cat.id === 'vidro'"
+            [class.metal]="cat.id === 'metal'"
+            [class.eletronico]="cat.id === 'eletronico'"
+            [class.medicamento]="cat.id === 'medicamentos'"
+            [class.pilhas]="cat.id === 'pilhas'"
+            [class.ativo]="cat.id === categoriaSelecionadaId()"
+            (click)="selecionarCategoria(cat.id)"
+            type="button"
+          >
+            <span
+              class="icone"
+              [style.background-color]="cat.corFundo"
+              [class.icone-medicamento]="cat.id === 'medicamentos'"
+              [style.color]="cat.id === 'medicamentos' ? '#397c83' : ['plastico', 'papel', 'vidro', 'metal', 'eletronico', 'pilhas'].includes(cat.id) ? '#000' : null"
+            >
+              @if (cat.icone === 'water_bottle_large' || cat.icone === 'description' || cat.icone === 'glass_cup' || cat.icone === 'home_improvement_and_tools' || cat.icone === 'devices_other' || cat.icone === 'medication_liquid' || cat.icone === 'battery_profile') {
+                <span
+                  class="material-symbols-outlined"
+                  [class.icone-plastico]="cat.icone === 'water_bottle_large'"
+                  [class.icone-papel]="cat.icone === 'description'"
+                  [class.icone-vidro]="cat.icone === 'glass_cup'"
+                  [class.icone-metal]="cat.icone === 'home_improvement_and_tools'"
+                  [class.icone-eletronico]="cat.icone === 'devices_other'"
+                  [class.icone-medicamento-symbol]="cat.icone === 'medication_liquid'"
+                  [class.icone-pilhas]="cat.icone === 'battery_profile'"
+                >{{ cat.icone }}</span>
+              } @else {
+                {{ cat.icone }}
+              }
+            </span>
+            <span class="nome">{{ cat.nome }}</span>
+          </button>
+        }
+      </div>
+    </section>
+
+    <section class="passo-a-passo-section">
+      <div class="header-secao">
+        <h2>Como descartar?</h2>
+        <p>Siga o passo a passo para descartar corretamente.</p>
+      </div>
+
+      <div class="item-selecionado-badge">
+        <span>Exemplo de descarte: <strong>{{ guiaAtual().nomeItem }}</strong></span>
+      </div>
+
+      <div class="conteudo-fluxo">
+        <div
+          class="ilustracao-box"
+          [class.ilustracao-plastico]="guiaAtual().idCategoria === 'plastico'"
+          [class.ilustracao-papel]="guiaAtual().idCategoria === 'papel'"
+          [class.ilustracao-vidro]="guiaAtual().idCategoria === 'vidro'"
+          [class.ilustracao-metal]="guiaAtual().idCategoria === 'metal'"
+          [class.ilustracao-eletronico]="guiaAtual().idCategoria === 'eletronico'"
+          [class.ilustracao-medicamento]="guiaAtual().idCategoria === 'medicamentos'"
+          [class.ilustracao-pilhas]="guiaAtual().idCategoria === 'pilhas'"
+        >
+          <div class="mascote-avatar">
+            @if (guiaAtual().iconeItem === 'water_bottle_large' || guiaAtual().iconeItem === 'description' || guiaAtual().iconeItem === 'glass_cup' || guiaAtual().iconeItem === 'home_improvement_and_tools' || guiaAtual().iconeItem === 'devices_other' || guiaAtual().iconeItem === 'medication_liquid' || guiaAtual().iconeItem === 'battery_profile') {
+              <span
+                class="mascote-label material-symbols-outlined"
+                [class.icone-plastico]="guiaAtual().iconeItem === 'water_bottle_large'"
+                [class.icone-vidro]="guiaAtual().iconeItem === 'glass_cup'"
+                [class.icone-metal]="guiaAtual().iconeItem === 'home_improvement_and_tools'"
+                [class.icone-eletronico]="guiaAtual().iconeItem === 'devices_other'"
+                [class.icone-medicamento]="guiaAtual().iconeItem === 'medication_liquid'"
+                [class.icone-pilhas]="guiaAtual().iconeItem === 'battery_profile'"
+              >{{ guiaAtual().iconeItem }}</span>
+            } @else {
+              <span class="mascote-label">{{ guiaAtual().nomeItem }}</span>
+            }
+          </div>
+        </div>
+
+        <div class="timeline-etapas">
+          @for (etapa of guiaAtual().etapas; track etapa.numero) {
+            <div class="etapa-item">
+              <div class="etapa-info">
+                <h3>{{ etapa.titulo }}</h3>
+                <p>{{ etapa.descricao }}</p>
+              </div>
+            </div>
+          }
+        </div>
+      </div>
+    </section>
+
+    <section class="curiosidade-section">
+      <div class="card-curiosidade">
+        <div class="curiosidade-conteudo">
+          <h2>{{ guiaAtual().curiosidade.titulo }}</h2>
+          <p>{{ guiaAtual().curiosidade.texto }}</p>
+          <button class="btn-cta" type="button" (click)="navegarParaMapa()">
+            Encontrar ponto para este item
+          </button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <nav class="bottom-nav-mobile" aria-label="Navegação rápida">
+    <a class="nav-item ativo" routerLink="/guia">
+      <span class="nav-label">Guia</span>
+    </a>
+    <a class="nav-item" routerLink="/mapa">
+      <span class="nav-label">Mapa</span>
+    </a>
+    <a class="nav-item" routerLink="/conquistas">
+      <span class="nav-label">Conquistas</span>
+    </a>
+  </nav>
+</div>

@@ -1,0 +1,129 @@
+<div class="ecomapa-container">
+  <header class="navbar">
+    <div class="logo">
+      <span class="logo-icon">🌱</span>
+      <span class="logo-text">EcoMapa</span>
+    </div>
+
+    <nav class="menu" aria-label="Navegação principal">
+      <a *ngFor="let item of menuCabecalho" [routerLink]="item.link">
+        {{ item.rotulo }}
+      </a>
+    </nav>
+  </header>
+
+ 
+<main class="login-main">
+  <section class="login-container" aria-labelledby="cadastro-title">
+    <div class="login-form-container">
+      <div class="brand-logo" aria-hidden="true">🌱</div>
+      <span class="brand-name">EcoMapa</span>
+
+      <h1 id="cadastro-title">Criar Conta</h1>
+      <p class="login-subtitle">Junte-se a nós e comece a pontuar!</p>
+
+      <form class="login-form" (submit)="cadastrarUsuario($event)">
+     
+        <div class="form-field">
+          <label for="nome">Nome Completo</label>
+          <div class="input-icon-wrapper">
+            <span class="icon material-symbols-outlined" aria-hidden="true">person</span>
+            <input
+              id="nome"
+              name="nome"
+              type="text"
+              placeholder="Digite seu nome completo"
+              [(ngModel)]="nome"
+              required
+            >
+          </div>
+        </div>
+
+     
+        <div class="form-field">
+          <label for="email">E-mail</label>
+          <div class="input-icon-wrapper">
+            <span class="icon material-symbols-outlined" aria-hidden="true">mail</span>
+            <input
+              id="email"
+              name="email"
+              type="email"
+              placeholder="Digite seu e-mail"
+              [(ngModel)]="email"
+              autocomplete="email"
+              required
+            >
+          </div>
+        </div>
+
+
+        <div class="form-field">
+          <label for="senha">Senha</label>
+          <div class="input-icon-wrapper">
+            <span class="icon material-symbols-outlined" aria-hidden="true">password</span>
+            <input
+              id="senha"
+              name="senha"
+              type="password"
+              placeholder="Senha (mínimo 6 dígitos)"
+              [(ngModel)]="senha"
+              minlength="6"
+              required
+            >
+          </div>
+        </div>
+
+     
+        <div class="form-field">
+          <label for="confirmarSenha">Confirmar Senha</label>
+          <div class="input-icon-wrapper">
+            <span class="icon material-symbols-outlined" aria-hidden="true">password</span>
+            <input
+              id="confirmarSenha"
+              name="confirmarSenha"
+              type="password"
+              placeholder="Repita a senha"
+              [(ngModel)]="confirmarSenha"
+              minlength="6"
+              required
+            >
+          </div>
+        </div>
+
+      
+        <label class="lgpd-container" for="aceitouTermos">
+          <input 
+            type="checkbox" 
+            id="aceitouTermos" 
+            name="aceitouTermos" 
+            [(ngModel)]="aceitouTermos"
+            required
+          >
+          <span>
+            Li e concordo com os 
+            <a href="https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2018/lei/l13709.htm" target="_blank" rel="noopener noreferrer">Termos de Uso</a> e 
+            <a href="https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2018/lei/l13709.htm" target="_blank" rel="noopener noreferrer">Política de Privacidade (LGPD)</a>
+          </span>
+        </label>
+
+       
+        @if (mensagemErro) {
+          <p class="login-error" role="alert">{{ mensagemErro }}</p>
+        }
+        @if (mensagemSucesso) {
+          <p class="login-success" role="status">{{ mensagemSucesso }}</p>
+        }
+
+        <button type="submit" class="btn-submit" [disabled]="carregando || !aceitouTermos">
+          {{ carregando ? 'Cadastrando...' : 'Finalizar Cadastro' }}
+        </button>
+
+        
+        <div class="signup-prompt">
+          <p>Já possui uma conta?</p>
+          <a routerLink="/login" class="btn-signup">Fazer Login</a>
+        </div>
+      </form>
+    </div>
+  </section>
+</main>

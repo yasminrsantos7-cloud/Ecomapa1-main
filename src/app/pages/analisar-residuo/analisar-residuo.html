@@ -1,0 +1,220 @@
+@if (popupMode) {
+  <button
+    class="botao-identificar"
+    type="button"
+    (click)="abrirPopup()"
+    aria-label="Abrir chat de identificação de resíduos"
+    title="Identificar resíduos"
+    aria-haspopup="dialog"
+    [attr.aria-expanded]="popupAberto()"
+  >
+    <span class="material-symbols-outlined" aria-hidden="true">local_florist</span>
+  </button>
+
+  @if (popupAberto()) {
+    <div class="popup-backdrop" (click)="fecharPopup()">
+      <section
+        class="popup-dialog"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="titulo-identificacao-popup"
+        (click)="$event.stopPropagation()"
+      >
+        <button
+          class="botao-fechar-popup"
+          type="button"
+          (click)="fecharPopup()"
+          aria-label="Fechar identificação de resíduo"
+        >
+          <span aria-hidden="true">&times;</span>
+        </button>
+        <header class="chat-header">
+          <span class="material-symbols-outlined" aria-hidden="true">local_florist</span>
+          <div>
+            <h1 id="titulo-identificacao-popup">Ecomi</h1>
+            <p [class.api-online]="apiOnline() === true" [class.api-offline]="apiOnline() === false">
+              @if (apiOnline() === true) {
+                Assistente online
+              } @else if (apiOnline() === false) {
+                API desconectada
+              } @else {
+                Conectando...
+              }
+            </p>
+          </div>
+        </header>
+
+        <section class="chat-mensagens" aria-label="Conversa com o assistente" aria-live="polite">
+          @for (mensagem of mensagensChat(); track $index) {
+            <article class="mensagem-chat" [class.mensagem-usuario]="mensagem.role === 'user'">
+              @if (mensagem.imagemUrl) {
+                <img class="imagem-mensagem" [src]="mensagem.imagemUrl" alt="Foto enviada na conversa" />
+              }
+              @if (mensagem.texto) {
+                <p>{{ mensagem.texto }}</p>
+              }
+            </article>
+          }
+          @if (carregando()) {
+            <p class="chat-digitando" role="status">Analisando sua mensagem...</p>
+          }
+        </section>
+
+        @if (erro()) {
+          <p class="erro erro-chat" role="alert">{{ erro() }}</p>
+        }
+
+        <form class="chat-compositor" (submit)="$event.preventDefault(); enviarMensagemChat()">
+          @if (fotoChatUrl(); as url) {
+            <div class="anexo-pendente">
+              <img [src]="url" alt="Foto selecionada para envio" />
+              <button
+                type="button"
+                (click)="removerFotoChat()"
+                aria-label="Remover foto anexada"
+              >&times;</button>
+            </div>
+          }
+          <div class="chat-barra">
+            <input
+              [id]="chatFotoInputId"
+              class="input-anexo"
+              type="file"
+              accept="image/*"
+              (change)="selecionarFotoChat($event)"
+              [disabled]="carregando()"
+            />
+            <label class="acao-chat" [attr.for]="chatFotoInputId" aria-label="Anexar imagem" title="Anexar imagem">
+              <span class="material-symbols-outlined" aria-hidden="true">add_photo_alternate</span>
+            </label>
+            <button
+              class="acao-chat"
+              type="button"
+              (click)="abrirCamera()"
+              aria-label="Abrir webcam"
+              title="Abrir webcam"
+              [disabled]="carregando()"
+            >
+              <span class="material-symbols-outlined" aria-hidden="true">photo_camera</span>
+            </button>
+            <textarea
+              [value]="mensagemChat()"
+              (input)="atualizarMensagemChat($event)"
+              (keydown)="enviarChatPorEnter($event)"
+              placeholder="Pergunte sobre o descarte de resíduos..."
+              aria-label="Mensagem para o assistente"
+              rows="1"
+              maxlength="1000"
+              [disabled]="carregando()"
+            ></textarea>
+            <button
+              class="acao-enviar"
+              type="submit"
+              aria-label="Enviar mensagem"
+              [disabled]="carregando() || (!mensagemChat().trim() && !fotoChat())"
+            >
+              <span class="material-symbols-outlined" aria-hidden="true">send</span>
+            </button>
+          </div>
+          <small>Assistente para descarte de resíduos.</small>
+        </form>
+
+        @if (cameraAberta()) {
+          <div class="camera-overlay" role="dialog" aria-modal="true" aria-label="Capturar foto">
+            <video #cameraPreview class="camera-preview" autoplay muted playsinline></video>
+            <div class="camera-controles">
+              <button class="camera-cancelar" type="button" (click)="fecharCamera()">Cancelar</button>
+              <button class="camera-capturar" type="button" (click)="capturarFotoChat()">
+                <span class="material-symbols-outlined" aria-hidden="true">photo_camera</span>
+                Capturar foto
+              </button>
+            </div>
+          </div>
+        }
+      </section>
+    </div>
+  }
+} @else {
+  <ng-container [ngTemplateOutlet]="conteudoAnalise"></ng-container>
+}
+
+<ng-template #conteudoAnalise>
+<main class="analisar-container" [class.conteudo-popup]="popupMode">
+  @if (!popupMode) {
+    <a class="voltar" routerLink="/guia">Voltar ao guia</a>
+  }
+  <section class="analisar-card">
+    <span class="icone material-symbols-outlined" aria-hidden="true">photo_camera</span>
+    <h1 [id]="popupMode ? 'titulo-identificacao-popup' : null">Identifique vidro ou metal</h1>
+    <p>Envie uma foto de uma garrafa, pote ou embalagem metálica reciclável.</p>
+    <p class="estado-api" [class.api-online]="apiOnline() === true" [class.api-offline]="apiOnline() === false" role="status">
+      @if (apiOnline() === true) {
+        API conectada
+      } @else if (apiOnline() === false) {
+        API desconectada — inicie com <code>npm run start:api</code>
+        <button class="btn-verificar" type="button" (click)="verificarApi()">Verificar novamente</button>
+      } @else {
+        Verificando conexão com a API...
+      }
+    </p>
+
+    <input
+      [id]="inputId"
+      type="file"
+      accept="image/*"
+      capture="environment"
+      (change)="selecionar($event)"
+      [disabled]="carregando()"
+    />
+    <label class="seletor-foto" [attr.for]="inputId">
+      {{ arquivoSelecionado() ? 'Escolher outra foto' : 'Escolher ou tirar uma foto' }}
+    </label>
+
+    @if (previaUrl(); as url) {
+      <figure class="previa">
+        <img [src]="url" alt="Pré-visualização do resíduo selecionado" />
+        <figcaption>Confira a foto antes de enviar para análise.</figcaption>
+      </figure>
+
+      <button
+        class="btn-analisar"
+        type="button"
+        (click)="analisar()"
+        [disabled]="carregando()"
+      >
+        {{ carregando() ? 'Analisando...' : 'Analisar foto' }}
+      </button>
+    }
+
+    @if (carregando()) {
+      <p class="estado" role="status">Analisando a imagem...</p>
+    }
+
+    @if (erro()) {
+      <p class="erro" role="alert">{{ erro() }}</p>
+    }
+
+    @if (resultado(); as r) {
+      <section
+        class="resultado"
+        [class.resultado-vidro]="r.lixeira === 'verde'"
+        [class.resultado-metal]="r.lixeira === 'amarela'"
+        [class.resultado-especial]="r.lixeira === 'descarte especial'"
+        aria-live="polite"
+      >
+        <h2>{{ r.item }}</h2>
+        <p><strong>Material:</strong> {{ r.material }}</p>
+        <p><strong>Lixeira:</strong> <span class="lixeira">{{ r.lixeira }}</span></p>
+        <p><strong>Reciclável:</strong> {{ r.reciclavel ? 'Sim' : 'Não' }}</p>
+        <p><strong>Dica:</strong> {{ r.dica }}</p>
+        <p><strong>Confiança:</strong> {{ r.confianca }}</p>
+        @if (r.confianca === 'baixa') {
+          <p class="aviso-confianca" role="status">
+            Não tenho certeza, tente outra foto com mais luz
+          </p>
+        }
+      </section>
+    }
+  </section>
+</main>
+</ng-template>
