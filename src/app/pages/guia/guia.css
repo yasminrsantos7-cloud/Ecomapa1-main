@@ -9,20 +9,23 @@
   color: var(--text);
 }
 
+/* ---------- Navbar e menu ---------- */
 .navbar {
   position: relative;
   display: flex;
   height: 80px;
   align-items: center;
-  justify-content: center; 
+  justify-content: center;
   padding: 0 6%;
   background: var(--surface);
+  box-shadow: var(--shadow);
 }
 
 .logo {
   display: flex;
   align-items: center;
   gap: 8px;
+  color: var(--text);
   font-weight: 700;
   font-size: 20px;
   text-align: center;
@@ -30,7 +33,7 @@
 
 .menu {
   position: absolute;
-  right: 6%; 
+  right: 6%;
   display: flex;
   gap: 22px;
 }
@@ -40,6 +43,11 @@
   font-size: 14px;
   font-weight: 600;
   text-decoration: none;
+}
+
+.menu a:hover {
+  color: var(--primary);
+  text-decoration: underline;
 }
 
 .menu-toggle-btn {
@@ -59,6 +67,15 @@
   cursor: pointer;
   box-shadow: var(--shadow);
   transition: opacity 0.2s ease;
+}
+
+.menu-toggle-btn:focus-visible,
+.btn-cta:focus-visible,
+.card-atalho:focus-visible,
+.category-card:focus-visible,
+.search-bar button:focus-visible {
+  outline: 3px solid var(--primary);
+  outline-offset: 2px;
 }
 
 .sidebar-nav {
@@ -96,8 +113,9 @@
   transition: background-color 0.2s ease;
 }
 
+/* corrigido: antes o hover usava a mesma cor do fundo e não aparecia */
 .sidebar-nav a:hover {
-  background-color: var(--surface);
+  background-color: var(--surface-2);
 }
 
 .menu-overlay {
@@ -115,6 +133,7 @@
   pointer-events: auto;
 }
 
+/* ---------- Página Início ---------- */
 .main-content {
   max-width: 1100px;
   margin: 0 auto;
@@ -127,10 +146,12 @@
 
 .hero-section h1 {
   margin: 0;
+  color: var(--text);
   font-size: clamp(28px, 4vw, 42px);
 }
 
 .hero-section p {
+  color: var(--text);
   font-size: 17px;
 }
 
@@ -145,7 +166,17 @@
   padding: 14px;
   border: 1px solid var(--border);
   border-radius: 8px 0 0 8px;
+  background: var(--surface);
+  color: var(--text);
   outline: none;
+}
+
+.search-bar input::placeholder {
+  color: var(--text-muted);
+}
+
+.search-bar input:focus {
+  border-color: var(--primary);
 }
 
 .search-bar button {
@@ -164,24 +195,54 @@
   margin-top: 40px;
 }
 
+/* Cards iguais aos da Guia: brancos, sem barra colorida no topo */
 .category-card {
   display: flex;
   flex-direction: column;
   align-items: center;
   gap: 10px;
   padding: 20px 10px;
-  border: 0;
+  border: 1px solid var(--border);
+  border-top: 1px solid var(--border);
   border-radius: 12px;
   background: var(--surface);
+  box-shadow: var(--shadow);
   color: var(--text);
   cursor: pointer;
+  transition: transform 0.2s ease, border-color 0.2s ease;
 }
 
+.category-card::before,
+.category-card::after {
+  display: none;
+}
+
+.category-card:hover {
+  transform: translateY(-2px);
+  border-color: var(--primary);
+}
+
+/* Ícones: círculo verde-claro com ícone verde-escuro (sem cores por categoria) */
 .icon-box {
+  display: grid;
+  place-items: center;
   padding: 12px;
   border-radius: 50%;
+  background: var(--surface-2);
+  color: var(--text);
 }
 
+.icon-box * {
+  color: var(--text);
+}
+
+.icon-box svg,
+.icon-box svg * {
+  fill: currentColor;
+  stroke: currentColor;
+}
+
+/* ---------- Página Guia ---------- */
 .guia-container {
   max-width: 1000px;
   margin: 0 auto;
@@ -219,58 +280,25 @@
   box-shadow: var(--shadow);
   color: var(--text);
   cursor: pointer;
-  transition: transform 0.2s ease, border-color 0.2s ease;
+  transition: transform 0.2s ease, border-color 0.2s ease, background-color 0.2s ease;
 }
 
 .card-atalho:hover {
   transform: translateY(-2px);
-}
-
-.card-atalho.ativo {
   border-color: var(--border);
-  background: var(--surface);
 }
 
-.card-atalho.plastico:hover,
-.card-atalho.plastico.ativo {
-  border-color: var(--border);
-  background: var(--surface);
-}
-
-.card-atalho.papel:hover,
-.card-atalho.papel.ativo {
-  border-color: var(--border);
-  background: var(--surface);
-}
-
-.card-atalho.vidro:hover,
-.card-atalho.vidro.ativo {
-  border-color: var(--border);
-  background: var(--surface);
-}
-
-.card-atalho.metal:hover,
-.card-atalho.metal.ativo {
-  border-color: var(--border);
-  background: var(--surface);
-}
-
-.card-atalho.eletronico:hover,
-.card-atalho.eletronico.ativo {
-  border-color: var(--border);
-  background: var(--surface);
-}
-
-.card-atalho.medicamento:hover,
-.card-atalho.medicamento.ativo {
-  border-color: var(--border);
-  background: var(--surface);
-}
-
-.card-atalho.pilhas:hover,
+/* Todas as categorias agora compartilham o mesmo estilo (antes eram 7 blocos idênticos) */
+.card-atalho.ativo,
+.card-atalho.plastico.ativo,
+.card-atalho.papel.ativo,
+.card-atalho.vidro.ativo,
+.card-atalho.metal.ativo,
+.card-atalho.eletronico.ativo,
+.card-atalho.medicamento.ativo,
 .card-atalho.pilhas.ativo {
-  border-color: var(--border);
-  background: var(--surface);
+  border-color: var(--primary);
+  background: var(--surface-2);
 }
 
 .card-atalho .icone {
@@ -279,34 +307,23 @@
   height: 44px;
   place-items: center;
   border-radius: 12px;
+  background: var(--surface-2);
+  color: var(--text);
   font-size: 26px;
+}
+
+.card-atalho.ativo .icone {
+  background: var(--surface);
 }
 
 .card-atalho .icone-plastico {
   font-size: 32px;
-  color: var(--text);
 }
 
-.card-atalho .icone-papel {
-  font-size: 28px;
-}
-
-.card-atalho .icone-vidro {
-  font-size: 28px;
-}
-
-.card-atalho .icone-metal {
-  font-size: 28px;
-}
-
-.card-atalho .icone-eletronico {
-  font-size: 28px;
-}
-
-.card-atalho .icone-medicamento {
-  border-radius: 12px;
-}
-
+.card-atalho .icone-papel,
+.card-atalho .icone-vidro,
+.card-atalho .icone-metal,
+.card-atalho .icone-eletronico,
 .card-atalho .icone-medicamento,
 .card-atalho .icone-medicamento-symbol,
 .card-atalho .icone-pilhas {
@@ -315,30 +332,6 @@
 
 .mascote-label.material-symbols-outlined {
   font-size: 48px;
-}
-
-.mascote-label.icone-plastico {
-  color: var(--text);
-}
-
-.mascote-label.icone-vidro {
-  color: var(--text);
-}
-
-.mascote-label.icone-metal {
-  color: var(--text);
-}
-
-.mascote-label.icone-eletronico {
-  color: var(--text);
-}
-
-.mascote-label.icone-medicamento {
-  color: var(--text);
-}
-
-.mascote-label.icone-pilhas {
-  color: var(--text);
 }
 
 .card-atalho .nome {
@@ -383,7 +376,7 @@
   display: inline-block;
   padding: 7px 16px;
   border-radius: 20px;
-  background: var(--surface);
+  background: var(--surface-2);
   color: var(--text);
   font-size: 13px;
 }
@@ -401,37 +394,9 @@
   align-items: center;
   justify-content: center;
   padding: 28px 18px;
-  border-radius: 18px;
-  background: var(--surface);
-}
-
-.ilustracao-box.ilustracao-plastico {
-  background: var(--surface);
-}
-
-.ilustracao-box.ilustracao-papel {
-  background: var(--surface);
-}
-
-.ilustracao-box.ilustracao-vidro {
-  background: var(--surface);
-}
-
-.ilustracao-box.ilustracao-metal {
-  background: var(--surface);
-}
-
-.ilustracao-box.ilustracao-eletronico {
-  background: var(--surface);
-}
-
-.ilustracao-box.ilustracao-medicamento {
   border: 1px solid var(--border);
-  background: var(--surface);
-}
-
-.ilustracao-box.ilustracao-pilhas {
-  background: var(--surface);
+  border-radius: 18px;
+  background: var(--surface-2);
 }
 
 .mascote-avatar {
@@ -478,7 +443,8 @@
   height: 42px;
   place-items: center;
   border-radius: 50%;
-  background: var(--surface);
+  background: var(--surface-2);
+  color: var(--text);
   font-size: 20px;
 }
 
@@ -507,13 +473,14 @@
   border: 1px solid var(--border);
   border-radius: 20px;
   background: var(--surface);
+  box-shadow: var(--shadow);
 }
 
 .mascote-falante {
   flex: 0 0 auto;
   padding: 8px;
   border-radius: 50%;
-  background: var(--surface);
+  background: var(--surface-2);
   font-size: 28px;
 }
 
@@ -542,9 +509,10 @@
   display: none;
 }
 
+/* ---------- Responsivo ---------- */
 @media (max-width: 700px) {
   .menu {
-    display: none; 
+    display: none;
   }
 
   .main-content {
@@ -608,14 +576,16 @@
     flex-direction: column;
     align-items: center;
     gap: 2px;
-    color: var(--text);
+    color: var(--text-muted);
     font-size: 11px;
     font-weight: 600;
     text-decoration: none;
   }
 
+  /* corrigido: item ativo agora se diferencia dos demais */
   .nav-item.ativo {
-    color: var(--text);
+    color: var(--primary);
+    font-weight: 700;
   }
 
   .nav-icone {

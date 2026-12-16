@@ -1,3 +1,4 @@
+
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { provideRouter, Router } from '@angular/router';
 import { Guia } from './guia';
@@ -5,6 +6,7 @@ import { Guia } from './guia';
 describe('Guia', () => {
   let component: Guia;
   let fixture: ComponentFixture<Guia>;
+  let el: HTMLElement;
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
@@ -14,6 +16,7 @@ describe('Guia', () => {
 
     fixture = TestBed.createComponent(Guia);
     component = fixture.componentInstance;
+    el = fixture.nativeElement;
     fixture.detectChanges();
   });
 
@@ -22,18 +25,21 @@ describe('Guia', () => {
   });
 
   it('deve exibir o cabeçalho sem links de navegação', () => {
-    const cabecalho: HTMLElement = fixture.nativeElement.querySelector('.navbar');
-    const links: NodeListOf<HTMLAnchorElement> =
-      fixture.nativeElement.querySelectorAll('.menu a');
+    const cabecalho = el.querySelector('.navbar');
+    const links = el.querySelectorAll('.menu a');
 
     expect(cabecalho).toBeTruthy();
     expect(links.length).toBe(0);
   });
 
-  it('deve renderizar as seis categorias da página inicial', () => {
-    const botoes = fixture.nativeElement.querySelectorAll('.card-atalho');
+  // Corrigido: o teste antigo esperava 6 categorias, mas a tela mostra 7
+  // (Plástico, Papel, Vidro, Metal, Eletrônico, Medicamentos, Pilhas/Baterias).
+  // Agora o número esperado vem da própria lista de categorias.
+  it('deve renderizar um card para cada categoria', () => {
+    const cards = el.querySelectorAll('.card-atalho');
 
-    expect(botoes.length).toBe(6);
+    expect(component.categorias().length).toBe(7);
+    expect(cards.length).toBe(component.categorias().length);
   });
 
   it('deve atualizar o guia ao selecionar metal', () => {
@@ -45,9 +51,7 @@ describe('Guia', () => {
   });
 
   it('deve exibir informações próprias para cada categoria', () => {
-    const categorias = component.categorias();
-
-    categorias.forEach((categoria) => {
+    component.categorias().forEach((categoria) => {
       component.selecionarCategoria(categoria.id);
 
       expect(component.guiaAtual().idCategoria).toBe(categoria.id);
@@ -58,7 +62,7 @@ describe('Guia', () => {
 
   it('deve abrir o mapa filtrado pelo resíduo selecionado', () => {
     const router = TestBed.inject(Router);
-    const navegar = spyOn(router, 'navigate');
+    const navegar = spyOn(router, 'navigate').and.resolveTo(true);
     component.selecionarCategoria('metal');
 
     component.navegarParaMapa();
@@ -66,5 +70,47 @@ describe('Guia', () => {
     expect(navegar).toHaveBeenCalledWith(['/mapa'], {
       queryParams: { categoria: 'metais' }
     });
+  });
+
+  // ---------- Novos testes: paleta única (sem cores por categoria) ----------
+
+  it('não deve usar cores inline nos cards e ícones das categorias', () => {
+    const comEstiloInline = el.querySelectorAll(
+      '.card-atalho[style], .card-atalho [style]'
+    );
+
+    expect(comEstiloInline.length).toBe(0);
+  });
+
+  it('não deve manter propriedades de cor nas categorias', () => {
+    const regexCor = /cor|color|background|bg/i;
+
+    component.categorias().forEach((categoria) => {
+      const chavesDeCor = Object.keys(categoria).filter((k) => regexCor.test(k));
+
+      expect(chavesDeCor).withContext(`categoria "${categoria.id}"`).toEqual([]);
+    });
+  });
+
+  it('deve marcar apenas o card selecionado como ativo', () => {
+    component.selecionarCategoria('metal');
+    fixture.detectChanges();
+
+    const ativos = el.querySelectorAll('.card-atalho.ativo');
+
+    expect(ativos.length).toBe(1);
+    expect(ativos[0].textContent).toContain('Metal');
+  });
+
+  it('deve trocar o card ativo ao selecionar outra categoria', () => {
+    component.selecionarCategoria('metal');
+    fixture.detectChanges();
+    component.selecionarCategoria('vidro');
+    fixture.detectChanges();
+
+    const ativos = el.querySelectorAll('.card-atalho.ativo');
+
+    expect(ativos.length).toBe(1);
+    expect(ativos[0].textContent).toContain('Vidro');
   });
 });
