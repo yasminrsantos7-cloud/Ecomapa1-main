@@ -4,18 +4,11 @@
       <span class="logo-icon" aria-hidden="true">🌱</span>
       <span class="logo-text">EcoMapa</span>
     </div>
-    <button type="button" class="btn-sair" (click)="sair()" title="Sair do sistema">
-      Sair
-    </button>
-    <button
-      type="button"
-      class="theme-toggle-btn"
-      (click)="tema.alternar()"
-      [attr.aria-label]="tema.modoEscuro() ? 'Desativar modo escuro' : 'Ativar modo escuro'"
-      [title]="tema.modoEscuro() ? 'Desativar modo escuro' : 'Ativar modo escuro'"
-    >
-      <span class="material-symbols-outlined" aria-hidden="true">{{ tema.modoEscuro() ? 'bedtime_off' : 'dark_mode' }}</span>
-    </button>
+    <div class="navbar-actions">
+      <button type="button" class="btn-sair" (click)="sair()" title="Sair do sistema">
+        Sair
+      </button>
+    </div>
   </header>
 
 
@@ -53,7 +46,6 @@
       <p>Recicle resíduos, acumule pontos e faça sua horta virtual evoluir!</p>
     </section>
 
-   
     <section class="action-card">
       <h3> Registrar Novo Descarte</h3>
       <div class="action-form">
@@ -135,9 +127,23 @@
       </div>
     </section>
 
-   
+    <section class="material-summary-card">
+      <h2>Descartes por tipo de resíduo</h2>
+      <p>♻️ Tipos diferentes descartados: {{ tiposDescartados }}</p>
+      <ul>
+        <li *ngFor="let item of contagensPorMaterial">
+          {{ item.material }}: {{ item.quantidade }} vezes
+        </li>
+      </ul>
+      <p class="achievement-note">
+        Todos os materiais contribuem para as quatro conquistas gerais; não há metas específicas
+        por tipo de resíduo.
+      </p>
+    </section>
+
     <section class="badges-section">
       <h2>Medalhas & Conquistas</h2>
+      <p>{{ conquistasObtidas }} obtidas · {{ conquistasEmAndamento }} em andamento</p>
       <div class="badges-grid">
         <div 
           *ngFor="let badge of badges" 
@@ -146,12 +152,13 @@
         >
           <h4>{{ badge.titulo }}</h4>
           <p>{{ badge.descricao }}</p>
+          <p>Progresso: {{ progressoDaConquista(badge) }}</p>
           
           <div *ngIf="badge.desbloqueado" class="badge-status unlocked">
             Desbloqueado em {{ badge.dataDesbloqueio }}
           </div>
           <div *ngIf="!badge.desbloqueado" class="badge-status locked-text">
-            Bloqueado ({{ badge.progresso }}%)
+            Bloqueado ({{ badge.progresso }}%) · Faltam {{ faltaParaConquista(badge) }}
           </div>
         </div>
       </div>

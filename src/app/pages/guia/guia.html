@@ -10,18 +10,12 @@
         {{ item.rotulo }}
       </a>
     </nav>
-    <button type="button" class="btn-sair" (click)="sair()" title="Sair do sistema">
-      Sair
-    </button>
-    <button
-      type="button"
-      class="theme-toggle-btn"
-      (click)="tema.alternar()"
-      [attr.aria-label]="tema.modoEscuro() ? 'Desativar modo escuro' : 'Ativar modo escuro'"
-      [title]="tema.modoEscuro() ? 'Desativar modo escuro' : 'Ativar modo escuro'"
-    >
-      <span class="material-symbols-outlined" aria-hidden="true">{{ tema.modoEscuro() ? 'bedtime_off' : 'dark_mode' }}</span>
-    </button>
+    <div class="navbar-actions">
+      <app-theme-switch></app-theme-switch>
+      <button type="button" class="btn-sair" (click)="sair()" title="Sair do sistema">
+        Sair
+      </button>
+    </div>
   </header>
 
   <header class="header">
@@ -75,7 +69,6 @@
               class="icone"
               [style.background-color]="cat.corFundo"
               [class.icone-medicamento]="cat.id === 'medicamentos'"
-              [style.color]="cat.id === 'medicamentos' ? '#397c83' : ['plastico', 'papel', 'vidro', 'metal', 'eletronico', 'pilhas'].includes(cat.id) ? '#000' : null"
             >
               @if (cat.icone === 'water_bottle_large' || cat.icone === 'description' || cat.icone === 'glass_cup' || cat.icone === 'home_improvement_and_tools' || cat.icone === 'devices_other' || cat.icone === 'medication_liquid' || cat.icone === 'battery_profile') {
                 <span

@@ -1,8 +1,8 @@
 import { CommonModule } from '@angular/common';
-import { Component, HostListener, inject } from '@angular/core';
+import { Component, HostListener } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { Router, RouterLink } from '@angular/router';
-import { Tema } from '../../services/tema';
+import { ThemeSwitch } from '../../shared/theme-switch';
 
 interface ResiduoCategoria {
   id: string;
@@ -32,13 +32,11 @@ export interface MetricaDashboard {
 @Component({
   selector: 'app-inicio',
   standalone: true,
-  imports: [CommonModule, FormsModule, RouterLink],
+  imports: [CommonModule, FormsModule, RouterLink, ThemeSwitch],
   templateUrl: './inicio.html',
   styleUrls: ['./inicio.css']
 })
 export class Inicio {
-  readonly tema = inject(Tema);
-
   termoBusca = '';
   menuAberto = false;
   modoDashboard = false;
@@ -61,7 +59,7 @@ export class Inicio {
       escopoIndicador: 'Plásticos pós-consumo reciclados mecanicamente no Brasil, 2023.',
       observacao: 'Para embalagens plásticas, o índice foi 24,3% em 2023. Os dois números usam escopos diferentes.',
       destino: 'Coleta seletiva (lixeira vermelha) ou ecoponto que aceite plástico',
-      tipoDestino: 'vermelha', corCategoria: '#c84c4c', corCategoriaClara: '#fae8e6',
+      tipoDestino: 'vermelha', corCategoria: 'var(--material-plastic)', corCategoriaClara: 'var(--surface-2)',
       fonteNome: 'ABIPLAST / PICPlast', fonteUrl: 'https://www.abiplast.org.br/noticias/reciclagem-de-plasticos-no-brasil-estudo-aponta-indice-de-243-para-as-embalagens-em-2023/'
     },
     {
@@ -71,7 +69,7 @@ export class Inicio {
       escopoIndicador: 'Todos os tipos de papel reciclados no Brasil, 2025.',
       observacao: 'Considerando apenas embalagens de papel, o índice publicado foi 66,9% em 2025.',
       destino: 'Coleta seletiva (lixeira azul) ou ecoponto que aceite papel',
-      tipoDestino: 'azul', corCategoria: '#3478b9', corCategoriaClara: '#e5f0fa',
+      tipoDestino: 'azul', corCategoria: 'var(--material-paper)', corCategoriaClara: 'var(--surface-2)',
       fonteNome: 'Empapel / Ibá', fonteUrl: 'https://empapel.org.br/reciclagem-de-papel-no-brasil-alcanca-indice-de-604/'
     },
     {
@@ -81,7 +79,7 @@ export class Inicio {
       escopoIndicador: 'Embalagens de vidro certificadas que retornaram à indústria no Brasil, 2024.',
       observacao: 'O índice de 30,2% citado pela gestora é uma estimativa de destinação; não é a mesma métrica certificada.',
       destino: 'Coleta seletiva (lixeira verde) ou ecoponto que aceite vidro',
-      tipoDestino: 'verde', corCategoria: '#388653', corCategoriaClara: '#e5f3e9',
+      tipoDestino: 'verde', corCategoria: 'var(--material-glass)', corCategoriaClara: 'var(--surface-2)',
       fonteNome: 'ABRAVIDRO / Circula Vidro', fonteUrl: 'https://abravidro.org.br/punoticias/meta-de-reciclagem-de-vidro-em-2024-e-alcancada-no-brasil'
     },
     {
@@ -91,7 +89,7 @@ export class Inicio {
       escopoIndicador: 'Não há uma taxa única publicada que represente todos os metais.',
       observacao: 'Índices de latas de alumínio são específicos desse produto e não representam aço ou outros metais.',
       destino: 'Coleta seletiva (lixeira amarela) ou ecoponto que aceite metal',
-      tipoDestino: 'amarela', corCategoria: '#ae8410', corCategoriaClara: '#f8f0d7',
+      tipoDestino: 'amarela', corCategoria: 'var(--material-metal)', corCategoriaClara: 'var(--surface-2)',
       fonteNome: 'Abralatas', fonteUrl: 'https://abralatas.org.br/wp-content/uploads/2024/11/RELATORIO_ESG_ABRALATAS_2024_compressed.pdf'
     },
     {
@@ -101,7 +99,7 @@ export class Inicio {
       escopoIndicador: 'Resíduos eletrônicos formalmente coletados e reciclados no mundo, 2022.',
       observacao: 'É um dado global, não uma taxa específica do Brasil.',
       destino: 'Ponto de recebimento de eletroeletrônicos (logística reversa)',
-      tipoDestino: 'especial', corCategoria: '#7054a0', corCategoriaClara: '#eee8f7',
+      tipoDestino: 'especial', corCategoria: 'var(--material-electronics)', corCategoriaClara: 'var(--surface-2)',
       fonteNome: 'Global E-waste Monitor 2024 (UNITAR / ITU)', fonteUrl: 'https://ewastemonitor.info/the-global-e-waste-monitor-2024/'
     },
     {
@@ -111,7 +109,7 @@ export class Inicio {
       escopoIndicador: 'Não há uma taxa única apresentada para todos os medicamentos.',
       observacao: 'Devolva medicamentos vencidos ou em desuso em ponto participante; não descarte na pia ou no vaso.',
       destino: 'Ponto de coleta em farmácia ou unidade participante da logística reversa',
-      tipoDestino: 'farmacia', corCategoria: '#397c83', corCategoriaClara: '#e5f2f1',
+      tipoDestino: 'farmacia', corCategoria: 'var(--material-medicine)', corCategoriaClara: 'var(--surface-2)',
       fonteNome: 'Decreto Federal nº 10.388/2020', fonteUrl: 'https://www.planalto.gov.br/ccivil_03/_ato2019-2022/2020/decreto/d10388.htm'
     },
     {
@@ -121,7 +119,7 @@ export class Inicio {
       escopoIndicador: 'Não há uma taxa única comparável para todos os tipos de pilhas e baterias.',
       observacao: 'Entregue em ponto de recebimento; os sistemas de logística reversa e metas dependem do tipo de bateria.',
       destino: 'Ponto de coleta de pilhas e baterias (logística reversa)',
-      tipoDestino: 'especial', corCategoria: '#c86c2f', corCategoriaClara: '#faeee4',
+      tipoDestino: 'especial', corCategoria: 'var(--material-battery)', corCategoriaClara: 'var(--surface-2)',
       fonteNome: 'Resolução CONAMA nº 401/2008', fonteUrl: 'https://conama.mma.gov.br/?option=com_sisconama&task=arquivo.download&id=570'
     }
   ];

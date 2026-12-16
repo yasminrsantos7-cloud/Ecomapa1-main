@@ -2,44 +2,30 @@ import { CommonModule } from '@angular/common';
 import { Component, inject, OnInit } from '@angular/core';
 import { Router, RouterLink } from '@angular/router';
 import { FormsModule } from '@angular/forms';
-import { Tema } from '../../services/tema';
+import { ThemeSwitch } from '../../shared/theme-switch';
+import {
+  BadgeProgresso,
+  DadosProgresso,
+  PerfilProgresso,
+  ProgressoConquistas,
+  RegistroProgresso,
+  resumirDescartesPorMaterial,
+} from '../../services/progresso-conquistas';
 
-export interface Badge {
-  id: string;
-  titulo: string;
-  descricao: string;
-  desbloqueado: boolean;
-  dataDesbloqueio?: string;
-  progresso: number; 
-}
-
-export interface HistoricoDescarte {
-  id: string;
-  data: string;
-  material: string;
-  pontoColeta: string;
-  pontosGanhos: number;
-}
-
-export interface PerfilUsuario {
-  nome: string;
-  nivel: number;
-  xpAtual: number;
-  xpProximoNivel: number;
-  pontosAcumulados: number;
-  totalDescartes: number;
-  estagioHorta: string;
-}
+export type Badge = BadgeProgresso;
+export type HistoricoDescarte = RegistroProgresso;
+export type PerfilUsuario = PerfilProgresso;
 
 @Component({
   selector: 'app-conquistas',
   standalone: true,
-  imports: [CommonModule, RouterLink, FormsModule],
+  imports: [CommonModule, RouterLink, FormsModule, ThemeSwitch],
   templateUrl: './conquistas.html',
   styleUrls: ['./conquistas.css']
 })
 export class Conquistas implements OnInit {
-  readonly tema = inject(Tema);
+  private readonly progressoConquistas = inject(ProgressoConquistas);
+  private chaveProgresso: string | null = null;
 
   constructor(private readonly router: Router) {}
 
@@ -135,6 +121,7 @@ export class Conquistas implements OnInit {
   pontoSelecionado = '';
 
   ngOnInit(): void {
+    this.chaveProgresso = this.progressoConquistas.obterChaveDoUsuarioAtual();
     this.carregarDadosDoNavegador();
   }
 
@@ -238,32 +225,76 @@ export class Conquistas implements OnInit {
     return Math.min(Math.round((this.perfil.xpAtual / this.perfil.xpProximoNivel) * 100), 100);
   }
 
+  get contagensPorMaterial() {
+    return resumirDescartesPorMaterial(this.historico);
+  }
+
+  get tiposDescartados(): number {
+    return this.contagensPorMaterial.filter(({ quantidade }) => quantidade > 0).length;
+  }
+
+  get conquistasObtidas(): number {
+    return this.badges.filter(({ desbloqueado }) => desbloqueado).length;
+  }
+
+  get conquistasEmAndamento(): number {
+    return this.badges.filter(({ desbloqueado, progresso }) => !desbloqueado && progresso > 0).length;
+  }
+
+  progressoDaConquista(badge: Badge): string {
+    switch (badge.id) {
+      case '1':
+        return `${this.perfil.totalDescartes}/1 descarte`;
+      case '2':
+        return `${this.perfil.pontosAcumulados}/500 pontos`;
+      case '3':
+        return `${this.perfil.totalDescartes}/10 descartes`;
+      case '4':
+        return `Nível ${this.perfil.nivel}/5; ${this.perfil.pontosAcumulados}/1.000 pontos`;
+      default:
+        return `${badge.progresso}%`;
+    }
+  }
+
+  faltaParaConquista(badge: Badge): string {
+    switch (badge.id) {
+      case '1': {
+        const faltam = Math.max(0, 1 - this.perfil.totalDescartes);
+        return `${faltam} descarte${faltam === 1 ? '' : 's'}`;
+      }
+      case '2':
+        return `${Math.max(0, 500 - this.perfil.pontosAcumulados)} pontos`;
+      case '3': {
+        const faltam = Math.max(0, 10 - this.perfil.totalDescartes);
+        return `${faltam} descarte${faltam === 1 ? '' : 's'}`;
+      }
+      case '4':
+        return `${Math.max(0, 5 - this.perfil.nivel)} níveis e ${Math.max(0, 1000 - this.perfil.pontosAcumulados)} pontos`;
+      default:
+        return 'meta não cadastrada';
+    }
+  }
+
   salvarDadosNoNavegador(): void {
-    const dados = {
+    const dados: DadosProgresso = {
       perfil: this.perfil,
       badges: this.badges,
       historico: this.historico
     };
-    localStorage.setItem('ecomapa_conquistas_dados', JSON.stringify(dados));
+    this.progressoConquistas.salvar(this.chaveProgresso, dados);
   }
 
   carregarDadosDoNavegador(): void {
-    const dadosSalvos = localStorage.getItem('ecomapa_conquistas_dados');
-    if (dadosSalvos) {
-      try {
-        const parsed = JSON.parse(dadosSalvos);
-        this.perfil = parsed.perfil || this.perfil;
-        this.badges = parsed.badges || this.badges;
-        this.historico = parsed.historico || [];
-      } catch (e) {
-        console.error('Erro ao carregar dados salvos', e);
-      }
-    }
+    const dados = this.progressoConquistas.carregar(this.chaveProgresso);
+    if (!dados) return;
+    this.perfil = dados.perfil;
+    this.badges = dados.badges;
+    this.historico = dados.historico;
   }
 
   resetarProgresso(): void {
     if (confirm('Deseja zerar todo o seu progresso?')) {
-      localStorage.removeItem('ecomapa_conquistas_dados');
+      this.progressoConquistas.limpar(this.chaveProgresso);
       window.location.reload();
     }
   }

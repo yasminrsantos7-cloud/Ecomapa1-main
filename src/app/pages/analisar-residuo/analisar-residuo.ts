@@ -2,15 +2,16 @@ import { HttpClient, HttpErrorResponse } from '@angular/common/http';
 import { Component, ElementRef, HostBinding, HostListener, inject, Input, OnDestroy, OnInit, signal, ViewChild } from '@angular/core';
 import { NgTemplateOutlet } from '@angular/common';
 import { RouterLink } from '@angular/router';
+import { ProgressoConquistas } from '../../services/progresso-conquistas';
 
-type MaterialResiduo = 'vidro' | 'metal' | 'outro';
-type LixeiraResiduo = 'verde' | 'amarela' | 'descarte especial';
 type ConfiancaAnalise = 'alta' | 'média' | 'baixa';
 
 interface ResultadoAnalise {
   item: string;
-  material: MaterialResiduo;
-  lixeira: LixeiraResiduo;
+  material: string;
+  lixeira: string;
+  destino: string;
+  preparo: string[];
   reciclavel: boolean;
   dica: string;
   confianca: ConfiancaAnalise;
@@ -22,6 +23,11 @@ interface MensagemChat {
   imagemUrl?: string;
 }
 
+interface CoordenadasUsuario {
+  latitude: number;
+  longitude: number;
+}
+
 @Component({
   selector: 'app-analisar-residuo',
   standalone: true,
@@ -31,6 +37,7 @@ interface MensagemChat {
 })
 export class AnalisarResiduo implements OnInit, OnDestroy {
   private readonly http = inject(HttpClient);
+  private readonly progressoConquistas = inject(ProgressoConquistas);
 
   private static nextInputId = 0;
 
@@ -54,6 +61,9 @@ export class AnalisarResiduo implements OnInit, OnDestroy {
   };
   readonly mensagensChat = signal<MensagemChat[]>([this.mensagemInicialChat]);
   readonly mensagemChat = signal('');
+  readonly mensagemLocalizacaoChat = signal('');
+  readonly localizandoPontos = signal(false);
+  readonly coordenadasCompartilhadas = signal<CoordenadasUsuario | null>(null);
   readonly fotoChat = signal<File | null>(null);
   readonly fotoChatUrl = signal<string | null>(null);
   readonly cameraAberta = signal(false);
@@ -64,6 +74,7 @@ export class AnalisarResiduo implements OnInit, OnDestroy {
   private cameraVideoElement: HTMLVideoElement | null = null;
   private cameraRequestId = 0;
   private chatRequestId = 0;
+  private locationRequestId = 0;
 
   @ViewChild('cameraPreview')
   set cameraPreview(element: ElementRef<HTMLVideoElement> | undefined) {
@@ -95,9 +106,13 @@ export class AnalisarResiduo implements OnInit, OnDestroy {
 
   fecharPopup(): void {
     this.chatRequestId += 1;
+    this.locationRequestId += 1;
     this.fecharCamera();
     this.mensagensChat.set([this.mensagemInicialChat]);
     this.mensagemChat.set('');
+    this.mensagemLocalizacaoChat.set('');
+    this.localizandoPontos.set(false);
+    this.coordenadasCompartilhadas.set(null);
     this.limparFotoChatPendente();
     this.erro.set('');
     this.carregando.set(false);
@@ -262,8 +277,62 @@ export class AnalisarResiduo implements OnInit, OnDestroy {
     }
   }
 
-  enviarMensagemChat(): void {
-    const texto = this.mensagemChat().trim();
+  buscarPontosProximos(): void {
+    if (!navigator.geolocation) {
+      this.mensagemLocalizacaoChat.set('Este navegador não oferece suporte à localização.');
+      return;
+    }
+
+    this.localizandoPontos.set(true);
+    this.coordenadasCompartilhadas.set(null);
+    this.mensagemLocalizacaoChat.set('Solicitando permissão para acessar sua localização...');
+    const requestId = ++this.locationRequestId;
+    navigator.geolocation.getCurrentPosition(
+      ({ coords }) => {
+        if (requestId !== this.locationRequestId) return;
+        this.localizandoPontos.set(false);
+        this.mensagemLocalizacaoChat.set(
+          'Localização compartilhada nesta conversa. Você pode perguntar por um tipo de resíduo.',
+        );
+        const coordenadas = {
+          latitude: coords.latitude,
+          longitude: coords.longitude,
+        };
+        this.coordenadasCompartilhadas.set(coordenadas);
+        const pergunta = this.mensagemChat().trim()
+          || 'Encontre pontos de descarte próximos à minha localização.';
+        this.enviarMensagemChat(coordenadas, pergunta);
+      },
+      (error: GeolocationPositionError) => {
+        if (requestId !== this.locationRequestId) return;
+        this.localizandoPontos.set(false);
+        const mensagem = error.code === error.PERMISSION_DENIED
+          ? 'Permita o acesso à localização para encontrar pontos próximos.'
+          : error.code === error.TIMEOUT
+            ? 'A localização demorou demais. Tente novamente.'
+            : 'Não foi possível obter sua localização.';
+        this.mensagemLocalizacaoChat.set(mensagem);
+      },
+      { enableHighAccuracy: false, timeout: 10000, maximumAge: 60000 },
+    );
+  }
+
+  private consultaProgressoPessoal(texto: string): boolean {
+    const pergunta = texto
+      .normalize('NFD')
+      .replace(/[\u0300-\u036f]/g, '')
+      .toLocaleLowerCase();
+
+    return /\bdescartei\b|\bmeus descartes\b|\bmeu historico\b|\bminhas conquistas\b|\bminha conquista\b|\bmeu progresso\b/.test(pergunta)
+      || /\bconquista\w*\b.*\b(tenho|obtive|desbloque|andamento|falta|progresso|papel|plastico|vidro|metal|eletronico)\w*\b/.test(pergunta)
+      || /\b(quanto|quantos|quantas|em qual)\b.*\b(falta|descarte|vezes|residuo|tipo)\w*\b/.test(pergunta);
+  }
+
+  enviarMensagemChat(
+    coordenadas?: CoordenadasUsuario,
+    textoForcado?: string,
+  ): void {
+    const texto = textoForcado ?? this.mensagemChat().trim();
     const foto = this.fotoChat();
     if ((!texto && !foto) || this.carregando()) return;
 
@@ -278,9 +347,21 @@ export class AnalisarResiduo implements OnInit, OnDestroy {
     const formData = new FormData();
     if (texto) formData.append('mensagem', texto);
     if (foto) formData.append('foto', foto);
+    const localizacao = coordenadas ?? this.coordenadasCompartilhadas();
+    if (localizacao) {
+      formData.append('latitude', String(localizacao.latitude));
+      formData.append('longitude', String(localizacao.longitude));
+    }
     formData.append('historico', JSON.stringify(
       historico.map(({ role, texto: conteudo }) => ({ role, text: conteudo })),
     ));
+    const conversaSobreProgresso = this.consultaProgressoPessoal(texto)
+      || historico.some((mensagem) =>
+        mensagem.role === 'user' && this.consultaProgressoPessoal(mensagem.texto),
+      );
+    if (conversaSobreProgresso) {
+      formData.append('conquistas', JSON.stringify(this.progressoConquistas.obterContextoChat()));
+    }
 
     this.mensagemChat.set('');
     this.limparFotoChatPendente(false);
@@ -347,6 +428,22 @@ export class AnalisarResiduo implements OnInit, OnDestroy {
           this.carregando.set(false);
         },
       });
+  }
+
+  nomeMaterial(id: string): string {
+    const nomes: Record<string, string> = {
+      plastico: 'Plástico',
+      papel: 'Papel e papelão',
+      vidro: 'Vidro',
+      metal: 'Metal',
+      eletronico: 'Resíduos eletrônicos',
+      medicamentos: 'Medicamentos',
+      'pilhas-baterias': 'Pilhas e baterias',
+      organico: 'Resíduos orgânicos',
+      outro: 'Outro',
+    };
+
+    return nomes[id] ?? id;
   }
 
   ngOnDestroy(): void {

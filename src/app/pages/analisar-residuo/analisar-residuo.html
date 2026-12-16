@@ -9,6 +9,7 @@
     [attr.aria-expanded]="popupAberto()"
   >
     <span class="material-symbols-outlined" aria-hidden="true">local_florist</span>
+    <span class="selo-ia" aria-hidden="true">IA</span>
   </button>
 
   @if (popupAberto()) {
@@ -75,6 +76,15 @@
               >&times;</button>
             </div>
           }
+          <button
+            class="acao-localizacao"
+            type="button"
+            [disabled]="true"
+            aria-label="Compartilhar localização para encontrar pontos próximos"
+          >
+            <span class="material-symbols-outlined" aria-hidden="true">my_location</span>
+            Encontrar pontos próximos
+          </button>
           <div class="chat-barra">
             <input
               [id]="chatFotoInputId"
@@ -145,8 +155,8 @@
   }
   <section class="analisar-card">
     <span class="icone material-symbols-outlined" aria-hidden="true">photo_camera</span>
-    <h1 [id]="popupMode ? 'titulo-identificacao-popup' : null">Identifique vidro ou metal</h1>
-    <p>Envie uma foto de uma garrafa, pote ou embalagem metálica reciclável.</p>
+    <h1 [id]="popupMode ? 'titulo-identificacao-popup' : null">Identifique um resíduo</h1>
+    <p>Envie uma foto para identificar o material e receber orientações de descarte.</p>
     <p class="estado-api" [class.api-online]="apiOnline() === true" [class.api-offline]="apiOnline() === false" role="status">
       @if (apiOnline() === true) {
         API conectada
@@ -203,9 +213,9 @@
         aria-live="polite"
       >
         <h2>{{ r.item }}</h2>
-        <p><strong>Material:</strong> {{ r.material }}</p>
-        <p><strong>Lixeira:</strong> <span class="lixeira">{{ r.lixeira }}</span></p>
-        <p><strong>Reciclável:</strong> {{ r.reciclavel ? 'Sim' : 'Não' }}</p>
+        <p><strong>Categoria:</strong> {{ r.material }}</p>
+        <p><strong>Coleta indicada:</strong> <span class="lixeira">{{ r.lixeira }}</span></p>
+        <p><strong>Aceito na coleta seletiva comum:</strong> {{ r.reciclavel ? 'Sim' : 'Não' }}</p>
         <p><strong>Dica:</strong> {{ r.dica }}</p>
         <p><strong>Confiança:</strong> {{ r.confianca }}</p>
         @if (r.confianca === 'baixa') {

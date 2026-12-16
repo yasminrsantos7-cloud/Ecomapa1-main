@@ -1,5 +1,5 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-import { provideRouter } from '@angular/router';
+import { provideRouter, Router } from '@angular/router';
 import { Guia } from './guia';
 
 describe('Guia', () => {
@@ -53,6 +53,18 @@ describe('Guia', () => {
       expect(component.guiaAtual().idCategoria).toBe(categoria.id);
       expect(component.guiaAtual().etapas.length).toBe(4);
       expect(component.guiaAtual().curiosidade.texto).toBeTruthy();
+    });
+  });
+
+  it('deve abrir o mapa filtrado pelo resíduo selecionado', () => {
+    const router = TestBed.inject(Router);
+    const navegar = spyOn(router, 'navigate');
+    component.selecionarCategoria('metal');
+
+    component.navegarParaMapa();
+
+    expect(navegar).toHaveBeenCalledWith(['/mapa'], {
+      queryParams: { categoria: 'metais' }
     });
   });
 });

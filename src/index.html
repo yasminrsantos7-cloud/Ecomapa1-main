@@ -1,10 +1,22 @@
 <doctype html>
-<html lang="en">
+<html lang="pt-BR">
 <head>
   <meta charset="utf-8">
   <title>EcoMapa</title>
   <base href="/">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#f8f2d7">
+  <script>
+    (() => {
+      const savedTheme = localStorage.getItem('ecomapa-theme');
+      const legacyDarkTheme = savedTheme === null && localStorage.getItem('modoEscuro') === 'true';
+      const activeTheme = savedTheme === 'dark' || legacyDarkTheme ? 'dark' : 'light';
+      const themeColor = activeTheme === 'dark' ? '#171b16' : '#f8f2d7';
+      document.documentElement.setAttribute('data-theme', activeTheme);
+      document.querySelector('meta[name="theme-color"]')?.setAttribute('content', themeColor);
+    })();
+  </script>
   <link rel="icon" type="image/x-icon" href="img/favicon.ico">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200">

@@ -5,6 +5,7 @@
     "ng": "ng",
     "start": "ng serve",
     "start:api": "node --env-file=.env server.js",
+    "start:api:prod": "node server.js",
     "test:api": "node testes/executar-teste.js",
     "build": "ng build",
     "watch": "ng build --watch --configuration development",

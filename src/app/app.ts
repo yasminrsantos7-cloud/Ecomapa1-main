@@ -1,8 +1,8 @@
 import { Component, inject, signal } from '@angular/core';
 import { NavigationEnd, Router, RouterOutlet } from '@angular/router';
 import { filter } from 'rxjs';
-import { Tema } from './services/tema';
 import { AnalisarResiduo } from './pages/analisar-residuo/analisar-residuo';
+import { Tema } from './services/tema';
 
 @Component({
   selector: 'app-root',
@@ -11,11 +11,12 @@ import { AnalisarResiduo } from './pages/analisar-residuo/analisar-residuo';
   styleUrl: './app.css'
 })
 export class App {
-  private readonly tema = inject(Tema);
   private readonly router = inject(Router);
+  readonly tema = inject(Tema);
   readonly mostrarChat = signal(false);
 
   constructor() {
+    this.tema.inicializar();
     this.router.events
       .pipe(filter((evento): evento is NavigationEnd => evento instanceof NavigationEnd))
       .subscribe(({ urlAfterRedirects }) => {
@@ -23,4 +24,5 @@ export class App {
         this.mostrarChat.set(!['/login', '/cadastro'].includes(caminho));
       });
   }
+
 }

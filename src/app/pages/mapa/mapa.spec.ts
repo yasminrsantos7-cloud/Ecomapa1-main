@@ -1,7 +1,7 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { provideHttpClient } from '@angular/common/http';
 import { ActivatedRoute, provideRouter, Router } from '@angular/router';
-import { of } from 'rxjs';
+import { BehaviorSubject, of } from 'rxjs';
 
 import { Mapa } from './mapa';
 
@@ -9,8 +9,10 @@ describe('Mapa', () => {
   let component: Mapa;
   let fixture: ComponentFixture<Mapa>;
   let routerSpy: jasmine.SpyObj<Router>;
+  let queryParams: BehaviorSubject<Record<string, string>>;
 
   beforeEach(async () => {
+    queryParams = new BehaviorSubject<Record<string, string>>({});
     routerSpy = jasmine.createSpyObj('Router', ['navigate', 'createUrlTree', 'serializeUrl']);
     routerSpy.createUrlTree.and.returnValue({} as any);
     routerSpy.serializeUrl.and.callFake((url: unknown) => String(url));
@@ -26,7 +28,7 @@ describe('Mapa', () => {
         {
           provide: ActivatedRoute,
           useValue: {
-            queryParams: of({ categoria: 'eletronicos' })
+            queryParams: queryParams.asObservable()
           }
         }
       ]
@@ -52,6 +54,14 @@ describe('Mapa', () => {
     component.categoriasFiltro.set([]);
 
     expect(component.pontosFiltrados()).toEqual([]);
+  });
+
+  it('deve aplicar a categoria recebida da página Guia e selecionar o ponto mais próximo', () => {
+    queryParams.next({ categoria: 'vidro' });
+
+    expect(component.categoriaFiltro()).toBe('vidro');
+    expect(component.categoriasFiltro()).toEqual(['vidro']);
+    expect(component.pontoSelecionado()?.categoriasAceitas).toContain('vidro');
   });
 
   it('deve filtrar os pontos pelo termo da busca', () => {

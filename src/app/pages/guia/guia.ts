@@ -1,7 +1,7 @@
 import { CommonModule } from '@angular/common';
-import { Component, computed, inject, signal } from '@angular/core';
+import { Component, computed, signal } from '@angular/core';
 import { Router, RouterLink } from '@angular/router';
-import { Tema } from '../../services/tema';
+import { ThemeSwitch } from '../../shared/theme-switch';
 
 export interface CategoriaResiduo {
   id: string;
@@ -31,23 +31,21 @@ export interface DetalheGuia {
 @Component({
   selector: 'app-guia',
   standalone: true,
-  imports: [CommonModule, RouterLink],
+  imports: [CommonModule, RouterLink, ThemeSwitch],
   templateUrl: './guia.html',
   styleUrls: ['./guia.css']
 })
 export class Guia {
-  readonly tema = inject(Tema);
-
   menuAberto = false;
 
   readonly categorias = signal<CategoriaResiduo[]>([
-    { id: 'plastico', nome: 'Plástico', icone: 'water_bottle_large', corFundo: 'rgba(239, 68, 68, 0.22)' },
-    { id: 'papel', nome: 'Papel', icone: 'description', corFundo: 'rgba(59, 130, 246, 0.22)' },
-    { id: 'vidro', nome: 'Vidro', icone: 'glass_cup', corFundo: 'rgba(34, 197, 94, 0.22)' },
-    { id: 'metal', nome: 'Metal', icone: 'home_improvement_and_tools', corFundo: '#f6e7a1' },
-    { id: 'eletronico', nome: 'Eletrônico', icone: 'devices_other', corFundo: 'rgba(249, 115, 22, 0.22)' },
-    { id: 'medicamentos', nome: 'Medicamentos', icone: 'medication_liquid', corFundo: '#e5f2f1' },
-    { id: 'pilhas', nome: 'Pilhas/Baterias', icone: 'battery_profile', corFundo: 'rgba(251, 146, 60, 0.24)' }
+    { id: 'plastico', nome: 'Plástico', icone: 'water_bottle_large', corFundo: 'var(--surface-2)' },
+    { id: 'papel', nome: 'Papel', icone: 'description', corFundo: 'var(--surface-2)' },
+    { id: 'vidro', nome: 'Vidro', icone: 'glass_cup', corFundo: 'var(--surface-2)' },
+    { id: 'metal', nome: 'Metal', icone: 'home_improvement_and_tools', corFundo: 'var(--surface-2)' },
+    { id: 'eletronico', nome: 'Eletrônico', icone: 'devices_other', corFundo: 'var(--surface-2)' },
+    { id: 'medicamentos', nome: 'Medicamentos', icone: 'medication_liquid', corFundo: 'var(--surface-2)' },
+    { id: 'pilhas', nome: 'Pilhas/Baterias', icone: 'battery_profile', corFundo: 'var(--surface-2)' }
   ]);
 
   readonly categoriaSelecionadaId = signal('plastico');
@@ -170,7 +168,19 @@ export class Guia {
   }
 
   navegarParaMapa(): void {
-    this.router.navigate(['/mapa']);
+    const categoriaMapa: Record<string, string> = {
+      plastico: 'plasticos',
+      papel: 'papel',
+      vidro: 'vidro',
+      metal: 'metais',
+      eletronico: 'eletronicos',
+      medicamentos: 'medicamentos',
+      pilhas: 'pilhas'
+    };
+
+    this.router.navigate(['/mapa'], {
+      queryParams: { categoria: categoriaMapa[this.categoriaSelecionadaId()] }
+    });
   }
 
   sair(): void {
