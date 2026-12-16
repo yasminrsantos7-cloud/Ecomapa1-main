@@ -2,10 +2,20 @@ import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { provideRouter, Router } from '@angular/router';
 import { Guia } from './guia';
 
+<<<<<<< HEAD
 describe('Guia', () => {
   let component: Guia;
   let fixture: ComponentFixture<Guia>;
   let el: HTMLElement;
+=======
+export interface CategoriaResiduo {
+  id: string;
+  nome: string;
+  icone: string;
+  cor: string;
+  corFundo: string;
+}
+>>>>>>> 9e7c2ca48a2bea4fcb560b894873ed842e442fc5
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
@@ -27,9 +37,21 @@ describe('Guia', () => {
     const cabecalho = el.querySelector('.navbar');
     const links = el.querySelectorAll('.menu a');
 
+<<<<<<< HEAD
     expect(cabecalho).toBeTruthy();
     expect(links.length).toBe(0);
   });
+=======
+  readonly categorias = signal<CategoriaResiduo[]>([
+    { id: 'plastico', nome: 'Plástico', icone: 'water_bottle_large', cor: '#c84c4c', corFundo: '#fae8e6' },
+    { id: 'papel', nome: 'Papel', icone: 'description', cor: '#3478b9', corFundo: '#e5f0fa' },
+    { id: 'vidro', nome: 'Vidro', icone: 'glass_cup', cor: '#388653', corFundo: '#e5f3e9' },
+    { id: 'metal', nome: 'Metal', icone: 'home_improvement_and_tools', cor: '#ae8410', corFundo: '#f8f0d7' },
+    { id: 'eletronico', nome: 'Eletrônico', icone: 'devices_other', cor: '#7054a0', corFundo: '#eee8f7' },
+    { id: 'medicamentos', nome: 'Medicamentos', icone: 'medication_liquid', cor: '#397c83', corFundo: '#e5f2f1' },
+    { id: 'pilhas', nome: 'Pilhas/Baterias', icone: 'battery_profile', cor: '#c86c2f', corFundo: '#faeee4' }
+  ]);
+>>>>>>> 9e7c2ca48a2bea4fcb560b894873ed842e442fc5
 
   it('deve renderizar um card para cada categoria', () => {
     const cards = el.querySelectorAll('.card-atalho');
@@ -71,6 +93,7 @@ describe('Guia', () => {
 
   // Testes da paleta única
 
+<<<<<<< HEAD
   it('não deve aplicar estilos inline aos cards ou aos seus elementos', () => {
     const elementosComEstiloInline = el.querySelectorAll(
       '.card-atalho[style], .card-atalho [style]'
@@ -118,3 +141,9 @@ describe('Guia', () => {
     expect(ativos[0].textContent).toContain('Vidro');
   });
 });
+=======
+  fecharMenu(): void {
+    this.menuAberto = false;
+  }
+}
+>>>>>>> 9e7c2ca48a2bea4fcb560b894873ed842e442fc5

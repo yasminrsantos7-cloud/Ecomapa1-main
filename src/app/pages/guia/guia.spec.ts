@@ -32,6 +32,7 @@ describe('Guia', () => {
     expect(links.length).toBe(0);
   });
 
+<<<<<<< HEAD
   // Corrigido: o teste antigo esperava 6 categorias, mas a tela mostra 7
   // (Plástico, Papel, Vidro, Metal, Eletrônico, Medicamentos, Pilhas/Baterias).
   // Agora o número esperado vem da própria lista de categorias.
@@ -40,6 +41,30 @@ describe('Guia', () => {
 
     expect(component.categorias().length).toBe(7);
     expect(cards.length).toBe(component.categorias().length);
+=======
+  it('deve renderizar as sete categorias de resíduos', () => {
+    const botoes = fixture.nativeElement.querySelectorAll('.card-atalho');
+
+    expect(botoes.length).toBe(7);
+  });
+
+  it('deve usar as cores correspondentes às categorias da página Início', () => {
+    const coresEsperadas: Record<string, string> = {
+      plastico: '#c84c4c',
+      papel: '#3478b9',
+      vidro: '#388653',
+      metal: '#ae8410',
+      eletronico: '#7054a0',
+      medicamentos: '#397c83',
+      pilhas: '#c86c2f'
+    };
+
+    component.categorias().forEach((categoria) => {
+      expect(categoria.cor)
+        .withContext(`cor da categoria "${categoria.id}"`)
+        .toBe(coresEsperadas[categoria.id]);
+    });
+>>>>>>> 9e7c2ca48a2bea4fcb560b894873ed842e442fc5
   });
 
   it('deve atualizar o guia ao selecionar metal', () => {
@@ -59,6 +84,7 @@ describe('Guia', () => {
       expect(component.guiaAtual().curiosidade.texto).toBeTruthy();
     });
   });
+<<<<<<< HEAD
 
   it('deve abrir o mapa filtrado pelo resíduo selecionado', () => {
     const router = TestBed.inject(Router);
@@ -114,3 +140,6 @@ describe('Guia', () => {
     expect(ativos[0].textContent).toContain('Vidro');
   });
 });
+=======
+});
+>>>>>>> 9e7c2ca48a2bea4fcb560b894873ed842e442fc5

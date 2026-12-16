@@ -247,7 +247,11 @@
   max-width: 1000px;
   margin: 0 auto;
   padding: 42px 24px 96px;
+<<<<<<< HEAD
   color: var(--text);
+=======
+  color: #4a5d23;
+>>>>>>> 9e7c2ca48a2bea4fcb560b894873ed842e442fc5
 }
 
 .atalhos-section {
@@ -256,7 +260,11 @@
 
 .secao-label {
   margin: 0 0 14px;
+<<<<<<< HEAD
   color: var(--text);
+=======
+  color: #556b2f;
+>>>>>>> 9e7c2ca48a2bea4fcb560b894873ed842e442fc5
   font-size: 15px;
 }
 
@@ -276,15 +284,22 @@
   padding: 12px 8px;
   border: 2px solid transparent;
   border-radius: 16px;
+<<<<<<< HEAD
   background: var(--surface);
   box-shadow: var(--shadow);
   color: var(--text);
+=======
+  background: #fff;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+  color: #4a5d23;
+>>>>>>> 9e7c2ca48a2bea4fcb560b894873ed842e442fc5
   cursor: pointer;
   transition: transform 0.2s ease, border-color 0.2s ease, background-color 0.2s ease;
 }
 
 .card-atalho:hover {
   transform: translateY(-2px);
+<<<<<<< HEAD
   border-color: var(--border);
 }
 
@@ -299,6 +314,14 @@
 .card-atalho.pilhas.ativo {
   border-color: var(--primary);
   background: var(--surface-2);
+=======
+  border-color: var(--cor-categoria, #556b2f);
+}
+
+.card-atalho.ativo {
+  border-color: var(--cor-categoria, #556b2f);
+  background: var(--cor-categoria-clara, #edf2e3);
+>>>>>>> 9e7c2ca48a2bea4fcb560b894873ed842e442fc5
 }
 
 .card-atalho .icone {
@@ -307,6 +330,7 @@
   height: 44px;
   place-items: center;
   border-radius: 12px;
+<<<<<<< HEAD
   background: var(--surface-2);
   color: var(--text);
   font-size: 26px;
@@ -320,20 +344,45 @@
   font-size: 32px;
 }
 
+=======
+  background: var(--cor-categoria-clara, #edf2e3);
+  color: var(--cor-categoria, #556b2f);
+  font-size: 26px;
+}
+
+.card-atalho .icone .material-symbols-outlined {
+  color: var(--cor-categoria, #556b2f) !important;
+}
+
+.card-atalho .icone-plastico { font-size: 32px; }
+>>>>>>> 9e7c2ca48a2bea4fcb560b894873ed842e442fc5
 .card-atalho .icone-papel,
 .card-atalho .icone-vidro,
 .card-atalho .icone-metal,
 .card-atalho .icone-eletronico,
+<<<<<<< HEAD
 .card-atalho .icone-medicamento,
+=======
+>>>>>>> 9e7c2ca48a2bea4fcb560b894873ed842e442fc5
 .card-atalho .icone-medicamento-symbol,
-.card-atalho .icone-pilhas {
-  font-size: 28px;
-}
+.card-atalho .icone-pilhas { font-size: 28px; }
+.card-atalho .icone-medicamento { border-radius: 12px; }
 
 .mascote-label.material-symbols-outlined {
   font-size: 48px;
 }
 
+<<<<<<< HEAD
+=======
+.mascote-label.icone-plastico { color: #c84c4c !important; }
+.mascote-label.icone-papel { color: #3478b9 !important; }
+.mascote-label.icone-vidro { color: #388653 !important; }
+.mascote-label.icone-metal { color: #ae8410 !important; }
+.mascote-label.icone-eletronico { color: #7054a0 !important; }
+.mascote-label.icone-medicamento { color: #397c83 !important; }
+.mascote-label.icone-pilhas { color: #c86c2f !important; }
+
+>>>>>>> 9e7c2ca48a2bea4fcb560b894873ed842e442fc5
 .card-atalho .nome {
   font-size: 12px;
   font-weight: 700;
@@ -356,14 +405,22 @@
 .header-secao h2,
 .curiosidade-conteudo h2 {
   margin: 0 0 6px;
+<<<<<<< HEAD
   color: var(--text);
+=======
+  color: #4a5d23;
+>>>>>>> 9e7c2ca48a2bea4fcb560b894873ed842e442fc5
   font-size: 25px;
 }
 
 .header-secao p,
 .curiosidade-conteudo p {
   margin: 0;
+<<<<<<< HEAD
   color: var(--text);
+=======
+  color: #556b2f;
+>>>>>>> 9e7c2ca48a2bea4fcb560b894873ed842e442fc5
   line-height: 1.45;
 }
 
@@ -376,8 +433,13 @@
   display: inline-block;
   padding: 7px 16px;
   border-radius: 20px;
+<<<<<<< HEAD
   background: var(--surface-2);
   color: var(--text);
+=======
+  background: #edf2e3;
+  color: #556b2f;
+>>>>>>> 9e7c2ca48a2bea4fcb560b894873ed842e442fc5
   font-size: 13px;
 }
 
@@ -396,7 +458,40 @@
   padding: 28px 18px;
   border: 1px solid var(--border);
   border-radius: 18px;
+<<<<<<< HEAD
   background: var(--surface-2);
+=======
+  background: #edf2e3;
+}
+
+.ilustracao-box.ilustracao-plastico {
+  background: #fae8e6;
+}
+
+.ilustracao-box.ilustracao-papel {
+  background: #e5f0fa;
+}
+
+.ilustracao-box.ilustracao-vidro {
+  background: #e5f3e9;
+}
+
+.ilustracao-box.ilustracao-metal {
+  background: #f8f0d7;
+}
+
+.ilustracao-box.ilustracao-eletronico {
+  background: #eee8f7;
+}
+
+.ilustracao-box.ilustracao-medicamento {
+  border: 1px solid #397c83;
+  background: #e5f2f1;
+}
+
+.ilustracao-box.ilustracao-pilhas {
+  background: #faeee4;
+>>>>>>> 9e7c2ca48a2bea4fcb560b894873ed842e442fc5
 }
 
 .mascote-avatar {
@@ -411,14 +506,22 @@
 
 .mascote-label {
   padding: 8px;
+<<<<<<< HEAD
   color: var(--text);
+=======
+  color: #556b2f;
+>>>>>>> 9e7c2ca48a2bea4fcb560b894873ed842e442fc5
   font-size: 14px;
   font-weight: 700;
   text-align: center;
 }
 
 .legenda-mascote {
+<<<<<<< HEAD
   color: var(--link);
+=======
+  color: #556b2f;
+>>>>>>> 9e7c2ca48a2bea4fcb560b894873ed842e442fc5
   font-size: 12px;
   font-weight: 700;
   letter-spacing: 0.5px;
@@ -443,20 +546,32 @@
   height: 42px;
   place-items: center;
   border-radius: 50%;
+<<<<<<< HEAD
   background: var(--surface-2);
   color: var(--text);
+=======
+  background: #edf2e3;
+>>>>>>> 9e7c2ca48a2bea4fcb560b894873ed842e442fc5
   font-size: 20px;
 }
 
 .etapa-info h3 {
   margin: 0 0 4px;
+<<<<<<< HEAD
   color: var(--text);
+=======
+  color: #4a5d23;
+>>>>>>> 9e7c2ca48a2bea4fcb560b894873ed842e442fc5
   font-size: 16px;
 }
 
 .etapa-info p {
   margin: 0;
+<<<<<<< HEAD
   color: var(--text);
+=======
+  color: #556b2f;
+>>>>>>> 9e7c2ca48a2bea4fcb560b894873ed842e442fc5
   font-size: 14px;
   line-height: 1.4;
 }
@@ -472,8 +587,12 @@
   padding: 20px;
   border: 1px solid var(--border);
   border-radius: 20px;
+<<<<<<< HEAD
   background: var(--surface);
   box-shadow: var(--shadow);
+=======
+  background: #fff;
+>>>>>>> 9e7c2ca48a2bea4fcb560b894873ed842e442fc5
 }
 
 .mascote-falante {
@@ -490,7 +609,11 @@
 
 .curiosidade-conteudo p {
   margin-bottom: 14px;
+<<<<<<< HEAD
   color: var(--text);
+=======
+  color: #4a5d23;
+>>>>>>> 9e7c2ca48a2bea4fcb560b894873ed842e442fc5
   font-size: 14px;
 }
 
@@ -576,7 +699,11 @@
     flex-direction: column;
     align-items: center;
     gap: 2px;
+<<<<<<< HEAD
     color: var(--text-muted);
+=======
+    color: #556b2f;
+>>>>>>> 9e7c2ca48a2bea4fcb560b894873ed842e442fc5
     font-size: 11px;
     font-weight: 600;
     text-decoration: none;
@@ -584,7 +711,11 @@
 
   /* corrigido: item ativo agora se diferencia dos demais */
   .nav-item.ativo {
+<<<<<<< HEAD
     color: var(--primary);
+=======
+    color: #556b2f;
+>>>>>>> 9e7c2ca48a2bea4fcb560b894873ed842e442fc5
     font-weight: 700;
   }
 
