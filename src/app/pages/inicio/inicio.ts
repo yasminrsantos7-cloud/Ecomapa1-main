@@ -104,10 +104,10 @@ export class Inicio {
     },
     {
       id: 'medicamentos', nome: 'Medicamentos', icone: 'medication_liquid',
-      termosBusca: ['medicamento', 'remedio', 'farmaco', 'farmacia'],
+      termosBusca: ['medicamento', 'medicamentos', 'remedio', 'remedios', 'farmaco', 'farmacos', 'farmacia', 'farmacias'],
       taxaReciclagem: null,
       escopoIndicador: 'Não há uma taxa única apresentada para todos os medicamentos.',
-      observacao: 'Devolva medicamentos vencidos ou em desuso em ponto participante; não descarte na pia ou no vaso.',
+      observacao: 'Devolva medicamentos vencidos ou em desuso em farmácia ou unidade participante; não descarte na pia ou no vaso.',
       destino: 'Ponto de coleta em farmácia ou unidade participante da logística reversa',
       tipoDestino: 'farmacia', corCategoria: 'var(--material-medicine)', corCategoriaClara: 'var(--surface-2)',
       fonteNome: 'Decreto Federal nº 10.388/2020', fonteUrl: 'https://www.planalto.gov.br/ccivil_03/_ato2019-2022/2020/decreto/d10388.htm'
