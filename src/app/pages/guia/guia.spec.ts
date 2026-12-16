@@ -30,10 +30,28 @@ describe('Guia', () => {
     expect(links.length).toBe(0);
   });
 
-  it('deve renderizar as seis categorias da página inicial', () => {
+  it('deve renderizar as sete categorias de resíduos', () => {
     const botoes = fixture.nativeElement.querySelectorAll('.card-atalho');
 
-    expect(botoes.length).toBe(6);
+    expect(botoes.length).toBe(7);
+  });
+
+  it('deve usar as cores correspondentes às categorias da página Início', () => {
+    const coresEsperadas: Record<string, string> = {
+      plastico: '#c84c4c',
+      papel: '#3478b9',
+      vidro: '#388653',
+      metal: '#ae8410',
+      eletronico: '#7054a0',
+      medicamentos: '#397c83',
+      pilhas: '#c86c2f'
+    };
+
+    component.categorias().forEach((categoria) => {
+      expect(categoria.cor)
+        .withContext(`cor da categoria "${categoria.id}"`)
+        .toBe(coresEsperadas[categoria.id]);
+    });
   });
 
   it('deve atualizar o guia ao selecionar metal', () => {

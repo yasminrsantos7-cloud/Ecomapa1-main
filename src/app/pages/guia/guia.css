@@ -186,7 +186,7 @@
   max-width: 1000px;
   margin: 0 auto;
   padding: 42px 24px 96px;
-  color: #2c3e50;
+  color: #4a5d23;
 }
 
 .atalhos-section {
@@ -195,7 +195,7 @@
 
 .secao-label {
   margin: 0 0 14px;
-  color: #64748b;
+  color: #556b2f;
   font-size: 15px;
 }
 
@@ -217,60 +217,19 @@
   border-radius: 16px;
   background: #fff;
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
-  color: #2c3e50;
+  color: #4a5d23;
   cursor: pointer;
   transition: transform 0.2s ease, border-color 0.2s ease;
 }
 
 .card-atalho:hover {
   transform: translateY(-2px);
+  border-color: var(--cor-categoria, #556b2f);
 }
 
 .card-atalho.ativo {
-  border-color: #72d3a1;
-  background: #f4f7f4;
-}
-
-.card-atalho.plastico:hover,
-.card-atalho.plastico.ativo {
-  border-color: #ef4444;
-  background: rgba(239, 68, 68, 0.12);
-}
-
-.card-atalho.papel:hover,
-.card-atalho.papel.ativo {
-  border-color: #3b82f6;
-  background: rgba(59, 130, 246, 0.12);
-}
-
-.card-atalho.vidro:hover,
-.card-atalho.vidro.ativo {
-  border-color: #16a34a;
-  background: rgba(34, 197, 94, 0.12);
-}
-
-.card-atalho.metal:hover,
-.card-atalho.metal.ativo {
-  border-color: #eab308;
-  background: #f6e7a1;
-}
-
-.card-atalho.eletronico:hover,
-.card-atalho.eletronico.ativo {
-  border-color: #f97316;
-  background: rgba(249, 115, 22, 0.14);
-}
-
-.card-atalho.medicamento:hover,
-.card-atalho.medicamento.ativo {
-  border-color: #397c83;
-  background: #e5f2f1;
-}
-
-.card-atalho.pilhas:hover,
-.card-atalho.pilhas.ativo {
-  border-color: #fb923c;
-  background: rgba(251, 146, 60, 0.14);
+  border-color: var(--cor-categoria, #556b2f);
+  background: var(--cor-categoria-clara, #edf2e3);
 }
 
 .card-atalho .icone {
@@ -279,67 +238,35 @@
   height: 44px;
   place-items: center;
   border-radius: 12px;
+  background: var(--cor-categoria-clara, #edf2e3);
+  color: var(--cor-categoria, #556b2f);
   font-size: 26px;
 }
 
-.card-atalho .icone-plastico {
-  font-size: 32px;
-  color: #000;
+.card-atalho .icone .material-symbols-outlined {
+  color: var(--cor-categoria, #556b2f) !important;
 }
 
-.card-atalho .icone-papel {
-  font-size: 28px;
-}
-
-.card-atalho .icone-vidro {
-  font-size: 28px;
-}
-
-.card-atalho .icone-metal {
-  font-size: 28px;
-}
-
-.card-atalho .icone-eletronico {
-  font-size: 28px;
-}
-
-.card-atalho .icone-medicamento {
-  border-radius: 12px;
-}
-
-.card-atalho .icone-medicamento,
+.card-atalho .icone-plastico { font-size: 32px; }
+.card-atalho .icone-papel,
+.card-atalho .icone-vidro,
+.card-atalho .icone-metal,
+.card-atalho .icone-eletronico,
 .card-atalho .icone-medicamento-symbol,
-.card-atalho .icone-pilhas {
-  font-size: 28px;
-}
+.card-atalho .icone-pilhas { font-size: 28px; }
+.card-atalho .icone-medicamento { border-radius: 12px; }
 
 .mascote-label.material-symbols-outlined {
   font-size: 48px;
 }
 
-.mascote-label.icone-plastico {
-  color: #000;
-}
-
-.mascote-label.icone-vidro {
-  color: #000;
-}
-
-.mascote-label.icone-metal {
-  color: #000;
-}
-
-.mascote-label.icone-eletronico {
-  color: #000;
-}
-
-.mascote-label.icone-medicamento {
-  color: #397c83;
-}
-
-.mascote-label.icone-pilhas {
-  color: #000;
-}
+.mascote-label.icone-plastico { color: #c84c4c !important; }
+.mascote-label.icone-papel { color: #3478b9 !important; }
+.mascote-label.icone-vidro { color: #388653 !important; }
+.mascote-label.icone-metal { color: #ae8410 !important; }
+.mascote-label.icone-eletronico { color: #7054a0 !important; }
+.mascote-label.icone-medicamento { color: #397c83 !important; }
+.mascote-label.icone-pilhas { color: #c86c2f !important; }
 
 .card-atalho .nome {
   font-size: 12px;
@@ -363,14 +290,14 @@
 .header-secao h2,
 .curiosidade-conteudo h2 {
   margin: 0 0 6px;
-  color: #2c3e50;
+  color: #4a5d23;
   font-size: 25px;
 }
 
 .header-secao p,
 .curiosidade-conteudo p {
   margin: 0;
-  color: #64748b;
+  color: #556b2f;
   line-height: 1.45;
 }
 
@@ -383,8 +310,8 @@
   display: inline-block;
   padding: 7px 16px;
   border-radius: 20px;
-  background: #f4f7f4;
-  color: #388b64;
+  background: #edf2e3;
+  color: #556b2f;
   font-size: 13px;
 }
 
@@ -402,27 +329,27 @@
   justify-content: center;
   padding: 28px 18px;
   border-radius: 18px;
-  background: #e7f8ef;
+  background: #edf2e3;
 }
 
 .ilustracao-box.ilustracao-plastico {
-  background: rgba(239, 68, 68, 0.12);
+  background: #fae8e6;
 }
 
 .ilustracao-box.ilustracao-papel {
-  background: rgba(59, 130, 246, 0.12);
+  background: #e5f0fa;
 }
 
 .ilustracao-box.ilustracao-vidro {
-  background: rgba(34, 197, 94, 0.12);
+  background: #e5f3e9;
 }
 
 .ilustracao-box.ilustracao-metal {
-  background: #f6e7a1;
+  background: #f8f0d7;
 }
 
 .ilustracao-box.ilustracao-eletronico {
-  background: rgba(249, 115, 22, 0.1);
+  background: #eee8f7;
 }
 
 .ilustracao-box.ilustracao-medicamento {
@@ -431,7 +358,7 @@
 }
 
 .ilustracao-box.ilustracao-pilhas {
-  background: rgba(251, 146, 60, 0.14);
+  background: #faeee4;
 }
 
 .mascote-avatar {
@@ -446,14 +373,14 @@
 
 .mascote-label {
   padding: 8px;
-  color: #388b64;
+  color: #556b2f;
   font-size: 14px;
   font-weight: 700;
   text-align: center;
 }
 
 .legenda-mascote {
-  color: #64748b;
+  color: #556b2f;
   font-size: 12px;
   font-weight: 700;
   letter-spacing: 0.5px;
@@ -478,19 +405,19 @@
   height: 42px;
   place-items: center;
   border-radius: 50%;
-  background: #f4f7f4;
+  background: #edf2e3;
   font-size: 20px;
 }
 
 .etapa-info h3 {
   margin: 0 0 4px;
-  color: #2c3e50;
+  color: #4a5d23;
   font-size: 16px;
 }
 
 .etapa-info p {
   margin: 0;
-  color: #64748b;
+  color: #556b2f;
   font-size: 14px;
   line-height: 1.4;
 }
@@ -506,7 +433,7 @@
   padding: 20px;
   border: 1px solid rgba(85, 107, 47, 0.2);
   border-radius: 20px;
-  background: #f8f2d7;
+  background: #fff;
 }
 
 .mascote-falante {
@@ -523,7 +450,7 @@
 
 .curiosidade-conteudo p {
   margin-bottom: 14px;
-  color: #2c3e50;
+  color: #4a5d23;
   font-size: 14px;
 }
 
@@ -608,14 +535,15 @@
     flex-direction: column;
     align-items: center;
     gap: 2px;
-    color: #64748b;
+    color: #556b2f;
     font-size: 11px;
     font-weight: 600;
     text-decoration: none;
   }
 
   .nav-item.ativo {
-    color: #388b64;
+    color: #556b2f;
+    font-weight: 700;
   }
 
   .nav-icone {

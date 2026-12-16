@@ -68,14 +68,14 @@
             [class.medicamento]="cat.id === 'medicamentos'"
             [class.pilhas]="cat.id === 'pilhas'"
             [class.ativo]="cat.id === categoriaSelecionadaId()"
+            [style.--cor-categoria]="cat.cor"
+            [style.--cor-categoria-clara]="cat.corFundo"
             (click)="selecionarCategoria(cat.id)"
             type="button"
           >
             <span
               class="icone"
-              [style.background-color]="cat.corFundo"
               [class.icone-medicamento]="cat.id === 'medicamentos'"
-              [style.color]="cat.id === 'medicamentos' ? '#397c83' : ['plastico', 'papel', 'vidro', 'metal', 'eletronico', 'pilhas'].includes(cat.id) ? '#000' : null"
             >
               @if (cat.icone === 'water_bottle_large' || cat.icone === 'description' || cat.icone === 'glass_cup' || cat.icone === 'home_improvement_and_tools' || cat.icone === 'devices_other' || cat.icone === 'medication_liquid' || cat.icone === 'battery_profile') {
                 <span
@@ -124,6 +124,7 @@
               <span
                 class="mascote-label material-symbols-outlined"
                 [class.icone-plastico]="guiaAtual().iconeItem === 'water_bottle_large'"
+                [class.icone-papel]="guiaAtual().iconeItem === 'description'"
                 [class.icone-vidro]="guiaAtual().iconeItem === 'glass_cup'"
                 [class.icone-metal]="guiaAtual().iconeItem === 'home_improvement_and_tools'"
                 [class.icone-eletronico]="guiaAtual().iconeItem === 'devices_other'"

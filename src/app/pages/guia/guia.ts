@@ -7,6 +7,7 @@ export interface CategoriaResiduo {
   id: string;
   nome: string;
   icone: string;
+  cor: string;
   corFundo: string;
 }
 
@@ -41,13 +42,13 @@ export class Guia {
   menuAberto = false;
 
   readonly categorias = signal<CategoriaResiduo[]>([
-    { id: 'plastico', nome: 'Plástico', icone: 'water_bottle_large', corFundo: 'rgba(239, 68, 68, 0.22)' },
-    { id: 'papel', nome: 'Papel', icone: 'description', corFundo: 'rgba(59, 130, 246, 0.22)' },
-    { id: 'vidro', nome: 'Vidro', icone: 'glass_cup', corFundo: 'rgba(34, 197, 94, 0.22)' },
-    { id: 'metal', nome: 'Metal', icone: 'home_improvement_and_tools', corFundo: '#f6e7a1' },
-    { id: 'eletronico', nome: 'Eletrônico', icone: 'devices_other', corFundo: 'rgba(249, 115, 22, 0.22)' },
-    { id: 'medicamentos', nome: 'Medicamentos', icone: 'medication_liquid', corFundo: '#e5f2f1' },
-    { id: 'pilhas', nome: 'Pilhas/Baterias', icone: 'battery_profile', corFundo: 'rgba(251, 146, 60, 0.24)' }
+    { id: 'plastico', nome: 'Plástico', icone: 'water_bottle_large', cor: '#c84c4c', corFundo: '#fae8e6' },
+    { id: 'papel', nome: 'Papel', icone: 'description', cor: '#3478b9', corFundo: '#e5f0fa' },
+    { id: 'vidro', nome: 'Vidro', icone: 'glass_cup', cor: '#388653', corFundo: '#e5f3e9' },
+    { id: 'metal', nome: 'Metal', icone: 'home_improvement_and_tools', cor: '#ae8410', corFundo: '#f8f0d7' },
+    { id: 'eletronico', nome: 'Eletrônico', icone: 'devices_other', cor: '#7054a0', corFundo: '#eee8f7' },
+    { id: 'medicamentos', nome: 'Medicamentos', icone: 'medication_liquid', cor: '#397c83', corFundo: '#e5f2f1' },
+    { id: 'pilhas', nome: 'Pilhas/Baterias', icone: 'battery_profile', cor: '#c86c2f', corFundo: '#faeee4' }
   ]);
 
   readonly categoriaSelecionadaId = signal('plastico');
