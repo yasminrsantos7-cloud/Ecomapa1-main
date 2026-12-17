@@ -147,25 +147,26 @@
   max-width: 85%;
   padding: 12px 15px;
   border-radius: 16px 16px 16px 4px;
-  background: var(--surface);
-  color: var(--text);
+  background: var(--chat-assistant-bubble);
+  color: var(--chat-message-text);
   overflow-wrap: anywhere;
 }
 
 .mensagem-chat p {
   margin: 0;
+  color: var(--chat-message-text);
   white-space: pre-wrap;
 }
 
 .mensagem-usuario {
   align-self: flex-end;
   border-radius: 16px 16px 4px 16px;
-  background: var(--surface);
-  color: var(--text);
+  background: var(--chat-user-bubble);
+  color: var(--chat-message-text);
 }
 
 .mensagem-usuario p {
-  color: var(--text) !important;
+  color: var(--chat-message-text) !important;
 }
 
 .imagem-mensagem {
@@ -201,40 +202,6 @@
   display: block;
   margin-top: 7px;
   color: var(--text);
-  text-align: center;
-}
-
-.acao-localizacao {
-  display: flex;
-  min-height: 40px;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
-  margin: 0 auto 8px;
-  padding: 8px 14px;
-  border: 1px solid var(--border);
-  border-radius: 999px;
-  background: var(--surface);
-  color: var(--text);
-  cursor: pointer;
-  font: inherit;
-  font-size: 13px;
-  font-weight: 600;
-}
-
-.acao-localizacao:disabled {
-  cursor: wait;
-  opacity: 0.65;
-}
-
-.acao-localizacao .material-symbols-outlined {
-  font-size: 19px;
-}
-
-.estado-localizacao-chat {
-  margin: 0 0 8px;
-  color: var(--text);
-  font-size: 12px;
   text-align: center;
 }
 

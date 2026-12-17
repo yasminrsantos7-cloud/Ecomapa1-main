@@ -13,6 +13,9 @@
 	--primary: #556b2f;
 	--primary-strong: #3e4f22;
 	--primary-contrast: #f8f2d7;
+	--chat-assistant-bubble: #356b3e;
+	--chat-user-bubble: #4c6b34;
+	--chat-message-text: #f8f2d7;
 	--link: #3d5a1e;
 	--danger: #a83232;
 	--success: #2f7040;
@@ -48,6 +51,9 @@
 	--primary: #91ad7c;
 	--primary-strong: #91ad7c;
 	--primary-contrast: #182014;
+	--chat-assistant-bubble: #314a34;
+	--chat-user-bubble: #3f5f43;
+	--chat-message-text: #f3eed6;
 	--link: #b8d5a5;
 	--danger: #f0a09b;
 	--success: #9cd6aa;
