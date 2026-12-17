@@ -343,12 +343,13 @@
   margin-bottom: 40px;
 }
 
-.material-summary-card {
+:host .material-summary-card {
   margin-bottom: 30px;
-  padding: 20px 24px;
-  border: 1px solid var(--border);
-  border-radius: 16px;
-  background: var(--surface);
+  padding: 0;
+  border: 0 !important;
+  border-radius: 0;
+  background: transparent !important;
+  box-shadow: none !important;
 }
 
 .material-summary-card h2 {
