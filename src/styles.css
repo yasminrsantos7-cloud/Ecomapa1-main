@@ -50,7 +50,7 @@
 	--border: #46523e;
 	--primary: #91ad7c;
 	--primary-strong: #91ad7c;
-	--primary-contrast: #182014;
+	--primary-contrast: #f3eed6;
 	--chat-assistant-bubble: #314a34;
 	--chat-user-bubble: #3f5f43;
 	--chat-message-text: #f3eed6;
@@ -909,4 +909,22 @@ body .comparison-close {
 	p {
 		overflow-wrap: anywhere;
 	}
+}
+
+/* Garante texto bege em componentes verdes, prevalecendo sobre CSS local de cada página. */
+body :is(
+	.botao-identificar, .menu-toggle-btn, .btn-reciclar, .btn-cta, .btn-submit,
+	.btn-rota-lg, .btn-rota:hover, .btn-analisar, .seletor-foto, .camera-capturar,
+	.acao-enviar, .compare-action, .compare-toggle.selected, .chip-item.ativo,
+	.btn-signup, .btn-primary, .search-bar button, .badge-status.unlocked,
+	.mensagem-chat, .mensagem-usuario
+),
+body :is(
+	.botao-identificar, .menu-toggle-btn, .btn-reciclar, .btn-cta, .btn-submit,
+	.btn-rota-lg, .btn-rota:hover, .btn-analisar, .seletor-foto, .camera-capturar,
+	.acao-enviar, .compare-action, .compare-toggle.selected, .chip-item.ativo,
+	.btn-signup, .btn-primary, .search-bar button, .badge-status.unlocked,
+	.mensagem-chat, .mensagem-usuario
+) * {
+	color: var(--primary-contrast) !important;
 }
