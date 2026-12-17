@@ -936,3 +936,10 @@ body .login-container .login-form {
 	background: transparent !important;
 	box-shadow: none !important;
 }
+
+/* A Guia mantém o cartão da seção, sem um segundo painel envolvendo ícone e etapas. */
+body .passo-a-passo-section .conteudo-fluxo {
+	border: 0 !important;
+	background: transparent !important;
+	box-shadow: none !important;
+}
