@@ -358,33 +358,44 @@
 
 .material-summary-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
-  gap: 16px;
+  grid-template-columns: repeat(auto-fit, minmax(112px, 1fr));
+  gap: 12px;
 }
 
 .material-count-card {
   aspect-ratio: auto;
-  min-height: 170px;
+  min-height: 132px;
   justify-content: center;
-  gap: 4px;
-  padding: 18px 12px;
+  gap: 2px;
+  padding: 12px 8px;
   text-align: center;
+}
+
+.material-count-card .icon-box {
+  width: 36px;
+  height: 36px;
+  flex-basis: 36px;
+  margin-bottom: 2px;
+}
+
+.material-count-card .icon-box .material-symbols-outlined {
+  font-size: 21px;
 }
 
 .material-count-card .category-name {
   margin: 0;
-  font-size: 15px;
+  font-size: 13px;
 }
 
 .material-count {
   color: var(--cor-categoria);
-  font-size: 28px;
+  font-size: 23px;
   line-height: 1.2;
 }
 
 .material-count-label {
   color: var(--text-muted);
-  font-size: 12px;
+  font-size: 10px;
 }
 
 .achievement-note {
