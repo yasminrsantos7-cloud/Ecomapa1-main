@@ -1,3 +1,5 @@
+const dotenv = require('dotenv');
+dotenv.config();
 const express = require('express');
 const cors = require('cors');
 const multer = require('multer');
@@ -21,6 +23,7 @@ const upload = multer({
   },
 });
 const ai = new GoogleGenAI({
+  apiKey: process.env.GEMINI_API_KEY,
   httpOptions: {
     timeout: 30_000,
     retryOptions: {
