@@ -59,26 +59,11 @@
           </div>
         </div>
 
-        <label class="lgpd-container" for="aceitouTermos">
-          <input 
-            type="checkbox" 
-            id="aceitouTermos" 
-            name="aceitouTermos" 
-            [(ngModel)]="aceitouTermos"
-            required
-          >
-          <span>
-            Li e concordo com os 
-            <a href="https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2018/lei/l13709.htm" target="_blank" rel="noopener noreferrer">Termos de Uso</a> e 
-            <a href="https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2018/lei/l13709.htm" target="_blank" rel="noopener noreferrer">Política de Privacidade (LGPD)</a>
-          </span>
-        </label>
-
         @if (mensagemErro) {
           <p class="login-error" role="alert">{{ mensagemErro }}</p>
         }
 
-        <button type="submit" class="btn-submit" [disabled]="carregando || !aceitouTermos">
+        <button type="submit" class="btn-submit" [disabled]="carregando">
           {{ carregando ? 'Entrando...' : 'Entrar' }}
         </button>
 

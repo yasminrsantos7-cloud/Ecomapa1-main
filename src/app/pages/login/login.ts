@@ -16,7 +16,6 @@ export class Login {
 
   email = '';
   senha = '';
-  aceitouTermos = false;
   carregando = false;
   mensagemErro = '';
 
@@ -25,11 +24,6 @@ export class Login {
   fazerLogin(event: SubmitEvent): void {
     event.preventDefault();
     this.mensagemErro = '';
-
-    if (!this.aceitouTermos) {
-      this.mensagemErro = 'Você deve concordar com os Termos e Políticas da LGPD para entrar.';
-      return;
-    }
 
     const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
     if (!this.email.trim() || !emailRegex.test(this.email.trim())) {
@@ -45,7 +39,6 @@ export class Login {
     console.log('Dados do formulário de login:', {
       email: this.email.trim(),
       senha: this.senha,
-      aceitouTermos: this.aceitouTermos,
       dataHora: new Date().toISOString()
     });
 
