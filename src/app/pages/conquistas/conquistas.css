@@ -436,7 +436,11 @@
 }
 
 :host .history-section {
-  background-color: var(--bg) !important;
+  padding: 0 !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
 }
 
 .history-section > summary {
