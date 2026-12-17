@@ -2,7 +2,6 @@ import { CommonModule } from '@angular/common';
 import { Component, inject, OnInit } from '@angular/core';
 import { Router, RouterLink } from '@angular/router';
 import { FormsModule } from '@angular/forms';
-import { ThemeSwitch } from '../../shared/theme-switch';
 import {
   BadgeProgresso,
   DadosProgresso,
@@ -19,7 +18,7 @@ export type PerfilUsuario = PerfilProgresso;
 @Component({
   selector: 'app-conquistas',
   standalone: true,
-  imports: [CommonModule, RouterLink, FormsModule, ThemeSwitch],
+  imports: [CommonModule, RouterLink, FormsModule],
   templateUrl: './conquistas.html',
   styleUrls: ['./conquistas.css']
 })
