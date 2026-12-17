@@ -202,7 +202,10 @@
   transition: background 0.2s ease;
 }
 
-.ecomapa-container .btn-reciclar,
+.ecomapa-container .btn-reciclar {
+  color: var(--primary-contrast) !important;
+}
+
 .ecomapa-container .level-badge {
   color: var(--text) !important;
 }

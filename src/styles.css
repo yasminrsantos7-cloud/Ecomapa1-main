@@ -30,8 +30,8 @@
 	--map-road: #b8c49b;
 	--map-dot: #96a68a;
 	--map-area: #e5ecd9;
-	--success-bg: #e5f1e5;
-	--success-text: #285d35;
+	--success-bg: #356b3e;
+	--success-text: #f8f2d7;
 	--disabled-bg: #e8ebe4;
 	--disabled-text: #5d6457;
 	--overlay: rgb(0 0 0 / 25%);
@@ -68,8 +68,8 @@
 	--map-road: #465444;
 	--map-dot: #64715e;
 	--map-area: #2c352a;
-	--success-bg: #2b4432;
-	--success-text: #c6ebce;
+	--success-bg: #314a34;
+	--success-text: #f3eed6;
 	--disabled-bg: #343a36;
 	--disabled-text: #d4d7d4;
 	--overlay: rgb(0 0 0 / 72%);
