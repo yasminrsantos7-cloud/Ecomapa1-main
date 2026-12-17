@@ -435,6 +435,10 @@
   margin-bottom: 24px;
 }
 
+:host .history-section {
+  background-color: var(--bg) !important;
+}
+
 .history-section > summary {
   margin-bottom: 20px;
   font-size: 22px;
