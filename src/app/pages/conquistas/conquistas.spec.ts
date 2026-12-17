@@ -42,6 +42,15 @@ describe('Conquistas', () => {
     expect(component.contagensPorMaterial.find(({ material }) => material === 'Papel')?.quantidade).toBe(0);
   });
 
+  it('deve contabilizar medicamentos e pilhas/baterias registrados', () => {
+    component.registrarDescarte('Medicamentos', 'Ponto Teste');
+    component.registrarDescarte('Pilhas/Baterias', 'Ponto Teste');
+
+    expect(component.contagensPorMaterial.find(({ material }) => material === 'Medicamentos')?.quantidade).toBe(1);
+    expect(component.contagensPorMaterial.find(({ material }) => material === 'Pilhas/Baterias')?.quantidade).toBe(1);
+    expect(component.perfil.pontosAcumulados).toBe(200);
+  });
+
   it('deve evoluir o perfil ao registrar um descarte', () => {
    
     component.registrarDescarte('Vidro (🍼)', 'Ponto Teste');
