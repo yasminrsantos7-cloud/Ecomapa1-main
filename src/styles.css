@@ -928,3 +928,11 @@ body :is(
 ) * {
 	color: var(--primary-contrast) !important;
 }
+
+/* O login mantém um único cartão externo, sem painel/sombra duplicados no formulário. */
+body .login-container .login-form-container,
+body .login-container .login-form {
+	border: 0 !important;
+	background: transparent !important;
+	box-shadow: none !important;
+}
