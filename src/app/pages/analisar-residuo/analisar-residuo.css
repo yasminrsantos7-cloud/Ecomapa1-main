@@ -23,7 +23,7 @@
   border: 0;
   border-radius: 50%;
   background: var(--primary);
-  color: var(--text);
+  color: var(--primary-contrast);
   box-shadow: var(--shadow);
   cursor: pointer;
   transition: background-color 0.2s ease, transform 0.2s ease;
@@ -35,7 +35,7 @@
 }
 
 .botao-identificar .material-symbols-outlined {
-  color: var(--text) !important;
+  color: var(--primary-contrast) !important;
   font-size: 38px;
   font-variation-settings: 'FILL' 1, 'wght' 400, 'GRAD' 0, 'opsz' 40;
 }

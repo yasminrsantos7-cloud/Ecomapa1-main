@@ -434,8 +434,8 @@
 }
 
 .badge-status.unlocked {
-  background: var(--success);
-  color: var(--success);
+  background: var(--success-bg);
+  color: var(--success-text);
 }
 
 .badge-status.locked-text {
