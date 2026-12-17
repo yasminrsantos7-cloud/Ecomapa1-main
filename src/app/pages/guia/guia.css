@@ -263,6 +263,12 @@
   text-align: center;
 }
 
+.ecomapa-container .item-selecionado-badge {
+  border-color: transparent !important;
+  background: transparent !important;
+  box-shadow: none !important;
+}
+
 .item-selecionado-badge span {
   display: inline-block;
   padding: 7px 16px;
