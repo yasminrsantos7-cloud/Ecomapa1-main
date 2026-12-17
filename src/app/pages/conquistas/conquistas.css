@@ -356,9 +356,35 @@
   font-size: 22px;
 }
 
-.material-summary-card ul {
-  columns: 2;
-  padding-left: 22px;
+.material-summary-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
+  gap: 16px;
+}
+
+.material-count-card {
+  aspect-ratio: auto;
+  min-height: 170px;
+  justify-content: center;
+  gap: 4px;
+  padding: 18px 12px;
+  text-align: center;
+}
+
+.material-count-card .category-name {
+  margin: 0;
+  font-size: 15px;
+}
+
+.material-count {
+  color: var(--cor-categoria);
+  font-size: 28px;
+  line-height: 1.2;
+}
+
+.material-count-label {
+  color: var(--text-muted);
+  font-size: 12px;
 }
 
 .achievement-note {

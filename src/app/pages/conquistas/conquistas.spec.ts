@@ -32,6 +32,16 @@ describe('Conquistas', () => {
     expect(component.historico.length).toBe(0);
   });
 
+  it('deve mostrar sete resíduos e atualizar a contagem no card correspondente', () => {
+    expect(component.contagensPorMaterial.length).toBe(7);
+    expect(component.contagensPorMaterial.every(({ quantidade }) => quantidade === 0)).toBeTrue();
+
+    component.registrarDescarte('Plástico', 'Ponto Teste');
+
+    expect(component.contagensPorMaterial.find(({ material }) => material === 'Plástico')?.quantidade).toBe(1);
+    expect(component.contagensPorMaterial.find(({ material }) => material === 'Papel')?.quantidade).toBe(0);
+  });
+
   it('deve evoluir o perfil ao registrar um descarte', () => {
    
     component.registrarDescarte('Vidro (🍼)', 'Ponto Teste');

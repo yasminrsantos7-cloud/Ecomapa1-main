@@ -38,6 +38,16 @@ export class Conquistas implements OnInit {
     { rotulo: 'Conquistas', link: '/conquistas' }, 
   ];
 
+  private readonly materiaisResumo = [
+    { material: 'Plástico', chave: 'Plástico', icone: 'water_bottle_large', cor: 'var(--material-plastic)' },
+    { material: 'Papel', chave: 'Papel e papelão', icone: 'description', cor: 'var(--material-paper)' },
+    { material: 'Vidro', chave: 'Vidro', icone: 'glass_cup', cor: 'var(--material-glass)' },
+    { material: 'Metal', chave: 'Metal', icone: 'home_improvement_and_tools', cor: 'var(--material-metal)' },
+    { material: 'Eletrônico', chave: 'Resíduos eletrônicos', icone: 'devices_other', cor: 'var(--material-electronics)' },
+    { material: 'Medicamentos', chave: 'Medicamentos', icone: 'medication_liquid', cor: 'var(--material-medicine)' },
+    { material: 'Pilhas/Baterias', chave: 'Pilhas e baterias', icone: 'battery_profile', cor: 'var(--material-battery)' },
+  ] as const;
+
   perfil: PerfilUsuario = {
     nome: 'Novo Eco Cidadão',
     nivel: 1,
@@ -226,7 +236,14 @@ export class Conquistas implements OnInit {
   }
 
   get contagensPorMaterial() {
-    return resumirDescartesPorMaterial(this.historico);
+    const quantidades = Object.fromEntries(
+      resumirDescartesPorMaterial(this.historico).map(({ material, quantidade }) => [material, quantidade]),
+    ) as Record<string, number>;
+
+    return this.materiaisResumo.map(({ chave, ...item }) => ({
+      ...item,
+      quantidade: quantidades[chave] ?? 0,
+    }));
   }
 
   get tiposDescartados(): number {

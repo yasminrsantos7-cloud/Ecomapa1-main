@@ -129,16 +129,23 @@
 
     <section class="material-summary-card">
       <h2>Descartes por tipo de resíduo</h2>
-      <p>♻️ Tipos diferentes descartados: {{ tiposDescartados }}</p>
-      <ul>
-        <li *ngFor="let item of contagensPorMaterial">
-          {{ item.material }}: {{ item.quantidade }} vezes
-        </li>
-      </ul>
-      <p class="achievement-note">
-        Todos os materiais contribuem para as quatro conquistas gerais; não há metas específicas
-        por tipo de resíduo.
-      </p>
+      <div class="material-summary-grid">
+        <article
+          *ngFor="let item of contagensPorMaterial"
+          class="category-card material-count-card"
+          [style.--cor-categoria]="item.cor"
+          [attr.aria-label]="item.material + ': ' + item.quantidade + ' descartes'"
+        >
+          <span class="icon-box">
+            <span class="material-symbols-outlined" aria-hidden="true">{{ item.icone }}</span>
+          </span>
+          <span class="category-name">{{ item.material }}</span>
+          <strong class="material-count">{{ item.quantidade }}</strong>
+          <span class="material-count-label">
+            {{ item.quantidade === 1 ? 'descarte registrado' : 'descartes registrados' }}
+          </span>
+        </article>
+      </div>
     </section>
 
     <section class="badges-section">
