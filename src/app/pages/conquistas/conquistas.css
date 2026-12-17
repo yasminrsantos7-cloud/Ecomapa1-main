@@ -357,46 +357,66 @@
 }
 
 .material-summary-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, 96px);
-  justify-content: start;
-  gap: 10px;
+  display: flex;
+  width: min(100%, 768px);
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 16px;
+  margin-inline: auto;
 }
 
 .material-count-card {
-  aspect-ratio: auto;
-  min-height: 108px;
+  flex: 0 0 180px;
+  aspect-ratio: 1;
+  min-height: 0;
   justify-content: center;
-  gap: 1px;
-  padding: 8px 5px;
+  gap: 5px;
+  padding: 12px 12px 10px;
   text-align: center;
 }
 
 .material-count-card .icon-box {
-  width: 28px;
-  height: 28px;
-  flex-basis: 28px;
-  margin-bottom: 1px;
+  width: 46px;
+  height: 46px;
+  flex-basis: 46px;
+  margin-bottom: 6px;
 }
 
 .material-count-card .icon-box .material-symbols-outlined {
-  font-size: 18px;
+  font-size: 25px;
 }
 
 .material-count-card .category-name {
-  margin: 0;
-  font-size: 11px;
+  margin-bottom: 2px;
+  font-size: 15px;
 }
 
 .material-count {
   color: var(--cor-categoria);
-  font-size: 19px;
+  font-size: 24px;
   line-height: 1.2;
 }
 
 .material-count-label {
   color: var(--text-muted);
-  font-size: 9px;
+  font-size: 11px;
+}
+
+@media (max-width: 768px) {
+  .material-summary-grid {
+    width: min(100%, 376px);
+  }
+}
+
+@media (max-width: 480px) {
+  .material-summary-grid {
+    width: 100%;
+    gap: 12px;
+  }
+
+  .material-count-card {
+    flex-basis: calc((100% - 12px) / 2);
+  }
 }
 
 .achievement-note {
