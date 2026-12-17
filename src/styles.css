@@ -13,8 +13,8 @@
 	--primary: #556b2f;
 	--primary-strong: #3e4f22;
 	--primary-contrast: #f8f2d7;
-	--chat-assistant-bubble: #356b3e;
-	--chat-user-bubble: #4c6b34;
+	--chat-assistant-bubble: var(--text);
+	--chat-user-bubble: var(--text);
 	--chat-message-text: #f8f2d7;
 	--link: #3d5a1e;
 	--danger: #a83232;
