@@ -62,6 +62,10 @@ describe('ProgressoConquistas', () => {
     expect(contexto.descartesPorMaterial?.['Vidro']).toBe(2);
     expect(contexto.descartesPorMaterial?.['Papel e papelão']).toBe(1);
     expect(contexto.perfil?.totalDescartes).toBe(2);
+    expect(contexto.perfil?.nome).toBe('Eco Cidadão');
+    expect(contexto.badges?.length).toBe(1);
+    expect(contexto.historico?.length).toBe(3);
+    expect(contexto.historico?.[0]).toEqual(dadosDeExemplo().historico[0]);
   });
 
   it('não disponibiliza progresso quando não há sessão autenticada', () => {

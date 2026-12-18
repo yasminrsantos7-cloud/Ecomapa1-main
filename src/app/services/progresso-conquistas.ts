@@ -36,9 +36,10 @@ export interface DadosProgresso {
 export interface ContextoProgressoChat {
   autenticado: boolean;
   disponivel: boolean;
-  perfil?: Omit<PerfilProgresso, 'nome'>;
+  perfil?: PerfilProgresso;
   badges?: BadgeProgresso[];
   descartesPorMaterial?: Record<string, number>;
+  historico?: RegistroProgresso[];
 }
 
 export interface ContagemMaterial {
@@ -176,16 +177,10 @@ export class ProgressoConquistas {
     return {
       autenticado: true,
       disponivel: true,
-      perfil: {
-        nivel: dados.perfil.nivel,
-        xpAtual: dados.perfil.xpAtual,
-        xpProximoNivel: dados.perfil.xpProximoNivel,
-        pontosAcumulados: dados.perfil.pontosAcumulados,
-        totalDescartes: dados.perfil.totalDescartes,
-        estagioHorta: dados.perfil.estagioHorta,
-      },
+      perfil: dados.perfil,
       badges: dados.badges,
       descartesPorMaterial,
+      historico: dados.historico,
     };
   }
 }

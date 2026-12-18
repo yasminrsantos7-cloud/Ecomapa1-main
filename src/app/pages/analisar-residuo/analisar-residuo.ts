@@ -324,6 +324,9 @@ export class AnalisarResiduo implements OnInit, OnDestroy {
       .toLocaleLowerCase();
 
     return /\bdescartei\b|\bmeus descartes\b|\bmeu historico\b|\bminhas conquistas\b|\bminha conquista\b|\bmeu progresso\b/.test(pergunta)
+      || /\b(historico|registros?)\b.{0,30}\b(descartes?|residuos?)\b/.test(pergunta)
+      || /\b(meu|minha|meus|minhas)\b.{0,30}\b(nivel|ponto|xp|horta|descarte|historico|conquista)\w*\b/.test(pergunta)
+      || /\b(qual|quanto|quantos|quantas)\b.{0,35}\b(nivel|ponto|xp|horta|descarte|historico|conquista)\w*\b/.test(pergunta)
       || /\bconquista\w*\b.*\b(tenho|obtive|desbloque|andamento|falta|progresso|papel|plastico|vidro|metal|eletronico)\w*\b/.test(pergunta)
       || /\b(quanto|quantos|quantas|em qual)\b.*\b(falta|descarte|vezes|residuo|tipo)\w*\b/.test(pergunta);
   }
