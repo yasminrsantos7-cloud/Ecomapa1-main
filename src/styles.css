@@ -643,7 +643,7 @@ body :is(
 	width: 100%;
 	max-width: none;
 	border: 0;
-	background: var(--surface);
+	background: color-mix(in srgb, var(--bg) 62%, transparent);
 	cursor: default;
 }
 
