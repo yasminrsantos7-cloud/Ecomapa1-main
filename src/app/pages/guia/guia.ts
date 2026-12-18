@@ -2,6 +2,7 @@ import { CommonModule } from '@angular/common';
 import { Component, computed, signal } from '@angular/core';
 import { Router, RouterLink } from '@angular/router';
 import { ThemeSwitch } from '../../shared/theme-switch';
+import { AuthService } from '../../services/auth.service';
 
 export interface CategoriaResiduo {
   id: string;
@@ -162,7 +163,7 @@ export class Guia {
 
   menuCabecalho: { rotulo: string; link: string }[] = [];
 
-  constructor(private readonly router: Router) {}
+  constructor(private readonly router: Router, private readonly auth: AuthService) {}
 
   selecionarCategoria(id: string): void {
     this.categoriaSelecionadaId.set(id);
@@ -186,8 +187,7 @@ export class Guia {
   }
 
   sair(): void {
-    sessionStorage.clear();
-    this.router.navigate(['/login']);
+    this.auth.sair().subscribe(() => this.router.navigate(['/login']));
   }
 
   alternarMenu(): void {

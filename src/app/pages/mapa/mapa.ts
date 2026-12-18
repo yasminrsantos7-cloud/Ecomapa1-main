@@ -4,6 +4,7 @@ import { ActivatedRoute, Router, RouterLink, RouterLinkActive } from '@angular/r
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import pontosColeta from '../../data/pontos-coleta.json';
 import { ThemeSwitch } from '../../shared/theme-switch';
+import { AuthService } from '../../services/auth.service';
 
 export interface PontoColeta {
   id: string;
@@ -41,6 +42,7 @@ interface MarcadorMapa {
 export class Mapa {
   private readonly router = inject(Router);
   private readonly route = inject(ActivatedRoute);
+  private readonly auth = inject(AuthService);
 
   menuAberto = false;
 
@@ -358,8 +360,7 @@ export class Mapa {
   }
 
   sair(): void {
-    sessionStorage.clear();
-    this.router.navigate(['/login']);
+    this.auth.sair().subscribe(() => this.router.navigate(['/login']));
   }
 
   alternarMenu(): void {

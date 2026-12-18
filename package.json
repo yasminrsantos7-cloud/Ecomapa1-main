@@ -4,9 +4,10 @@
   "scripts": {
     "ng": "ng",
     "start": "ng serve",
-    "start:api": "node server.js",
-    "start:api:prod": "node server.js",
-    "test:api": "node testes/executar-teste.js",
+    "start:api": "node server/auth-server.js",
+    "start:api:prod": "node server/auth-server.js",
+    "test:api": "node --test server/*.test.js",
+    "test:auth": "node --test server/*.test.js",
     "build": "ng build",
     "watch": "ng build --watch --configuration development",
     "test": "ng test"

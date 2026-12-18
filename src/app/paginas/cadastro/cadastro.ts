@@ -3,6 +3,7 @@ import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { Router, RouterLink } from '@angular/router';
 import { ThemeSwitch } from '../../shared/theme-switch';
+import { AuthService } from '../../services/auth.service';
 
 @Component({
   selector: 'app-cadastro',
@@ -22,11 +23,9 @@ export class Cadastro {
   mensagemErro = '';
   mensagemSucesso = '';
 
- 
-
   menuCabecalho: { rotulo: string; link: string }[] = [];
 
-  constructor(private router: Router) {}
+  constructor(private readonly router: Router, private readonly auth: AuthService) {}
 
   alternarMenu(): void {
     this.menuAberto = !this.menuAberto;
@@ -41,19 +40,20 @@ export class Cadastro {
     this.mensagemErro = '';
     this.mensagemSucesso = '';
 
-    if (!this.nome.trim()) {
+    if (this.nome.trim().length < 2) {
       this.mensagemErro = 'Por favor, informe seu nome completo.';
       return;
     }
 
+    const email = this.email.trim().toLowerCase();
     const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-    if (!this.email.trim() || !emailRegex.test(this.email.trim())) {
+    if (!email || !emailRegex.test(email)) {
       this.mensagemErro = 'Por favor, digite um e-mail válido.';
       return;
     }
 
-    if (!this.senha || this.senha.length < 6) {
-      this.mensagemErro = 'A senha deve conter no mínimo 6 dígitos.';
+    if (this.senha.length < 8) {
+      this.mensagemErro = 'A senha deve conter no mínimo 8 caracteres.';
       return;
     }
 
@@ -68,22 +68,18 @@ export class Cadastro {
     }
 
     this.carregando = true;
-
-
-    setTimeout(() => {
-      const novoUsuario = {
-        nome: this.nome.trim(),
-        email: this.email.trim(),
-        senha: this.senha
-      };
-
-      localStorage.setItem('usuario_cadastrado', JSON.stringify(novoUsuario));
-      this.mensagemSucesso = 'Cadastro realizado com sucesso! Redirecionando para o login...';
-      this.carregando = false;
-
-      setTimeout(() => {
-        this.router.navigate(['/login']);
-      }, 1500);
-    }, 1000);
+    this.auth.cadastrar({ nome: this.nome.trim(), email, senha: this.senha }).subscribe({
+      next: () => {
+        this.mensagemSucesso = 'Cadastro realizado com sucesso! Redirecionando para o login...';
+        this.senha = '';
+        this.confirmarSenha = '';
+        this.carregando = false;
+        setTimeout(() => this.router.navigate(['/login'], { queryParams: { email } }), 1200);
+      },
+      error: (error: unknown) => {
+        this.mensagemErro = this.auth.mensagemErro(error, 'Não foi possível criar a conta. Tente novamente.');
+        this.carregando = false;
+      },
+    });
   }
 }

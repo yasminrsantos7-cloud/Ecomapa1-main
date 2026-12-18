@@ -1,8 +1,9 @@
-import { Component, EventEmitter, Output } from '@angular/core';
+import { Component } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
-import { Router, RouterLink } from '@angular/router';
+import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { ThemeSwitch } from '../../shared/theme-switch';
+import { AuthService } from '../../services/auth.service';
 
 @Component({
   selector: 'app-login',
@@ -12,44 +13,45 @@ import { ThemeSwitch } from '../../shared/theme-switch';
   styleUrls: ['./login.css']
 })
 export class Login {
-  @Output() loginSucesso = new EventEmitter<void>();
-
   email = '';
   senha = '';
   carregando = false;
   mensagemErro = '';
 
-  constructor(private router: Router) {}
+  constructor(
+    private readonly router: Router,
+    private readonly route: ActivatedRoute,
+    private readonly auth: AuthService,
+  ) {
+    this.email = this.route.snapshot.queryParamMap.get('email') ?? '';
+  }
 
   fazerLogin(event: SubmitEvent): void {
     event.preventDefault();
     this.mensagemErro = '';
 
+    const email = this.email.trim().toLowerCase();
     const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-    if (!this.email.trim() || !emailRegex.test(this.email.trim())) {
+    if (!email || !emailRegex.test(email)) {
       this.mensagemErro = 'Por favor, digite um e-mail válido.';
       return;
     }
 
-    if (!this.senha || this.senha.length < 6) {
-      this.mensagemErro = 'A senha deve conter no mínimo 6 dígitos.';
+    if (this.senha.length < 8) {
+      this.mensagemErro = 'A senha deve conter no mínimo 8 caracteres.';
       return;
     }
 
-    console.log('Dados do formulário de login:', {
-      email: this.email.trim(),
-      senha: this.senha,
-      dataHora: new Date().toISOString()
-    });
-
     this.carregando = true;
-
-    sessionStorage.setItem('autenticado', 'true');
-    sessionStorage.setItem('usuarioEmail', this.email.trim());
-
-    this.loginSucesso.emit();
-    this.router.navigate(['/inicio']).finally(() => {
-      this.carregando = false;
+    this.auth.entrar({ email, senha: this.senha }).subscribe({
+      next: () => {
+        const destino = this.route.snapshot.queryParamMap.get('returnUrl') || '/inicio';
+        this.router.navigateByUrl(destino).finally(() => { this.carregando = false; });
+      },
+      error: (error: unknown) => {
+        this.mensagemErro = this.auth.mensagemErro(error, 'Não foi possível entrar. Confira seus dados.');
+        this.carregando = false;
+      },
     });
   }
 

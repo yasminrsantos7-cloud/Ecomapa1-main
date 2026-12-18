@@ -3,6 +3,7 @@ import { Component, HostListener } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { Router, RouterLink } from '@angular/router';
 import { ThemeSwitch } from '../../shared/theme-switch';
+import { AuthService } from '../../services/auth.service';
 
 interface ResiduoCategoria {
   id: string;
@@ -134,7 +135,7 @@ export class Inicio {
       .filter((categoria): categoria is ResiduoCategoria => categoria !== undefined);
   }
 
-  constructor(private router: Router) {}
+  constructor(private router: Router, private readonly auth: AuthService) {}
 
   buscarResiduo(): void {
     const busca = this.termoBusca.trim();
@@ -264,7 +265,6 @@ export class Inicio {
   }
 
   sair(): void {
-    sessionStorage.clear();
-    this.router.navigate(['/login']);
+    this.auth.sair().subscribe(() => this.router.navigate(['/login']));
   }
 }
