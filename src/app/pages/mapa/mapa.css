@@ -328,10 +328,20 @@ app-mapa .lista-toolbar {
   align-items: center;
   justify-content: space-between;
   gap: 10px;
+  padding: 8px 10px;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  background: var(--surface);
+  box-shadow: var(--shadow);
   margin-bottom: 12px;
 }
 
 app-mapa .resultado-count {
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent !important;
+  box-shadow: none !important;
   color: var(--text);
   font-size: 13px;
 }
