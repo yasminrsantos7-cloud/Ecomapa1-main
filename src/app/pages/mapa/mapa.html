@@ -133,7 +133,11 @@
     </header>
 
     <main class="conteudo-mapa" [class.lista-recolhida]="listaRecolhida()">
-      <section class="lista-pontos" aria-label="Pontos de coleta próximos">
+      <section
+        class="lista-pontos"
+        [class.lista-vazia]="!categoriasFiltro().length && !categoriaFiltro()"
+        aria-label="Pontos de coleta próximos"
+      >
         @if (categoriasFiltro().length || categoriaFiltro()) {
           <div class="lista-toolbar">
             <div class="resultado-count">

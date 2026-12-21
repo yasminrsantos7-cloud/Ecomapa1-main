@@ -969,3 +969,17 @@ body .passo-a-passo-section .conteudo-fluxo {
 	background: transparent !important;
 	box-shadow: none !important;
 }
+
+/* A lista vazia do mapa não deve parecer um cartão branco alto. */
+body app-mapa .lista-pontos.lista-vazia {
+	min-height: 0;
+	max-height: none;
+	padding: 0;
+	border: 0 !important;
+	background: transparent !important;
+	box-shadow: none !important;
+}
+
+body app-mapa .lista-pontos.lista-vazia::before {
+	display: none;
+}
