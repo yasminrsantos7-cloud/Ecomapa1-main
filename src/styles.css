@@ -976,7 +976,7 @@ body app-mapa .lista-pontos.lista-vazia {
 	max-height: none;
 	padding: 0;
 	border: 0 !important;
-	background: transparent !important;
+	background: var(--bg) !important;
 	box-shadow: none !important;
 }
 
