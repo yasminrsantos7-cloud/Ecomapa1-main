@@ -19,6 +19,8 @@ export interface PontoColeta {
   lat: number;
   lng: number;
   telefone?: string;
+  telefones?: string[];
+  idsOriginais?: string[];
 }
 
 export interface CategoriaFiltro {

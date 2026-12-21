@@ -61,22 +61,31 @@
   },
   {
     "id": "5",
-    "nome": "Ecoponto Granjas Rurais",
+    "nome": "Ponto de Coleta Granjas Rurais",
     "endereco": "R. da Mauritânia, 4 - Granjas Rurais Pres. Vargas, Salvador - BA, 41230-040, Brazil",
     "distanciaKm": 6.2,
     "status": "Aberto agora",
     "horario": "08:00 - 17:00",
     "avaliacao": 4.6,
     "categoriasAceitas": [
-      "eletronicos"
+      "eletronicos",
+      "plasticos"
     ],
     "lat": -12.93,
     "lng": -38.47,
-    "telefone": "(71) 99888-7777"
+    "telefone": "(71) 99888-7777",
+    "idsOriginais": [
+      "5",
+      "23"
+    ],
+    "telefones": [
+      "(71) 99888-7777",
+      "(71) 3321-0044"
+    ]
   },
   {
     "id": "6",
-    "nome": "Ponto de Pilhas Conselheiro Junqueira Ayres",
+    "nome": "Ponto de Coleta Conselheiro Junqueira Ayres",
     "endereco": "Rua Conselheiro Junqueira Ayres, 8 - Barris, Salvador - BA, 40070-080, Brazil",
     "distanciaKm": 2.7,
     "status": "Aberto agora",
@@ -87,7 +96,15 @@
     ],
     "lat": -12.9842,
     "lng": -38.5048,
-    "telefone": "(71) 3321-0011"
+    "telefone": "(71) 3321-0011",
+    "idsOriginais": [
+      "6",
+      "9"
+    ],
+    "telefones": [
+      "(71) 3321-0011",
+      "(71) 3321-0014"
+    ]
   },
   {
     "id": "7",
@@ -118,21 +135,6 @@
     "lat": -12.9895,
     "lng": -38.489,
     "telefone": "(71) 3321-0013"
-  },
-  {
-    "id": "9",
-    "nome": "Ponto de Pilhas Conselheiro Junqueira Ayres 2",
-    "endereco": "Rua Conselheiro Junqueira Ayres, 8 - Barris, Salvador - BA, 40070-080, Brazil",
-    "distanciaKm": 2.7,
-    "status": "Aberto agora",
-    "horario": "08:00 - 18:00",
-    "avaliacao": 4.8,
-    "categoriasAceitas": [
-      "pilhas"
-    ],
-    "lat": -12.9842,
-    "lng": -38.5048,
-    "telefone": "(71) 3321-0014"
   },
   {
     "id": "10",
@@ -166,7 +168,7 @@
   },
   {
     "id": "12",
-    "nome": "Ponto de Medicamentos Joana Angélica",
+    "nome": "Ponto de Coleta Joana Angélica",
     "endereco": "Av. Joana Angélica, 924 - Nazaré, Salvador - BA, 40045-205, Brazil",
     "distanciaKm": 2.9,
     "status": "Aberto agora",
@@ -177,22 +179,15 @@
     ],
     "lat": -12.978,
     "lng": -38.5055,
-    "telefone": "(71) 3321-0022"
-  },
-  {
-    "id": "13",
-    "nome": "Ponto de Medicamentos Joana Angélica 2",
-    "endereco": "Av. Joana Angélica, 924 - Nazaré, Salvador - BA, 40045-205, Brazil",
-    "distanciaKm": 2.9,
-    "status": "Aberto agora",
-    "horario": "08:00 - 17:00",
-    "avaliacao": 4.7,
-    "categoriasAceitas": [
-      "medicamentos"
+    "telefone": "(71) 3321-0022",
+    "idsOriginais": [
+      "12",
+      "13"
     ],
-    "lat": -12.978,
-    "lng": -38.5055,
-    "telefone": "(71) 3321-0023"
+    "telefones": [
+      "(71) 3321-0022",
+      "(71) 3321-0023"
+    ]
   },
   {
     "id": "14",
@@ -226,18 +221,27 @@
   },
   {
     "id": "16",
-    "nome": "Ponto de Metais Porto Seco",
+    "nome": "Ponto de Coleta Porto Seco",
     "endereco": "Rodovia BR-324, Km 618, s/n - Porto Seco, Salvador - BA, 41233-030, Brazil",
     "distanciaKm": 8.4,
     "status": "Aberto agora",
     "horario": "08:00 - 17:00",
     "avaliacao": 4.7,
     "categoriasAceitas": [
-      "metais"
+      "metais",
+      "papel"
     ],
     "lat": -12.91,
     "lng": -38.46,
-    "telefone": "(71) 3321-0031"
+    "telefone": "(71) 3321-0031",
+    "idsOriginais": [
+      "16",
+      "26"
+    ],
+    "telefones": [
+      "(71) 3321-0031",
+      "(71) 3321-0053"
+    ]
   },
   {
     "id": "17",
@@ -256,18 +260,27 @@
   },
   {
     "id": "18",
-    "nome": "Ponto de Metais Nova República",
+    "nome": "Ponto de Coleta Nova República",
     "endereco": "Av. Nova República, 489 - Pituba, Salvador - BA, 41905-860, Brazil",
     "distanciaKm": 5.6,
     "status": "Aberto agora",
     "horario": "08:00 - 17:00",
     "avaliacao": 4.6,
     "categoriasAceitas": [
-      "metais"
+      "metais",
+      "plasticos"
     ],
     "lat": -12.997,
     "lng": -38.464,
-    "telefone": "(71) 3321-0033"
+    "telefone": "(71) 3321-0033",
+    "idsOriginais": [
+      "18",
+      "22"
+    ],
+    "telefones": [
+      "(71) 3321-0033",
+      "(71) 3321-0043"
+    ]
   },
   {
     "id": "19",
@@ -286,18 +299,32 @@
   },
   {
     "id": "20",
-    "nome": "Ponto de Plásticos Aloísio de Carvalho Filho",
+    "nome": "Ponto de Coleta Aloísio de Carvalho Filho",
     "endereco": "R. Prof. Aloísio de Carvalho Filho, 74 - Engenho Velho de Brotas, Salvador - BA, 40243-620, Brazil",
     "distanciaKm": 2.6,
     "status": "Aberto agora",
     "horario": "08:00 - 18:00",
     "avaliacao": 4.8,
     "categoriasAceitas": [
-      "plasticos"
+      "plasticos",
+      "papel",
+      "vidro"
     ],
     "lat": -12.9877,
     "lng": -38.4987,
-    "telefone": "(71) 3321-0041"
+    "telefone": "(71) 3321-0041",
+    "idsOriginais": [
+      "20",
+      "27",
+      "32",
+      "33"
+    ],
+    "telefones": [
+      "(71) 3321-0041",
+      "(71) 3321-0054",
+      "(71) 3321-0064",
+      "(71) 3321-0065"
+    ]
   },
   {
     "id": "21",
@@ -315,53 +342,32 @@
     "telefone": "(71) 3321-0042"
   },
   {
-    "id": "22",
-    "nome": "Ponto de Plásticos Nova República 2",
-    "endereco": "Av. Nova República, 489 - Pituba, Salvador - BA, 41905-860, Brazil",
-    "distanciaKm": 5.6,
-    "status": "Aberto agora",
-    "horario": "08:00 - 17:00",
-    "avaliacao": 4.7,
-    "categoriasAceitas": [
-      "plasticos"
-    ],
-    "lat": -12.997,
-    "lng": -38.464,
-    "telefone": "(71) 3321-0043"
-  },
-  {
-    "id": "23",
-    "nome": "Ponto de Plásticos Mauritânia",
-    "endereco": "R. da Mauritânia, 4 - Granjas Rurais Pres. Vargas, Salvador - BA, 41230-040, Brazil",
-    "distanciaKm": 6.2,
-    "status": "Aberto agora",
-    "horario": "08:00 - 17:00",
-    "avaliacao": 4.6,
-    "categoriasAceitas": [
-      "plasticos"
-    ],
-    "lat": -12.93,
-    "lng": -38.47,
-    "telefone": "(71) 3321-0044"
-  },
-  {
     "id": "24",
-    "nome": "Ponto de Papel Ladeira da Independência",
+    "nome": "Ponto de Coleta Ladeira da Independência",
     "endereco": "Ladeira da Independência, 57 - Tororó, Salvador - BA, 40040-340, Brazil",
     "distanciaKm": 2.4,
     "status": "Aberto agora",
     "horario": "08:00 - 18:00",
     "avaliacao": 4.7,
     "categoriasAceitas": [
-      "papel"
+      "papel",
+      "vidro"
     ],
     "lat": -12.982,
     "lng": -38.505,
-    "telefone": "(71) 3321-0051"
+    "telefone": "(71) 3321-0051",
+    "idsOriginais": [
+      "24",
+      "31"
+    ],
+    "telefones": [
+      "(71) 3321-0051",
+      "(71) 3321-0063"
+    ]
   },
   {
     "id": "25",
-    "nome": "Ponto de Papel Cônego Pereira",
+    "nome": "Ponto de Coleta Cônego Pereira",
     "endereco": "R. Cônego Pereira, 179 - Barbalho, Salvador - BA, 40300-756, Brazil",
     "distanciaKm": 3.5,
     "status": "Aberto agora",
@@ -372,56 +378,19 @@
     ],
     "lat": -12.968,
     "lng": -38.503,
-    "telefone": "(71) 3321-0052"
-  },
-  {
-    "id": "26",
-    "nome": "Ponto de Papel Porto Seco",
-    "endereco": "Rodovia BR-324, Km 618, s/n - Porto Seco, Salvador - BA, 41233-030, Brazil",
-    "distanciaKm": 8.4,
-    "status": "Aberto agora",
-    "horario": "08:00 - 17:00",
-    "avaliacao": 4.6,
-    "categoriasAceitas": [
-      "papel"
+    "telefone": "(71) 3321-0052",
+    "idsOriginais": [
+      "25",
+      "28"
     ],
-    "lat": -12.91,
-    "lng": -38.46,
-    "telefone": "(71) 3321-0053"
-  },
-  {
-    "id": "27",
-    "nome": "Ponto de Papel Aloísio de Carvalho Filho",
-    "endereco": "R. Prof. Aloísio de Carvalho Filho, 74 - Engenho Velho de Brotas, Salvador - BA, 40243-620, Brazil",
-    "distanciaKm": 2.6,
-    "status": "Aberto agora",
-    "horario": "08:00 - 18:00",
-    "avaliacao": 4.7,
-    "categoriasAceitas": [
-      "papel"
-    ],
-    "lat": -12.9877,
-    "lng": -38.4987,
-    "telefone": "(71) 3321-0054"
-  },
-  {
-    "id": "28",
-    "nome": "Ponto de Papel Cônego Pereira 2",
-    "endereco": "R. Cônego Pereira, 179 - Barbalho, Salvador - BA, 40300-756, Brazil",
-    "distanciaKm": 3.5,
-    "status": "Aberto agora",
-    "horario": "08:00 - 17:00",
-    "avaliacao": 4.8,
-    "categoriasAceitas": [
-      "papel"
-    ],
-    "lat": -12.968,
-    "lng": -38.503,
-    "telefone": "(71) 3321-0055"
+    "telefones": [
+      "(71) 3321-0052",
+      "(71) 3321-0055"
+    ]
   },
   {
     "id": "29",
-    "nome": "Ponto de Vidro Santos Titara",
+    "nome": "Ponto de Coleta Santos Titara",
     "endereco": "R. Santos Titara, 22 - Massaranduba, Salvador - BA, 40435-480, Brazil",
     "distanciaKm": 4.5,
     "status": "Aberto agora",
@@ -432,66 +401,14 @@
     ],
     "lat": -12.922,
     "lng": -38.502,
-    "telefone": "(71) 3321-0061"
-  },
-  {
-    "id": "30",
-    "nome": "Ponto de Vidro Santos Titara 2",
-    "endereco": "R. Santos Titara, 22 - Massaranduba, Salvador - BA, 40435-480, Brazil",
-    "distanciaKm": 4.5,
-    "status": "Aberto agora",
-    "horario": "08:00 - 18:00",
-    "avaliacao": 4.7,
-    "categoriasAceitas": [
-      "vidro"
+    "telefone": "(71) 3321-0061",
+    "idsOriginais": [
+      "29",
+      "30"
     ],
-    "lat": -12.922,
-    "lng": -38.502,
-    "telefone": "(71) 3321-0062"
-  },
-  {
-    "id": "31",
-    "nome": "Ponto de Vidro Ladeira da Independência",
-    "endereco": "Ladeira da Independência, 57 - Tororó, Salvador - BA, 40040-340, Brazil",
-    "distanciaKm": 2.4,
-    "status": "Aberto agora",
-    "horario": "08:00 - 18:00",
-    "avaliacao": 4.8,
-    "categoriasAceitas": [
-      "vidro"
-    ],
-    "lat": -12.982,
-    "lng": -38.505,
-    "telefone": "(71) 3321-0063"
-  },
-  {
-    "id": "32",
-    "nome": "Ponto de Vidro Aloísio de Carvalho Filho",
-    "endereco": "R. Prof. Aloísio de Carvalho Filho, 74 - Engenho Velho de Brotas, Salvador - BA, 40243-620, Brazil",
-    "distanciaKm": 2.6,
-    "status": "Aberto agora",
-    "horario": "08:00 - 18:00",
-    "avaliacao": 4.7,
-    "categoriasAceitas": [
-      "vidro"
-    ],
-    "lat": -12.9877,
-    "lng": -38.4987,
-    "telefone": "(71) 3321-0064"
-  },
-  {
-    "id": "33",
-    "nome": "Ponto de Vidro Aloísio de Carvalho Filho 2",
-    "endereco": "R. Prof. Aloísio de Carvalho Filho, 74 - Engenho Velho de Brotas, Salvador - BA, 40243-620, Brazil",
-    "distanciaKm": 2.6,
-    "status": "Aberto agora",
-    "horario": "08:00 - 18:00",
-    "avaliacao": 4.8,
-    "categoriasAceitas": [
-      "vidro"
-    ],
-    "lat": -12.9877,
-    "lng": -38.4987,
-    "telefone": "(71) 3321-0065"
+    "telefones": [
+      "(71) 3321-0061",
+      "(71) 3321-0062"
+    ]
   }
 ]
