@@ -247,6 +247,20 @@ export class Mapa implements AfterViewInit, OnDestroy {
     return this.categorias().find((categoria) => categoria.id === id);
   }
 
+  categoriasAceitasNoLocal(ponto: PontoColeta): string[] {
+    const endereco = this.normalizarTexto(ponto.endereco);
+    const categoriasDoLocal = this.pontos()
+      .filter((outro) => outro.lat === ponto.lat
+        && outro.lng === ponto.lng
+        && this.normalizarTexto(outro.endereco) === endereco)
+      .flatMap((outro) => outro.categoriasAceitas);
+    const categoriasUnicas = new Set(categoriasDoLocal);
+
+    return this.categorias()
+      .map((categoria) => categoria.id)
+      .filter((id) => categoriasUnicas.has(id));
+  }
+
   nomeCategoria(id: string): string {
     return this.categorias().find((categoria) => categoria.id === id)?.nome
       ?? id.replace(/^./, (letra) => letra.toUpperCase());

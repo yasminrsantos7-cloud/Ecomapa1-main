@@ -556,6 +556,13 @@ app-mapa .tags-residuos {
   margin: 0 0 10px 45px;
 }
 
+app-mapa .rotulo-residuos {
+  align-self: center;
+  color: var(--text-muted);
+  font-size: 10px;
+  font-weight: 650;
+}
+
 app-mapa .tag-item {
   padding: 4px 10px;
   border-radius: 999px;

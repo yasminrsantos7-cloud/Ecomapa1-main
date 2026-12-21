@@ -193,8 +193,9 @@
                 <span>{{ ponto.endereco }}</span>
               </p>
 
-              <div class="tags-residuos">
-                @for (catId of ponto.categoriasAceitas; track catId) {
+              <div class="tags-residuos" aria-label="Resíduos aceitos neste local">
+                <span class="rotulo-residuos">Aceita:</span>
+                @for (catId of categoriasAceitasNoLocal(ponto); track catId) {
                   <span
                     class="tag-item"
                     [style.--cor-categoria]="corCategoria(catId)"
