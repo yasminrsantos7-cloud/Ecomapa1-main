@@ -1,7 +1,8 @@
 import { CommonModule } from '@angular/common';
-import { Component, computed, HostListener, inject, signal } from '@angular/core';
+import { AfterViewInit, Component, computed, ElementRef, effect, HostListener, inject, OnDestroy, signal, ViewChild } from '@angular/core';
 import { ActivatedRoute, Router, RouterLink, RouterLinkActive } from '@angular/router';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
+import * as L from 'leaflet';
 import pontosColeta from '../../data/pontos-coleta.json';
 import { ThemeSwitch } from '../../shared/theme-switch';
 import { AuthService } from '../../services/auth.service';
@@ -30,7 +31,8 @@ interface MarcadorMapa {
   id: string;
   pontos: PontoColeta[];
   categoriaId: string;
-  posicao: { left: string; top: string };
+  lat: number;
+  lng: number;
 }
 
 @Component({
@@ -39,10 +41,13 @@ interface MarcadorMapa {
   imports: [CommonModule, RouterLink, RouterLinkActive, ThemeSwitch],
   templateUrl: './mapa.html',
 })
-export class Mapa {
+export class Mapa implements AfterViewInit, OnDestroy {
   private readonly router = inject(Router);
   private readonly route = inject(ActivatedRoute);
   private readonly auth = inject(AuthService);
+  @ViewChild('mapaSatelliteHost') private mapaSatelliteHost?: ElementRef<HTMLDivElement>;
+  private mapaSatelite: L.Map | null = null;
+  private camadaMarcadores: L.LayerGroup | null = null;
 
   menuAberto = false;
 
@@ -74,7 +79,7 @@ export class Mapa {
   readonly listaRecolhida = signal(false);
   readonly mensagemCopia = signal('');
   readonly mensagemLocalizacao = signal('');
-  readonly zoomMapa = signal(1);
+  readonly zoomMapa = signal(13);
 
   readonly pontos = signal<PontoColeta[]>(pontosColeta);
 
@@ -92,6 +97,29 @@ export class Mapa {
         this.listaRecolhida.set(false);
         this.pontoSelecionado.set(this.pontosFiltrados()[0] ?? null);
       });
+  }
+
+  ngAfterViewInit(): void {
+    const host = this.mapaSatelliteHost?.nativeElement;
+    if (!host) return;
+
+    this.mapaSatelite = L.map(host, { zoomControl: false }).setView([-12.9784, -38.5014], 13);
+    L.tileLayer('https://services.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}', {
+      maxZoom: 19,
+      attribution: 'Powered by <a href="https://www.esri.com/" target="_blank" rel="noopener noreferrer">Esri</a> | Sources: Esri, Vantor, Earthstar Geographics, and the GIS User Community'
+    }).addTo(this.mapaSatelite);
+    this.camadaMarcadores = L.layerGroup().addTo(this.mapaSatelite);
+    this.mapaSatelite.on('zoomend', () => {
+      if (this.mapaSatelite) this.zoomMapa.set(this.mapaSatelite.getZoom());
+    });
+    this.sincronizarMarcadoresLeaflet(this.marcadoresMapa());
+    window.setTimeout(() => this.mapaSatelite?.invalidateSize(), 0);
+  }
+
+  ngOnDestroy(): void {
+    this.mapaSatelite?.remove();
+    this.mapaSatelite = null;
+    this.camadaMarcadores = null;
   }
 
   readonly pontosFiltrados = computed(() => {
@@ -126,7 +154,7 @@ export class Mapa {
   });
 
   readonly marcadoresMapa = computed<MarcadorMapa[]>(() => {
-    const precisao = this.zoomMapa() >= 1.15 ? 3 : 2;
+    const precisao = this.zoomMapa() >= 16 ? 5 : 3;
     const grupos = new Map<string, PontoColeta[]>();
 
     this.pontosFiltrados().forEach((ponto) => {
@@ -136,13 +164,45 @@ export class Mapa {
       grupos.set(chave, grupo);
     });
 
-    return Array.from(grupos.entries(), ([id, pontos], indice) => ({
+    return Array.from(grupos.entries(), ([id, pontos]) => ({
       id,
       pontos,
       categoriaId: pontos[0].categoriasAceitas[0],
-      posicao: this.posicaoPin(indice)
+      lat: pontos.reduce((total, ponto) => total + ponto.lat, 0) / pontos.length,
+      lng: pontos.reduce((total, ponto) => total + ponto.lng, 0) / pontos.length
     }));
   });
+
+  private readonly sincronizacaoMarcadores = effect(() => {
+    this.sincronizarMarcadoresLeaflet(this.marcadoresMapa());
+  });
+
+  private sincronizarMarcadoresLeaflet(marcadores: MarcadorMapa[]): void {
+    if (!this.camadaMarcadores) return;
+    this.camadaMarcadores.clearLayers();
+
+    for (const marcador of marcadores) {
+      const ponto = marcador.pontos[0];
+      const item = L.circleMarker([marcador.lat, marcador.lng], {
+        radius: marcador.pontos.length > 1 ? 11 : 8,
+        color: '#ffffff',
+        weight: 2,
+        fillColor: this.corCategoria(marcador.categoriaId),
+        fillOpacity: 0.98
+      });
+      item.bindTooltip(marcador.pontos.length > 1
+        ? `${marcador.pontos.length} pontos de coleta próximos`
+        : ponto.nome);
+      item.on('click', () => {
+        if (marcador.pontos.length > 1 && this.mapaSatelite) {
+          this.mapaSatelite.setView([marcador.lat, marcador.lng], Math.min(this.mapaSatelite.getZoom() + 2, 19));
+          return;
+        }
+        this.selecionarPonto(ponto);
+      });
+      item.addTo(this.camadaMarcadores);
+    }
+  }
 
   filtrarPorCategoria(idCat: string): void {
     const selecionadas = this.categoriasFiltro();
@@ -210,24 +270,9 @@ export class Mapa {
   }
 
   ajustarZoom(delta: number): void {
-    this.zoomMapa.update((zoom) => Math.min(1.35, Math.max(0.85, zoom + delta)));
-  }
-
-  selecionarMarcador(marcador: MarcadorMapa): void {
-    if (marcador.pontos.length > 1) {
-      this.ajustarZoom(0.15);
-      return;
-    }
-
-    this.selecionarPonto(marcador.pontos[0]);
-  }
-
-  marcadorSelecionado(marcador: MarcadorMapa): boolean {
-    return marcador.pontos.some((ponto) => ponto.id === this.pontoSelecionado()?.id);
-  }
-
-  marcadorEmHover(marcador: MarcadorMapa): boolean {
-    return marcador.pontos.some((ponto) => ponto.id === this.pontoEmHover());
+    if (!this.mapaSatelite) return;
+    if (delta > 0) this.mapaSatelite.zoomIn(Math.round(delta));
+    else if (delta < 0) this.mapaSatelite.zoomOut(Math.round(Math.abs(delta)));
   }
 
   abrirMapaComLocaisProximos(): void {
@@ -240,26 +285,14 @@ export class Mapa {
       return;
     }
 
-    const janela = window.open('about:blank', '_blank');
-    if (!janela) {
-      this.mensagemLocalizacao.set('Permita a abertura de novas janelas para usar sua localização.');
-      return;
-    }
-    janela.opener = null;
     this.mensagemLocalizacao.set('Obtendo sua localização...');
 
     navigator.geolocation.getCurrentPosition(
       ({ coords }) => {
-        const consulta = encodeURIComponent(`ecopontos perto de ${coords.latitude},${coords.longitude}`);
-        if (janela.closed) {
-          this.mensagemLocalizacao.set('A aba de localização foi fechada antes de abrir o Google Maps.');
-          return;
-        }
-        janela.location.href = `https://www.google.com/maps/search/?api=1&query=${consulta}`;
-        this.mensagemLocalizacao.set('Abrindo pontos próximos no Google Maps.');
+        this.mapaSatelite?.setView([coords.latitude, coords.longitude], 16);
+        this.mensagemLocalizacao.set('Mapa centralizado na sua localização.');
       },
       (error: GeolocationPositionError) => {
-        janela.close();
         const mensagem = error.code === error.PERMISSION_DENIED
           ? 'Permita o acesso à localização para encontrar pontos próximos.'
           : error.code === error.TIMEOUT
@@ -269,6 +302,11 @@ export class Mapa {
       },
       { enableHighAccuracy: false, timeout: 10000, maximumAge: 60000 }
     );
+  }
+
+  @HostListener('window:resize')
+  redimensionarMapa(): void {
+    this.mapaSatelite?.invalidateSize();
   }
 
   textoHorarioStatus(ponto: PontoColeta): string {
@@ -286,20 +324,6 @@ export class Mapa {
       .replace(/[^a-z0-9]+/g, ' ')
       .replace(/\s+/g, ' ')
       .trim();
-  }
-
-  posicaoPin(indice: number): { left: string; top: string } {
-    const posicoes = [
-      { left: 18, top: 28 }, { left: 36, top: 55 }, { left: 57, top: 36 },
-      { left: 76, top: 24 }, { left: 70, top: 68 }, { left: 30, top: 76 },
-      { left: 49, top: 18 }, { left: 86, top: 47 }, { left: 14, top: 55 }
-    ];
-    const posicao = posicoes[indice % posicoes.length];
-    const repeticao = Math.floor(indice / posicoes.length);
-    return {
-      left: `${Math.min(posicao.left + repeticao * 2, 92)}%`,
-      top: `${Math.min(posicao.top + repeticao * 2, 84)}%`
-    };
   }
 
   async copiarEndereco(endereco: string): Promise<void> {
@@ -336,6 +360,7 @@ export class Mapa {
   selecionarPonto(ponto: PontoColeta): void {
     this.pontoSelecionado.set(ponto);
     this.listaRecolhida.set(false);
+    this.mapaSatelite?.flyTo([ponto.lat, ponto.lng], Math.max(this.mapaSatelite.getZoom(), 15), { duration: 0.6 });
     setTimeout(() => {
       document.getElementById(`ponto-${ponto.id}`)?.scrollIntoView({
         behavior: 'smooth',

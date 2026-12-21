@@ -142,7 +142,10 @@
 <ng-template #conteudoAnalise>
 <main class="analisar-container" [class.conteudo-popup]="popupMode">
   @if (!popupMode) {
-    <a class="voltar" routerLink="/guia">Voltar ao guia</a>
+    <div class="analise-top-actions">
+      <a class="voltar" routerLink="/guia">Voltar ao guia</a>
+      <app-theme-switch></app-theme-switch>
+    </div>
   }
   <section class="analisar-card">
     <span class="icone material-symbols-outlined" aria-hidden="true">photo_camera</span>

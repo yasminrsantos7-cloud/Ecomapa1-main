@@ -390,6 +390,13 @@
   font-size: clamp(24px, 4vw, 32px);
 }
 
+.analise-top-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
 .voltar {
   color: var(--text);
   font-weight: 600;
