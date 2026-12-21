@@ -984,3 +984,11 @@ body app-mapa .lista-pontos.lista-vazia {
 body app-mapa .lista-pontos.lista-vazia::before {
 	display: none;
 }
+
+/* Mantém o texto e o ícone de Como chegar legíveis sobre o botão verde. */
+body app-mapa .card-ponto .btn-rota,
+body app-mapa .card-ponto .btn-rota:hover,
+body app-mapa .card-ponto .btn-rota:focus-visible,
+body app-mapa .card-ponto .btn-rota .material-symbols-outlined {
+	color: var(--primary-contrast) !important;
+}
