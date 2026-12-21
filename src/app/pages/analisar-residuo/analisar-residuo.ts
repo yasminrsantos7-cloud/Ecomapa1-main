@@ -3,6 +3,7 @@ import { Component, ElementRef, HostBinding, HostListener, inject, Input, OnDest
 import { NgTemplateOutlet } from '@angular/common';
 import { RouterLink } from '@angular/router';
 import { ProgressoConquistas } from '../../services/progresso-conquistas';
+import { ThemeSwitch } from '../../shared/theme-switch';
 
 type ConfiancaAnalise = 'alta' | 'média' | 'baixa';
 
@@ -31,7 +32,7 @@ interface CoordenadasUsuario {
 @Component({
   selector: 'app-analisar-residuo',
   standalone: true,
-  imports: [NgTemplateOutlet, RouterLink],
+  imports: [NgTemplateOutlet, RouterLink, ThemeSwitch],
   templateUrl: './analisar-residuo.html',
   styleUrl: './analisar-residuo.css',
 })
