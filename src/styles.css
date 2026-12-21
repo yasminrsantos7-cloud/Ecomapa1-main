@@ -998,3 +998,14 @@ body app-mapa .card-ponto .btn-rota .material-symbols-outlined {
 	color: var(--primary-contrast) !important;
 	-webkit-text-fill-color: var(--primary-contrast) !important;
 }
+
+/* No filtro ativo, preserve o ícone colorido sobre um disco bege de alto contraste. */
+body app-mapa .chip-item.ativo .chip-icone {
+	background-color: var(--primary-contrast) !important;
+	color: var(--cor-categoria) !important;
+}
+
+body app-mapa .chip-item.ativo .chip-icone .material-symbols-outlined {
+	color: var(--cor-categoria) !important;
+	-webkit-text-fill-color: var(--cor-categoria) !important;
+}
