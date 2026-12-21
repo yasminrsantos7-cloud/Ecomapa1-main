@@ -1367,3 +1367,12 @@ body app-mapa .recolher-lista {
     transition-duration: 0.01ms !important;
   }
 }
+
+/* Estado sem categoria selecionada: exibe a orientação sem o cartão tracejado. */
+app-mapa .empty-points.empty-selection {
+  min-height: 0;
+  padding: 12px;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+}
