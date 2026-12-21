@@ -227,44 +227,15 @@
         }
       </section>
 
-      <section class="visualizacao-mapa" aria-label="Mapa ilustrativo dos pontos de coleta">
-        <div class="mapa-mock">
-          <div class="mapa-canvas" [style.transform]="'scale(' + zoomMapa() + ')'">
-          @for (marcador of marcadoresMapa(); track marcador.id) {
-            @let ponto = marcador.pontos[0];
-            <div
-              class="pin-mapa"
-              [class.pin-ativo]="marcadorSelecionado(marcador)"
-              [class.pin-hover]="marcadorEmHover(marcador)"
-              [class.pin-cluster]="marcador.pontos.length > 1"
-              [style.--cor-categoria]="corCategoria(marcador.categoriaId)"
-              [style.left]="marcador.posicao.left"
-              [style.top]="marcador.posicao.top"
-              [attr.aria-label]="marcador.pontos.length > 1 ? marcador.pontos.length + ' pontos próximos' : ponto.nome"
-              role="button"
-              tabindex="0"
-              (click)="selecionarMarcador(marcador)"
-              (keydown.enter)="selecionarMarcador(marcador)"
-              (keydown.space)="selecionarMarcador(marcador); $event.preventDefault()"
-            >
-              @if (marcador.pontos.length > 1) {
-                <span class="pin-cluster-count">{{ marcador.pontos.length }}</span>
-              } @else {
-                <span class="material-symbols-outlined pin-icone" aria-hidden="true">{{ categoriaDoPonto(ponto)?.icone ?? 'location_on' }}</span>
-              }
-              <span class="pin-label">{{ marcador.pontos.length > 1 ? marcador.pontos.length + ' pontos próximos' : ponto.nome }}</span>
-            </div>
-          }
+      <section class="visualizacao-mapa" aria-label="Mapa de satélite dos pontos de coleta">
+        <div #mapaSatelliteHost class="mapa-satelite" aria-label="Imagem de satélite interativa"></div>
 
-          </div>
-
-          <div class="map-controls">
-            <button type="button" aria-label="Aumentar zoom" title="Aumentar zoom" (click)="ajustarZoom(0.1)">+</button>
-            <button type="button" aria-label="Diminuir zoom" title="Diminuir zoom" (click)="ajustarZoom(-0.1)">−</button>
-            <button type="button" aria-label="Abrir pontos próximos à minha localização" title="Pontos próximos" (click)="abrirMapaComLocaisProximos()">
-              <span class="material-symbols-outlined" aria-hidden="true">my_location</span>
-            </button>
-          </div>
+        <div class="map-controls">
+          <button type="button" aria-label="Aumentar zoom" title="Aumentar zoom" (click)="ajustarZoom(1)">+</button>
+          <button type="button" aria-label="Diminuir zoom" title="Diminuir zoom" (click)="ajustarZoom(-1)">−</button>
+          <button type="button" aria-label="Centralizar mapa na minha localização" title="Minha localização" (click)="abrirMapaComLocaisProximos()">
+            <span class="material-symbols-outlined" aria-hidden="true">my_location</span>
+          </button>
         </div>
 
         @if (pontoSelecionado(); as selecionado) {

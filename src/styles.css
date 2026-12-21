@@ -1,5 +1,6 @@
 /* Estilos globais da aplicação Angular. */
 @import './app/pages/mapa/mapa.css';
+@import 'leaflet/dist/leaflet.css';
 
 :root {
 	color-scheme: light;
