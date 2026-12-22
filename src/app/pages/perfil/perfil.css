@@ -117,7 +117,7 @@
   background: var(--surface-2);
 }
 
-.account-detail span, .progress-label {
+.account-detail span {
   display: block;
   margin-bottom: 5px;
   color: var(--text-muted);
@@ -127,60 +127,7 @@
 
 .account-detail strong { display: block; overflow-wrap: anywhere; font-size: 15px; }
 
-.progress-section { margin-bottom: 20px; }
-.progress-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
-
-.progress-card {
-  display: flex;
-  min-height: 156px;
-  flex-direction: column;
-  align-items: flex-start;
-  padding: 17px;
-  border: 1px solid var(--border);
-  border-radius: 15px;
-  background: var(--surface);
-  box-shadow: var(--shadow);
-}
-
-.progress-icon { margin-bottom: 10px; color: var(--primary); font-size: 25px; }
-.progress-card > strong { font-size: 27px; line-height: 1.15; }
-.progress-card .garden-stage { font-size: 16px; }
-.progress-card small { margin-top: 6px; color: var(--text-muted); font-size: 11px; line-height: 1.45; }
-
-.achievement-list, .history-list { display: flex; flex-direction: column; gap: 10px; }
-
-.achievement-item {
-  display: flex;
-  align-items: center;
-  gap: 13px;
-  padding: 13px;
-  border: 1px solid var(--border);
-  border-radius: 12px;
-  background: var(--bg);
-}
-
-.achievement-item.unlocked { border-color: var(--success); }
-.achievement-icon { color: var(--text-muted); font-size: 25px; }
-.achievement-item.unlocked .achievement-icon { color: var(--success); }
-.achievement-copy { flex: 1; min-width: 0; }
-.achievement-copy > strong, .achievement-copy > span { display: block; }
-.achievement-copy > span { margin-top: 3px; color: var(--text-muted); font-size: 12px; }
-.achievement-progress { height: 6px; margin-top: 9px; overflow: hidden; border-radius: 10px; background: var(--border); }
-.achievement-progress span { display: block; height: 100%; border-radius: inherit; background: var(--primary); }
-.achievement-percent { color: var(--text-muted); font-size: 12px; font-weight: 750; white-space: nowrap; }
-
-.materials-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 10px; }
-.material-count { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 12px 14px; border-radius: 11px; background: var(--surface-2); font-size: 13px; }
-.material-count span { overflow-wrap: anywhere; }
-.material-count strong { color: var(--primary); font-size: 18px; }
-
-.history-item { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 13px 15px; border: 1px solid var(--border); border-radius: 12px; background: var(--bg); }
-.history-item > div { min-width: 0; }
-.history-item > div > * { display: block; }
-.history-item span { margin-top: 2px; overflow-wrap: anywhere; color: var(--text-muted); font-size: 12px; }
-.history-item small { margin-top: 3px; color: var(--text-muted); font-size: 11px; }
-.history-points { color: var(--primary); white-space: nowrap; }
-.empty-history, .profile-message { margin: 0; color: var(--text-muted); }
+.profile-message { margin: 0; color: var(--text-muted); }
 .profile-link { color: var(--link); font-size: 13px; font-weight: 700; text-decoration: underline; }
 
 .password-form { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 15px; }
@@ -195,7 +142,6 @@
 .profile-success { color: var(--success); }
 
 @media (max-width: 720px) {
-  .progress-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .account-details { grid-template-columns: 1fr 1fr; }
 }
 
@@ -208,8 +154,5 @@
   .profile-avatar { width: 52px; height: 52px; flex-basis: 52px; font-size: 22px; }
   .account-details, .password-form { grid-template-columns: 1fr; }
   .section-heading { align-items: flex-start; }
-  .account-status { font-size: 0; }
-  .account-status span { font-size: 13px; }
-  .achievement-item { gap: 9px; padding: 11px; }
-  .achievement-percent { font-size: 11px; }
+  .account-status { align-items: flex-start; font-size: 11px; }
 }

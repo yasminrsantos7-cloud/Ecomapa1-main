@@ -152,26 +152,25 @@
       </div>
     </section>
 
-    <section class="badges-section">
-      <h2>Medalhas & Conquistas</h2>
-      <p>{{ conquistasObtidas }} obtidas · {{ conquistasEmAndamento }} em andamento</p>
-      <div class="badges-grid">
-        <div 
-          *ngFor="let badge of badges" 
-          class="badge-card" 
-          [class.locked]="!badge.desbloqueado"
-        >
-          <h4>{{ badge.titulo }}</h4>
-          <p>{{ badge.descricao }}</p>
-          <p>Progresso: {{ progressoDaConquista(badge) }}</p>
-          
-          <div *ngIf="badge.desbloqueado" class="badge-status unlocked">
-            Desbloqueado em {{ badge.dataDesbloqueio }}
-          </div>
-          <div *ngIf="!badge.desbloqueado" class="badge-status locked-text">
-            Bloqueado ({{ badge.progresso }}%) · Faltam {{ faltaParaConquista(badge) }}
-          </div>
+    <section class="badges-section" aria-labelledby="achievements-title">
+      <div class="achievements-heading">
+        <div>
+          <p class="achievements-eyebrow">{{ conquistasObtidas }} obtidas · {{ conquistasEmAndamento }} em andamento</p>
+          <h2 id="achievements-title">Medalhas &amp; conquistas</h2>
         </div>
+      </div>
+      <div class="achievement-list">
+        <article *ngFor="let badge of badges" class="achievement-item" [class.unlocked]="badge.desbloqueado">
+          <span class="achievement-icon material-symbols-outlined" aria-hidden="true">{{ badge.desbloqueado ? 'verified' : 'workspace_premium' }}</span>
+          <div class="achievement-copy">
+            <strong>{{ badge.titulo }}</strong>
+            <span>{{ badge.descricao }}</span>
+            <div class="achievement-progress" role="progressbar" [attr.aria-valuenow]="badge.progresso" aria-valuemin="0" aria-valuemax="100" [attr.aria-label]="'Progresso de ' + badge.titulo">
+              <span [style.width.%]="badge.progresso"></span>
+            </div>
+          </div>
+          <span class="achievement-percent">{{ badge.desbloqueado ? 'Obtida' : badge.progresso + '%' }}</span>
+        </article>
       </div>
     </section>
 

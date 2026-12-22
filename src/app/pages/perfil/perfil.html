@@ -6,7 +6,6 @@
     </a>
     <div class="navbar-actions">
       <app-account-menu></app-account-menu>
-      <app-account-menu></app-account-menu>
       <app-theme-switch></app-theme-switch>
       <button type="button" class="btn-sair" (click)="sair()" title="Sair do sistema">Sair</button>
     </div>
@@ -18,7 +17,7 @@
       <div>
         <p class="eyebrow">Sua conta EcoMapa</p>
         <h1>Meu perfil</h1>
-        <p class="profile-intro">Consulte seus dados e acompanhe sua jornada ecológica.</p>
+        <p class="profile-intro">Gerencie seus dados pessoais e a segurança da conta.</p>
       </div>
     </section>
 
@@ -62,103 +61,6 @@
           @if (mensagemPerfil) { <p class="profile-success" role="status">{{ mensagemPerfil }}</p> }
           <button type="submit" class="btn-save-password" [disabled]="salvandoPerfil">{{ salvandoPerfil ? 'Salvando...' : 'Salvar alterações' }}</button>
         </form>
-      </section>
-
-      <section class="progress-section" aria-labelledby="progress-title">
-        <div class="section-heading">
-          <div>
-            <p class="eyebrow">Seu impacto no EcoMapa</p>
-            <h2 id="progress-title">Resumo do progresso</h2>
-          </div>
-          <a routerLink="/conquistas" class="profile-link">Ver Conquistas</a>
-        </div>
-        <div class="progress-grid">
-          <article class="progress-card">
-            <span class="progress-icon material-symbols-outlined" aria-hidden="true">military_tech</span>
-            <span class="progress-label">Nível</span>
-            <strong>{{ perfil().nivel }}</strong>
-            <small>{{ perfil().xpAtual }} / {{ perfil().xpProximoNivel }} XP para o próximo</small>
-          </article>
-          <article class="progress-card">
-            <span class="progress-icon material-symbols-outlined" aria-hidden="true">stars</span>
-            <span class="progress-label">Pontos acumulados</span>
-            <strong>{{ perfil().pontosAcumulados }}</strong>
-            <small>pontos ecológicos</small>
-          </article>
-          <article class="progress-card">
-            <span class="progress-icon material-symbols-outlined" aria-hidden="true">recycling</span>
-            <span class="progress-label">Descartes registrados</span>
-            <strong>{{ perfil().totalDescartes }}</strong>
-            <small>descartes no seu histórico</small>
-          </article>
-          <article class="progress-card">
-            <span class="progress-icon material-symbols-outlined" aria-hidden="true">yard</span>
-            <span class="progress-label">Horta virtual</span>
-            <strong class="garden-stage">{{ perfil().estagioHorta }}</strong>
-            <small>estágio atual</small>
-          </article>
-        </div>
-      </section>
-
-      <section class="account-card achievements-card" aria-labelledby="achievements-title">
-        <div class="section-heading">
-          <div>
-            <p class="eyebrow">{{ conquistasObtidas() }} obtidas · {{ conquistasEmAndamento() }} em andamento</p>
-            <h2 id="achievements-title">Medalhas &amp; conquistas</h2>
-          </div>
-        </div>
-        <div class="achievement-list">
-          <article *ngFor="let badge of badges()" class="achievement-item" [class.unlocked]="badge.desbloqueado">
-            <span class="achievement-icon material-symbols-outlined" aria-hidden="true">{{ badge.desbloqueado ? 'verified' : 'workspace_premium' }}</span>
-            <div class="achievement-copy">
-              <strong>{{ badge.titulo }}</strong>
-              <span>{{ badge.descricao }}</span>
-              <div class="achievement-progress" role="progressbar" [attr.aria-valuenow]="badge.progresso" aria-valuemin="0" aria-valuemax="100" [attr.aria-label]="'Progresso de ' + badge.titulo">
-                <span [style.width.%]="badge.progresso"></span>
-              </div>
-            </div>
-            <span class="achievement-percent">{{ badge.desbloqueado ? 'Obtida' : badge.progresso + '%' }}</span>
-          </article>
-        </div>
-      </section>
-
-      <section class="account-card materials-card" aria-labelledby="materials-title">
-        <div class="section-heading">
-          <div>
-            <p class="eyebrow">{{ tiposComRegistro() }} tipos com registro</p>
-            <h2 id="materials-title">Descartes por material</h2>
-          </div>
-        </div>
-        <div class="materials-grid">
-          <div *ngFor="let item of contagensPorMaterial()" class="material-count">
-            <span>{{ item.material }}</span>
-            <strong>{{ item.quantidade }}</strong>
-          </div>
-        </div>
-      </section>
-
-      <section class="account-card history-section" aria-labelledby="history-title">
-        <div class="section-heading">
-          <div>
-            <p class="eyebrow">{{ historico().length }} registros salvos</p>
-            <h2 id="history-title">Histórico recente</h2>
-          </div>
-          <a routerLink="/conquistas" class="profile-link">Abrir histórico completo</a>
-        </div>
-        @if (historico().length === 0) {
-          <p class="empty-history">Ainda não há descartes registrados nesta conta.</p>
-        } @else {
-          <div class="history-list">
-            <article *ngFor="let item of historico() | slice:0:6" class="history-item">
-              <div>
-                <strong>{{ item.material }}</strong>
-                <span>{{ item.pontoColeta }}</span>
-                <small>{{ item.data }}</small>
-              </div>
-              <strong class="history-points">+{{ item.pontosGanhos }} pts</strong>
-            </article>
-          </div>
-        }
       </section>
 
       <section class="account-card password-card" aria-labelledby="password-title">

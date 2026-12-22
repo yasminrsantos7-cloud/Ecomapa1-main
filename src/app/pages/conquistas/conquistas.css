@@ -340,8 +340,35 @@
 }
 
 .badges-section {
-  margin-bottom: 40px;
+  margin-bottom: 20px;
+  padding: clamp(18px, 3vw, 26px);
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  background: var(--surface);
+  box-shadow: var(--shadow);
 }
+
+.achievements-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 19px;
+}
+
+.achievements-heading h2 { margin: 0; font-size: 21px; }
+.achievements-eyebrow { margin: 0 0 5px; color: var(--text-muted); font-size: 11px; font-weight: 750; letter-spacing: .09em; text-transform: uppercase; }
+.achievement-list { display: flex; flex-direction: column; gap: 10px; }
+.achievement-item { display: flex; align-items: center; gap: 13px; padding: 13px; border: 1px solid var(--border); border-radius: 12px; background: var(--bg); }
+.achievement-item.unlocked { border-color: var(--success); }
+.achievement-icon { color: var(--text-muted); font-size: 25px; }
+.achievement-item.unlocked .achievement-icon { color: var(--success); }
+.achievement-copy { flex: 1; min-width: 0; }
+.achievement-copy > strong, .achievement-copy > span { display: block; }
+.achievement-copy > span { margin-top: 3px; color: var(--text-muted); font-size: 12px; }
+.achievement-progress { height: 6px; margin-top: 9px; overflow: hidden; border-radius: 10px; background: var(--border); }
+.achievement-progress span { display: block; height: 100%; border-radius: inherit; background: var(--primary); }
+.achievement-percent { color: var(--text-muted); font-size: 12px; font-weight: 750; white-space: nowrap; }
 
 :host .material-summary-card {
   margin-bottom: 30px;
@@ -426,11 +453,6 @@
   font-size: 13px;
 }
 
-.badges-section h2 {
-  font-size: 22px;
-  margin-bottom: 20px;
-}
-
 .history-section {
   margin-bottom: 24px;
 }
@@ -452,62 +474,6 @@
 
 .history-section[open] > summary {
   margin-bottom: 16px;
-}
-
-.badges-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-  gap: 20px;
-}
-
-.badge-card {
-  background: var(--surface);
-  padding: 20px;
-  border-radius: 16px;
-  text-align: center;
-  box-shadow: var(--shadow);
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: space-between;
-}
-
-.badge-card.locked {
-  opacity: 0.6;
-  filter: grayscale(80%);
-}
-
-.badge-icon {
-  font-size: 40px;
-  margin-bottom: 10px;
-}
-
-.badge-card h4 {
-  margin: 0 0 8px 0;
-  font-size: 16px;
-}
-
-.badge-card p {
-  font-size: 12px;
-  color: var(--text);
-  margin-bottom: 14px;
-}
-
-.badge-status {
-  font-size: 11px;
-  font-weight: bold;
-  padding: 4px 8px;
-  border-radius: 6px;
-}
-
-.badge-status.unlocked {
-  background: var(--success-bg);
-  color: var(--success-text);
-}
-
-.badge-status.locked-text {
-  background: var(--surface);
-  color: var(--text);
 }
 
 .empty-history {
@@ -607,14 +573,8 @@
     width: 100%;
   }
 
-  .badges-grid {
-    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
-    gap: 12px;
-  }
-
-  .badge-card {
-    padding: 16px 12px;
-  }
+  .achievement-item { gap: 9px; padding: 11px; }
+  .achievement-percent { font-size: 11px; }
 }
 
 @media (max-width: 480px) {
