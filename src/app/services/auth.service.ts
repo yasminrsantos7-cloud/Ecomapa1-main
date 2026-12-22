@@ -16,7 +16,7 @@ interface RespostaUsuario {
 @Injectable({ providedIn: 'root' })
 export class AuthService {
   private readonly http = inject(HttpClient);
-  private readonly api = 'http://localhost:3000/api/auth';
+  private readonly api = '/api/auth';
   private readonly usuarioSignal = signal<UsuarioSessao | null>(null);
   readonly usuarioAtual = this.usuarioSignal.asReadonly();
   readonly autenticado = computed(() => this.usuarioSignal() !== null);

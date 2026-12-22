@@ -42,6 +42,18 @@ test('API autentica, protege a sessão, valida a origem e troca senha via cookie
   const health = await fetch(`${baseUrl}/api/health`);
   assert.equal(health.status, 200);
 
+  const productionPreflight = await fetch(`${baseUrl}/api/auth/login`, {
+    method: 'OPTIONS',
+    headers: {
+      Origin: 'https://ecomapaia.vercel.app',
+      'Access-Control-Request-Method': 'POST',
+      'Access-Control-Request-Headers': 'content-type',
+    },
+  });
+  assert.equal(productionPreflight.status, 204);
+  assert.equal(productionPreflight.headers.get('access-control-allow-origin'), 'https://ecomapaia.vercel.app');
+  assert.equal(productionPreflight.headers.get('access-control-allow-credentials'), 'true');
+
   const blockedOrigin = await fetch(`${baseUrl}/api/auth/register`, {
     method: 'POST',
     headers: { Origin: 'https://nao-autorizado.example', 'Content-Type': 'application/json' },

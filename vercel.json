@@ -1,0 +1,15 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "rewrites": [
+    {
+      "source": "/api/:path*",
+      "has": [
+        {
+          "type": "host",
+          "value": "ecomapaia.vercel.app"
+        }
+      ],
+      "destination": "https://ecomapa-api.vercel.app/api/:path*"
+    }
+  ]
+}

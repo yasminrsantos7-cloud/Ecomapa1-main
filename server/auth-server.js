@@ -11,6 +11,7 @@ const accountService = new AuthService(
 const AUTH_COOKIE = 'ecomapa_session';
 const allowedOrigins = new Set([
   'http://localhost:4200',
+  'https://ecomapaia.vercel.app',
   ...(process.env.FRONTEND_ORIGIN ? [process.env.FRONTEND_ORIGIN] : []),
 ]);
 
