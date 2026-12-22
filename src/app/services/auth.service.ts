@@ -1,6 +1,7 @@
 import { HttpClient, HttpErrorResponse } from '@angular/common/http';
 import { Injectable, computed, inject, signal } from '@angular/core';
 import { Observable, catchError, map, of, tap } from 'rxjs';
+import { apiUrl } from './api-url';
 
 export interface UsuarioSessao {
   id: string;
@@ -16,7 +17,7 @@ interface RespostaUsuario {
 @Injectable({ providedIn: 'root' })
 export class AuthService {
   private readonly http = inject(HttpClient);
-  private readonly api = '/api/auth';
+  private readonly api = apiUrl('/api/auth');
   private readonly usuarioSignal = signal<UsuarioSessao | null>(null);
   readonly usuarioAtual = this.usuarioSignal.asReadonly();
   readonly autenticado = computed(() => this.usuarioSignal() !== null);
@@ -74,7 +75,7 @@ export class AuthService {
       return error.error.erro;
     }
     if (error instanceof HttpErrorResponse && error.status === 0) {
-      return 'Não foi possível conectar ao servidor de contas. Verifique se a API está rodando.';
+      return 'Não foi possível conectar ao servidor de contas. Verifique se o serviço está disponível.';
     }
     return fallback;
   }

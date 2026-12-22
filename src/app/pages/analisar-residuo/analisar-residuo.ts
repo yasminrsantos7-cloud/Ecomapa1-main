@@ -3,6 +3,7 @@ import { Component, ElementRef, HostBinding, HostListener, inject, Input, OnDest
 import { NgTemplateOutlet } from '@angular/common';
 import { RouterLink } from '@angular/router';
 import { ProgressoConquistas } from '../../services/progresso-conquistas';
+import { apiUrl } from '../../services/api-url';
 import { ThemeSwitch } from '../../shared/theme-switch';
 
 type ConfiancaAnalise = 'alta' | 'média' | 'baixa';
@@ -95,7 +96,7 @@ export class AnalisarResiduo implements OnInit, OnDestroy {
 
   verificarApi(): void {
     this.apiOnline.set(null);
-    this.http.get<{ status: string }>('http://localhost:3000/api/health').subscribe({
+    this.http.get<{ status: string }>(apiUrl('/api/health')).subscribe({
       next: (resposta) => this.apiOnline.set(resposta.status === 'ok'),
       error: () => this.apiOnline.set(false),
     });
@@ -373,7 +374,7 @@ export class AnalisarResiduo implements OnInit, OnDestroy {
     this.carregando.set(true);
 
     this.http
-      .post<{ resposta: string }>('http://localhost:3000/api/chat-residuo', formData)
+      .post<{ resposta: string }>(apiUrl('/api/chat-residuo'), formData)
       .subscribe({
         next: ({ resposta }) => {
           if (requestId !== this.chatRequestId) return;
@@ -408,7 +409,7 @@ export class AnalisarResiduo implements OnInit, OnDestroy {
     this.carregando.set(true);
 
     this.http
-      .post<ResultadoAnalise>('http://localhost:3000/api/analisar-residuo', formData)
+      .post<ResultadoAnalise>(apiUrl('/api/analisar-residuo'), formData)
       .subscribe({
         next: (resultado) => {
           this.resultado.set(resultado);
@@ -418,7 +419,7 @@ export class AnalisarResiduo implements OnInit, OnDestroy {
           const mensagem = error.error?.erro;
           const mensagemPorStatus =
             error.status === 0
-              ? 'API não conectada. Confira se npm run start:api está rodando na porta 3000.'
+              ? 'Não foi possível conectar à API. Verifique se o serviço está disponível.'
               : error.status === 429
                 ? 'Limite de uso atingido. A quota do Gemini pode estar esgotada; aguarde o reset do limite.'
                 : error.status === 503
@@ -460,7 +461,7 @@ export class AnalisarResiduo implements OnInit, OnDestroy {
 
   private mensagemErroPorStatus(status: number): string {
     if (status === 0) {
-      return 'API não conectada. Confira se npm run start:api está rodando na porta 3000.';
+      return 'Não foi possível conectar à API. Verifique se o serviço está disponível.';
     }
     if (status === 429) {
       return 'Limite de uso atingido. Aguarde a renovação da quota do Gemini.';
