@@ -1,9 +1,14 @@
 <div class="ecomapa-container profile-page">
   <header class="navbar">
-    <a class="logo" routerLink="/inicio" aria-label="EcoMapa - Início">
-      <span class="logo-icon" aria-hidden="true">🌱</span>
-      <span class="logo-text">EcoMapa</span>
-    </a>
+    <div class="navbar-brand">
+      <a class="back-to-site" routerLink="/inicio" aria-label="Voltar para a página inicial" title="Voltar para a página inicial">
+        <span class="material-symbols-outlined" aria-hidden="true">arrow_back</span>
+      </a>
+      <a class="logo" routerLink="/inicio" aria-label="EcoMapa - Início">
+        <span class="logo-icon" aria-hidden="true">🌱</span>
+        <span class="logo-text">EcoMapa</span>
+      </a>
+    </div>
     <div class="navbar-actions">
       <app-account-menu></app-account-menu>
       <app-theme-switch></app-theme-switch>
@@ -13,7 +18,6 @@
 
   <main class="profile-main">
     <section class="profile-heading">
-      <span class="profile-avatar" aria-hidden="true">{{ usuario()?.nome?.charAt(0)?.toUpperCase() || '🌱' }}</span>
       <div>
         <p class="eyebrow">Sua conta EcoMapa</p>
         <h1>Meu perfil</h1>
