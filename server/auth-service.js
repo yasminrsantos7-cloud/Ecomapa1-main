@@ -145,6 +145,21 @@ class AuthService {
     }
   }
 
+  async updateName(userId, name) {
+    const normalizedName = typeof name === 'string' ? name.trim() : '';
+    if (normalizedName.length < 2 || normalizedName.length > 100) {
+      throw Object.assign(new Error('Informe um nome entre 2 e 100 caracteres.'), { status: 400 });
+    }
+    return this.withMutationLock(async () => {
+      const users = await this.readUsers();
+      const index = users.findIndex((candidate) => candidate.id === userId);
+      if (index < 0) throw Object.assign(new Error('Conta não encontrada.'), { status: 404 });
+      users[index] = { ...users[index], nome: normalizedName };
+      await this.writeUsers(users);
+      return publicUser(users[index]);
+    });
+  }
+
   async changePassword(userId, currentPassword, newPassword) {
     if (typeof newPassword !== 'string' || newPassword.length < PASSWORD_MIN_LENGTH || newPassword.length > PASSWORD_MAX_LENGTH) {
       throw Object.assign(new Error(`A nova senha deve ter entre ${PASSWORD_MIN_LENGTH} e ${PASSWORD_MAX_LENGTH} caracteres.`), { status: 400 });

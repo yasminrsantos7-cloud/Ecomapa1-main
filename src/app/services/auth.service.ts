@@ -47,6 +47,13 @@ export class AuthService {
     );
   }
 
+  atualizarNome(nome: string): Observable<UsuarioSessao> {
+    return this.http.patch<RespostaUsuario>(`${this.api}/profile`, { nome }, { withCredentials: true }).pipe(
+      map(({ usuario }) => usuario),
+      tap((usuario) => this.definirUsuario(usuario)),
+    );
+  }
+
   alterarSenha(senhaAtual: string, novaSenha: string): Observable<void> {
     return this.http.patch<{ mensagem: string }>(
       `${this.api}/password`,

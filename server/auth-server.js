@@ -104,6 +104,17 @@ app.get('/api/auth/me', requireSession, (request, response) => {
   response.json({ usuario: request.usuario });
 });
 
+app.patch('/api/auth/profile', validateOrigin, requireSession, async (request, response) => {
+  try {
+    const usuario = await accountService.updateName(request.usuario.id, request.body?.nome);
+    return response.json({ usuario });
+  } catch (error) {
+    return response.status(error.status || 500).json({
+      erro: error.status ? error.message : 'Não foi possível atualizar o perfil.',
+    });
+  }
+});
+
 app.patch('/api/auth/password', validateOrigin, requireSession, async (request, response) => {
   try {
     await accountService.changePassword(

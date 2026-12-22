@@ -71,6 +71,30 @@ test('API autentica, protege a sessão, valida a origem e troca senha via cookie
   assert.equal(identity.status, 200);
   assert.equal((await identity.json()).usuario.id, publicUser.id);
 
+  const updateWithoutSession = await fetch(`${baseUrl}/api/auth/profile`, {
+    method: 'PATCH',
+    headers: { Origin: 'http://localhost:4200', 'Content-Type': 'application/json' },
+    body: JSON.stringify({ nome: 'Nome Alterado' }),
+  });
+  assert.equal(updateWithoutSession.status, 401);
+
+  const invalidProfile = await fetch(`${baseUrl}/api/auth/profile`, {
+    method: 'PATCH',
+    headers: { Origin: 'http://localhost:4200', 'Content-Type': 'application/json', Cookie: cookie },
+    body: JSON.stringify({ nome: 'x' }),
+  });
+  assert.equal(invalidProfile.status, 400);
+
+  const profileUpdate = await fetch(`${baseUrl}/api/auth/profile`, {
+    method: 'PATCH',
+    headers: { Origin: 'http://localhost:4200', 'Content-Type': 'application/json', Cookie: cookie },
+    body: JSON.stringify({ nome: 'Pessoa Atualizada' }),
+  });
+  assert.equal(profileUpdate.status, 200);
+  assert.equal((await profileUpdate.json()).usuario.nome, 'Pessoa Atualizada');
+  const updatedIdentity = await fetch(`${baseUrl}/api/auth/me`, { headers: { Cookie: cookie } });
+  assert.equal((await updatedIdentity.json()).usuario.nome, 'Pessoa Atualizada');
+
   const wrongCurrentPassword = await fetch(`${baseUrl}/api/auth/password`, {
     method: 'PATCH',
     headers: { Origin: 'http://localhost:4200', 'Content-Type': 'application/json', Cookie: cookie },

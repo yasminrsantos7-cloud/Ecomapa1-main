@@ -11,6 +11,7 @@ import {
   resumirDescartesPorMaterial,
 } from '../../services/progresso-conquistas';
 import { AuthService } from '../../services/auth.service';
+import { AccountMenu } from '../../shared/account-menu';
 import { ThemeSwitch } from '../../shared/theme-switch';
 
 export type Badge = BadgeProgresso;
@@ -20,7 +21,7 @@ export type PerfilUsuario = PerfilProgresso;
 @Component({
   selector: 'app-conquistas',
   standalone: true,
-  imports: [CommonModule, RouterLink, FormsModule, ThemeSwitch],
+  imports: [CommonModule, RouterLink, FormsModule, AccountMenu, ThemeSwitch],
   templateUrl: './conquistas.html',
   styleUrls: ['./conquistas.css']
 })

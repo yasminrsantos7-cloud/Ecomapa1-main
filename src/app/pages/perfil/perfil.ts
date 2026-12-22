@@ -2,6 +2,7 @@ import { CommonModule } from '@angular/common';
 import { Component, OnInit, computed, inject, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { Router, RouterLink } from '@angular/router';
+import { AccountMenu } from '../../shared/account-menu';
 import { ThemeSwitch } from '../../shared/theme-switch';
 import { AuthService, UsuarioSessao } from '../../services/auth.service';
 import {
@@ -27,7 +28,7 @@ const CONQUISTAS_INICIAIS: BadgeProgresso[] = [
 @Component({
   selector: 'app-perfil',
   standalone: true,
-  imports: [CommonModule, FormsModule, RouterLink, ThemeSwitch],
+  imports: [CommonModule, FormsModule, RouterLink, AccountMenu, ThemeSwitch],
   templateUrl: './perfil.html',
   styleUrl: './perfil.css',
 })
@@ -47,6 +48,10 @@ export class Perfil implements OnInit {
   readonly conquistasObtidas = computed(() => this.badges().filter((badge) => badge.desbloqueado).length);
   readonly conquistasEmAndamento = computed(() => this.badges().filter((badge) => !badge.desbloqueado && badge.progresso > 0).length);
 
+  nomeEditado = '';
+  salvandoPerfil = false;
+  mensagemPerfil = '';
+  erroPerfil = '';
   senhaAtual = '';
   novaSenha = '';
   confirmarNovaSenha = '';
@@ -73,6 +78,7 @@ export class Perfil implements OnInit {
   private carregarPerfil(usuario: UsuarioSessao): void {
     this.carregando.set(false);
     this.usuario.set(usuario);
+    this.nomeEditado = usuario.nome;
     const dados = this.progressoConquistas.carregar(this.progressoConquistas.obterChaveDoUsuarioAtual());
     if (dados) {
       this.perfil.set(dados.perfil);
@@ -81,6 +87,33 @@ export class Perfil implements OnInit {
     } else {
       this.perfil.update((perfil) => ({ ...perfil, nome: usuario.nome }));
     }
+  }
+
+  salvarPerfil(event: SubmitEvent): void {
+    event.preventDefault();
+    this.erroPerfil = '';
+    this.mensagemPerfil = '';
+    const nome = this.nomeEditado.trim();
+    if (nome.length < 2 || nome.length > 100) {
+      this.erroPerfil = 'Informe um nome entre 2 e 100 caracteres.';
+      return;
+    }
+    this.salvandoPerfil = true;
+    this.auth.atualizarNome(nome).subscribe({
+      next: (usuario) => {
+        this.usuario.set(usuario);
+        this.perfil.update((perfil) => ({ ...perfil, nome: usuario.nome }));
+        this.progressoConquistas.salvar(this.progressoConquistas.obterChaveDoUsuarioAtual(), {
+          perfil: this.perfil(), badges: this.badges(), historico: this.historico(),
+        });
+        this.mensagemPerfil = 'Perfil atualizado.';
+        this.salvandoPerfil = false;
+      },
+      error: (error: unknown) => {
+        this.erroPerfil = this.auth.mensagemErro(error, 'Não foi possível atualizar seu perfil.');
+        this.salvandoPerfil = false;
+      },
+    });
   }
 
   alterarSenha(event: SubmitEvent): void {

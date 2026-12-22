@@ -4,6 +4,7 @@ import { ActivatedRoute, Router, RouterLink, RouterLinkActive } from '@angular/r
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import * as L from 'leaflet';
 import pontosColeta from '../../data/pontos-coleta.json';
+import { AccountMenu } from '../../shared/account-menu';
 import { ThemeSwitch } from '../../shared/theme-switch';
 import { AuthService } from '../../services/auth.service';
 
@@ -40,7 +41,7 @@ interface MarcadorMapa {
 @Component({
   selector: 'app-mapa',
   standalone: true,
-  imports: [CommonModule, RouterLink, RouterLinkActive, ThemeSwitch],
+  imports: [CommonModule, RouterLink, RouterLinkActive, AccountMenu, ThemeSwitch],
   templateUrl: './mapa.html',
 })
 export class Mapa implements AfterViewInit, OnDestroy {

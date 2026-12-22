@@ -5,6 +5,8 @@
       <span class="logo-text">EcoMapa</span>
     </a>
     <div class="navbar-actions">
+      <app-account-menu></app-account-menu>
+      <app-account-menu></app-account-menu>
       <app-theme-switch></app-theme-switch>
       <button type="button" class="btn-sair" (click)="sair()" title="Sair do sistema">Sair</button>
     </div>
@@ -48,6 +50,18 @@
             <strong>{{ usuario()?.criadoEm | date:'dd/MM/yyyy' }}</strong>
           </div>
         </div>
+      </section>
+
+      <section class="account-card" aria-labelledby="edit-profile-title">
+        <div class="section-heading">
+          <div><p class="eyebrow">Informações pessoais</p><h2 id="edit-profile-title">Editar perfil</h2></div>
+        </div>
+        <form class="password-form" (submit)="salvarPerfil($event)">
+          <label class="password-field"><span>Nome</span><input name="nomePerfil" type="text" [(ngModel)]="nomeEditado" minlength="2" maxlength="100" autocomplete="name" required></label>
+          @if (erroPerfil) { <p class="profile-error" role="alert">{{ erroPerfil }}</p> }
+          @if (mensagemPerfil) { <p class="profile-success" role="status">{{ mensagemPerfil }}</p> }
+          <button type="submit" class="btn-save-password" [disabled]="salvandoPerfil">{{ salvandoPerfil ? 'Salvando...' : 'Salvar alterações' }}</button>
+        </form>
       </section>
 
       <section class="progress-section" aria-labelledby="progress-title">

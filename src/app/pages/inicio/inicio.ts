@@ -2,6 +2,7 @@ import { CommonModule } from '@angular/common';
 import { Component, HostListener } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { Router, RouterLink } from '@angular/router';
+import { AccountMenu } from '../../shared/account-menu';
 import { ThemeSwitch } from '../../shared/theme-switch';
 import { AuthService } from '../../services/auth.service';
 
@@ -33,7 +34,7 @@ export interface MetricaDashboard {
 @Component({
   selector: 'app-inicio',
   standalone: true,
-  imports: [CommonModule, FormsModule, RouterLink, ThemeSwitch],
+  imports: [CommonModule, FormsModule, RouterLink, AccountMenu, ThemeSwitch],
   templateUrl: './inicio.html',
   styleUrls: ['./inicio.css']
 })

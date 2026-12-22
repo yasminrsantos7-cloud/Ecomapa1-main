@@ -1,6 +1,7 @@
 import { CommonModule } from '@angular/common';
 import { Component, computed, signal } from '@angular/core';
 import { Router, RouterLink } from '@angular/router';
+import { AccountMenu } from '../../shared/account-menu';
 import { ThemeSwitch } from '../../shared/theme-switch';
 import { AuthService } from '../../services/auth.service';
 
@@ -33,7 +34,7 @@ export interface DetalheGuia {
 @Component({
   selector: 'app-guia',
   standalone: true,
-  imports: [CommonModule, RouterLink, ThemeSwitch],
+  imports: [CommonModule, RouterLink, AccountMenu, ThemeSwitch],
   templateUrl: './guia.html',
   styleUrls: ['./guia.css']
 })
