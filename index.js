@@ -1,5 +1,7 @@
-// Vercel detects this root entrypoint as the Express backend.
-require('express');
-const { app } = require('./server/auth-server');
+const express = require('express');
+const { app: authApp } = require('./server/auth-server');
+
+const app = express();
+app.use(authApp);
 
 module.exports = app;
