@@ -31,7 +31,7 @@
         </button>
         <header class="chat-header">
           <span class="material-symbols-outlined" aria-hidden="true">local_florist</span>
-          <div>
+          <div class="chat-titulo">
             <h1 id="titulo-identificacao-popup">Ecomi</h1>
             <p [class.api-online]="apiOnline() === true" [class.api-offline]="apiOnline() === false">
               @if (apiOnline() === true) {
@@ -43,6 +43,16 @@
               }
             </p>
           </div>
+          <button
+            class="chat-limpar"
+            type="button"
+            (click)="limparHistoricoChat()"
+            aria-label="Limpar as conversas"
+            title="Limpar as conversas"
+          >
+            <span class="material-symbols-outlined" aria-hidden="true">delete_sweep</span>
+            <span>Limpar</span>
+          </button>
         </header>
 
         <section class="chat-mensagens" aria-label="Conversa com o assistente" aria-live="polite">

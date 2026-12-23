@@ -1,7 +1,8 @@
 import { HttpClient, HttpErrorResponse } from '@angular/common/http';
-import { Component, ElementRef, HostBinding, HostListener, inject, Input, OnDestroy, OnInit, signal, ViewChild } from '@angular/core';
+import { Component, effect, ElementRef, HostBinding, HostListener, inject, Input, OnDestroy, OnInit, signal, ViewChild } from '@angular/core';
 import { NgTemplateOutlet } from '@angular/common';
 import { RouterLink } from '@angular/router';
+import { AuthService } from '../../services/auth.service';
 import { ProgressoConquistas } from '../../services/progresso-conquistas';
 import { apiUrl } from '../../services/api-url';
 import { ThemeSwitch } from '../../shared/theme-switch';
@@ -39,6 +40,7 @@ interface CoordenadasUsuario {
 })
 export class AnalisarResiduo implements OnInit, OnDestroy {
   private readonly http = inject(HttpClient);
+  private readonly auth = inject(AuthService);
   private readonly progressoConquistas = inject(ProgressoConquistas);
 
   private static nextInputId = 0;
@@ -71,12 +73,17 @@ export class AnalisarResiduo implements OnInit, OnDestroy {
   readonly cameraAberta = signal(false);
 
   readonly chatFotoInputId = `chat-foto-${AnalisarResiduo.nextInputId++}`;
+  private chaveHistoricoChat: string | null = null;
   private readonly urlsChat = new Set<string>();
   private cameraStream: MediaStream | null = null;
   private cameraVideoElement: HTMLVideoElement | null = null;
   private cameraRequestId = 0;
   private chatRequestId = 0;
   private locationRequestId = 0;
+  private readonly sincronizarHistoricoConta = effect(() => {
+    const email = this.auth.usuarioAtual()?.email ?? sessionStorage.getItem('usuarioEmail');
+    this.atualizarContaHistorico(email);
+  });
 
   @ViewChild('cameraPreview')
   set cameraPreview(element: ElementRef<HTMLVideoElement> | undefined) {
@@ -110,7 +117,15 @@ export class AnalisarResiduo implements OnInit, OnDestroy {
     this.chatRequestId += 1;
     this.locationRequestId += 1;
     this.fecharCamera();
-    this.mensagensChat.set([this.mensagemInicialChat]);
+    this.mensagensChat.update((mensagens) => mensagens.map((mensagem) => {
+      if (!mensagem.imagemUrl) return mensagem;
+      const marcadorImagem = '[Imagem enviada]';
+      return {
+        role: mensagem.role,
+        texto: mensagem.texto ? `${mensagem.texto}\n${marcadorImagem}` : marcadorImagem,
+      };
+    }));
+    this.salvarHistoricoChat();
     this.mensagemChat.set('');
     this.mensagemLocalizacaoChat.set('');
     this.localizandoPontos.set(false);
@@ -348,6 +363,7 @@ export class AnalisarResiduo implements OnInit, OnDestroy {
       ...historico,
       { role: 'user', texto, imagemUrl: fotoUrl },
     ]);
+    this.salvarHistoricoChat();
 
     const formData = new FormData();
     if (texto) formData.append('mensagem', texto);
@@ -382,6 +398,7 @@ export class AnalisarResiduo implements OnInit, OnDestroy {
             ...mensagens,
             { role: 'model', texto: resposta },
           ]);
+          this.salvarHistoricoChat();
           this.carregando.set(false);
         },
         error: (error: HttpErrorResponse) => {
@@ -451,6 +468,19 @@ export class AnalisarResiduo implements OnInit, OnDestroy {
     return nomes[id] ?? id;
   }
 
+  limparHistoricoChat(): void {
+    this.chatRequestId += 1;
+    this.fecharCamera();
+    this.limparFotoChatPendente();
+    this.mensagemChat.set('');
+    this.erro.set('');
+    this.carregando.set(false);
+    for (const url of this.urlsChat) URL.revokeObjectURL(url);
+    this.urlsChat.clear();
+    this.mensagensChat.set([this.mensagemInicialChat]);
+    this.salvarHistoricoChat();
+  }
+
   ngOnDestroy(): void {
     this.fecharCamera();
     this.limparPrevia();
@@ -469,6 +499,66 @@ export class AnalisarResiduo implements OnInit, OnDestroy {
     if (status === 503) return 'Serviço ocupado, tente novamente';
     if (status === 504) return 'O serviço demorou para responder. Tente novamente.';
     return `Não foi possível enviar a mensagem (HTTP ${status}).`;
+  }
+
+  private atualizarContaHistorico(email: string | null): void {
+    const chave = email?.trim()
+      ? `ecomapa:chat:v1:${encodeURIComponent(email.trim().toLowerCase())}`
+      : null;
+    if (chave === this.chaveHistoricoChat) return;
+
+    this.chaveHistoricoChat = chave;
+    this.chatRequestId += 1;
+    this.carregando.set(false);
+    this.popupAberto.set(false);
+    this.mensagemChat.set('');
+    this.mensagemLocalizacaoChat.set('');
+    this.localizandoPontos.set(false);
+    this.coordenadasCompartilhadas.set(null);
+    this.erro.set('');
+    this.fecharCamera();
+    this.limparFotoChatPendente();
+    for (const url of this.urlsChat) URL.revokeObjectURL(url);
+    this.urlsChat.clear();
+    this.mensagensChat.set([this.mensagemInicialChat]);
+    if (chave) this.carregarHistoricoChat(chave);
+  }
+
+  private carregarHistoricoChat(chave: string): void {
+    try {
+      const salvo = localStorage.getItem(chave);
+      if (!salvo) return;
+      const dados: unknown = JSON.parse(salvo);
+      if (!Array.isArray(dados)) return;
+      const mensagens = dados.filter((item): item is MensagemChat => {
+        if (typeof item !== 'object' || item === null) return false;
+        const mensagem = item as MensagemChat;
+        return (mensagem.role === 'user' || mensagem.role === 'model')
+          && typeof mensagem.texto === 'string';
+      }).map(({ role, texto }) => ({ role, texto }));
+      if (mensagens.length) this.mensagensChat.set([this.mensagemInicialChat, ...mensagens]);
+    } catch {
+      // Ignora dados locais corrompidos ou indisponibilidade do armazenamento do navegador.
+    }
+  }
+
+  private salvarHistoricoChat(): void {
+    if (!this.chaveHistoricoChat) return;
+    const mensagens = this.mensagensChat().slice(1).map(({ role, texto, imagemUrl }) => ({
+      role,
+      texto: imagemUrl
+        ? `${texto}${texto ? '\n' : ''}[Imagem enviada]`
+        : texto,
+    })).filter(({ texto }) => texto.trim().length > 0);
+    try {
+      if (mensagens.length) {
+        localStorage.setItem(this.chaveHistoricoChat, JSON.stringify(mensagens));
+      } else {
+        localStorage.removeItem(this.chaveHistoricoChat);
+      }
+    } catch {
+      // A indisponibilidade ou quota local não deve impedir o uso do chat.
+    }
   }
 
   private limparFotoChatPendente(limparUrl = true): void {

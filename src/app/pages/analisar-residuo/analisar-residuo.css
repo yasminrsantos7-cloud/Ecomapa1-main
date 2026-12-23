@@ -114,6 +114,37 @@
   color: var(--text);
 }
 
+.chat-titulo {
+  min-width: 0;
+  flex: 1;
+}
+
+.chat-limpar {
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  padding: 7px 10px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--surface-2);
+  color: var(--text);
+  font: inherit;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.chat-limpar .material-symbols-outlined {
+  color: inherit !important;
+  font-size: 18px;
+}
+
+.chat-limpar:hover {
+  background: var(--surface-raised);
+}
+
 .chat-header > .material-symbols-outlined {
   color: var(--text) !important;
   font-size: 36px;
