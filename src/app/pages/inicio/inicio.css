@@ -381,6 +381,40 @@
 
 
 @media (max-width: 768px) {
+  .navbar {
+    height: 72px;
+    justify-content: space-between;
+    padding: 0 14px 0 68px;
+  }
+
+  .navbar-left {
+    display: flex;
+    align-items: center;
+    margin-right: auto;
+  }
+
+  .logo {
+    position: static;
+    left: auto;
+    transform: none;
+    font-size: 16px;
+  }
+
+  .navbar-right {
+    margin-left: auto;
+  }
+
+  .navbar-right .menu {
+    display: none;
+  }
+
+  .navbar-right .btn-sair {
+    height: 36px;
+    margin: 0;
+    padding: 6px 10px;
+    font-size: 12px;
+  }
+
   .main-content {
     padding: 40px 16px;
   }

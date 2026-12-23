@@ -543,6 +543,30 @@
 }
 
 @media (max-width: 768px) {
+  .navbar {
+    height: 72px;
+    justify-content: space-between;
+    padding: 0 14px 0 68px;
+  }
+
+  .logo {
+    margin-right: auto;
+    font-size: 16px;
+    text-align: left;
+  }
+
+  .navbar .navbar-actions {
+    position: static;
+    margin-left: auto;
+  }
+
+  .navbar .navbar-actions .btn-sair {
+    height: 36px;
+    margin: 0;
+    padding: 6px 10px;
+    font-size: 12px;
+  }
+
   .menu {
     display: none; 
   }

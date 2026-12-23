@@ -451,11 +451,37 @@
   cursor: pointer;
 }
 
-.bottom-nav-mobile {
-  display: none;
+/* ---------- Responsivo ---------- */
+@media (max-width: 767px) {
+  .navbar {
+    height: 72px;
+    justify-content: space-between;
+    padding: 0 14px 0 68px;
+  }
+
+  .logo {
+    margin-right: auto;
+    font-size: 16px;
+    text-align: left;
+  }
+
+  .navbar .menu {
+    display: none;
+  }
+
+  .navbar .navbar-actions {
+    position: static;
+    margin-left: auto;
+  }
+
+  .navbar .navbar-actions .btn-sair {
+    height: 36px;
+    margin: 0;
+    padding: 6px 10px;
+    font-size: 12px;
+  }
 }
 
-/* ---------- Responsivo ---------- */
 @media (max-width: 700px) {
   .menu {
     display: none;
@@ -515,40 +541,6 @@
     text-align: center;
   }
 
-  .bottom-nav-mobile {
-    position: fixed;
-    right: 0;
-    bottom: 0;
-    left: 0;
-    z-index: 1000;
-    display: flex;
-    height: 62px;
-    justify-content: space-around;
-    align-items: center;
-    background: var(--surface);
-    box-shadow: var(--shadow);
-  }
-
-  .nav-item {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 2px;
-    color: var(--text-muted);
-    font-size: 11px;
-    font-weight: 600;
-    text-decoration: none;
-  }
-
-  /* corrigido: item ativo agora se diferencia dos demais */
-  .nav-item.ativo {
-    color: var(--primary);
-    font-weight: 700;
-  }
-
-  .nav-icone {
-    font-size: 20px;
-  }
 }
 
 @media (max-width: 480px) {
