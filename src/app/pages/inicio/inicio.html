@@ -60,7 +60,7 @@
       <h1>Pequenas atitudes,<br>um planeta mais feliz!</h1>
       <p>Entenda os impactos do descarte e compare materiais.</p>
 
-      <div class="search-bar">
+      <div class="search-bar" [class.dashboard-mode]="modoDashboard">
         <input
           type="text"
           [(ngModel)]="termoBusca"
@@ -71,8 +71,6 @@
         <button *ngIf="modoDashboard" type="button" class="btn-clear" (click)="limparBusca()" title="Limpar busca">
           Limpar
         </button>
-
-        <button type="button" (click)="buscarResiduo()">Buscar</button>
       </div>
     </section>
 
