@@ -373,8 +373,9 @@ export class AnalisarResiduo implements OnInit, OnDestroy {
       formData.append('latitude', String(localizacao.latitude));
       formData.append('longitude', String(localizacao.longitude));
     }
+    // Mantém o histórico completo na interface, mas limita o contexto enviado à API.
     formData.append('historico', JSON.stringify(
-      historico.map(({ role, texto: conteudo }) => ({ role, text: conteudo })),
+      historico.slice(-8).map(({ role, texto: conteudo }) => ({ role, text: conteudo })),
     ));
     const conversaSobreProgresso = this.consultaProgressoPessoal(texto)
       || historico.some((mensagem) =>
