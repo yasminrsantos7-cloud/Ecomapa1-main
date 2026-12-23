@@ -135,7 +135,7 @@
 .password-field input { width: 100%; min-height: 44px; padding: 10px 12px; border: 1px solid var(--border); border-radius: 9px; background: var(--surface-2); color: var(--text); font: inherit; }
 .password-field input:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
 .password-field small { color: var(--text-muted); font-size: 11px; font-weight: 400; }
-.btn-save-password { width: 100%; min-height: 44px; justify-self: stretch; padding: 10px 12px; border: 0; border-radius: 9px; background: var(--primary); color: var(--primary-contrast); font: inherit; font-size: 13px; font-weight: 750; cursor: pointer; }
+.btn-save-password { width: auto; min-height: 44px; justify-self: start; padding: 10px 12px; border: 0; border-radius: 9px; background: var(--primary); color: var(--primary-contrast); font: inherit; font-size: 13px; font-weight: 750; cursor: pointer; }
 .btn-save-password:disabled { cursor: progress; opacity: .65; }
 .profile-error, .profile-success { grid-column: 1 / -1; margin: 0; font-size: 13px; font-weight: 700; }
 .profile-error { color: var(--danger); }
