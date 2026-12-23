@@ -88,12 +88,11 @@
 }
 
 .botao-fechar-popup {
-  position: absolute;
-  top: 12px;
-  right: 12px;
-  z-index: 1;
+  display: grid;
+  flex: 0 0 auto;
   width: 40px;
   height: 40px;
+  place-items: center;
   margin: 0;
   border: 0;
   border-radius: 50%;

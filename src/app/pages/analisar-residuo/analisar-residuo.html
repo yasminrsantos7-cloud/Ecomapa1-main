@@ -21,14 +21,6 @@
         aria-labelledby="titulo-identificacao-popup"
         (click)="$event.stopPropagation()"
       >
-        <button
-          class="botao-fechar-popup"
-          type="button"
-          (click)="fecharPopup()"
-          aria-label="Fechar identificação de resíduo"
-        >
-          <span aria-hidden="true">&times;</span>
-        </button>
         <header class="chat-header">
           <span class="material-symbols-outlined" aria-hidden="true">local_florist</span>
           <div class="chat-titulo">
@@ -52,6 +44,14 @@
           >
             <span class="material-symbols-outlined" aria-hidden="true">delete_sweep</span>
             <span>Limpar</span>
+          </button>
+          <button
+            class="botao-fechar-popup"
+            type="button"
+            (click)="fecharPopup()"
+            aria-label="Fechar identificação de resíduo"
+          >
+            <span aria-hidden="true">&times;</span>
           </button>
         </header>
 
