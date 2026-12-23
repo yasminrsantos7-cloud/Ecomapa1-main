@@ -1,9 +1,9 @@
 <div class="ecomapa-container">
   <header class="navbar">
-    <div class="logo">
-      <span class="logo-icon">🌱</span>
+    <a class="logo" routerLink="/inicio" aria-label="EcoMapa - Página inicial">
+      <span class="logo-icon" aria-hidden="true">🌱</span>
       <span class="logo-text">EcoMapa</span>
-    </div>
+    </a>
 
     <nav class="menu" aria-label="Navegação principal">
       <a *ngFor="let item of menuCabecalho" [routerLink]="item.link">
