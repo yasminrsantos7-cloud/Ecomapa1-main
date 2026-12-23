@@ -186,10 +186,14 @@
 }
 
 .erro-chat {
-  margin: 0;
+  margin: 0 14px;
   padding: 10px 20px;
-  background: var(--danger);
-  color: var(--primary-contrast);
+  border: 1px solid var(--danger);
+  border-left-width: 4px;
+  border-radius: 8px;
+  background: var(--surface-2);
+  color: var(--danger) !important;
+  font-weight: 650;
 }
 
 .chat-compositor {
