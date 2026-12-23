@@ -29,7 +29,7 @@ export class Conquistas implements OnInit {
   private readonly progressoConquistas = inject(ProgressoConquistas);
   private chaveProgresso: string | null = null;
 
-  constructor(private readonly router: Router, private readonly auth: AuthService) {}
+  constructor(private readonly router: Router, readonly auth: AuthService) {}
 
   menuAberto = false;
 

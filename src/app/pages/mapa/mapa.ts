@@ -47,7 +47,7 @@ interface MarcadorMapa {
 export class Mapa implements AfterViewInit, OnDestroy {
   private readonly router = inject(Router);
   private readonly route = inject(ActivatedRoute);
-  private readonly auth = inject(AuthService);
+  readonly auth = inject(AuthService);
   @ViewChild('mapaSatelliteHost') private mapaSatelliteHost?: ElementRef<HTMLDivElement>;
   private mapaSatelite: L.Map | null = null;
   private camadaMarcadores: L.LayerGroup | null = null;

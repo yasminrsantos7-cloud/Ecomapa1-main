@@ -1,16 +1,32 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { provideHttpClient } from '@angular/common/http';
 import { provideRouter } from '@angular/router';
+import { signal, WritableSignal } from '@angular/core';
+import { of } from 'rxjs';
+import { AuthService } from '../../services/auth.service';
 import { Inicio } from './inicio';
 
 describe('Inicio', () => {
   let component: Inicio;
   let fixture: ComponentFixture<Inicio>;
+  let autenticado: WritableSignal<boolean>;
 
   beforeEach(async () => {
+    autenticado = signal(false);
     await TestBed.configureTestingModule({
       imports: [Inicio],
-      providers: [provideRouter([]), provideHttpClient()]
+      providers: [
+        provideRouter([]),
+        provideHttpClient(),
+        {
+          provide: AuthService,
+          useValue: {
+            autenticado,
+            usuarioAtual: signal(null),
+            sair: () => of(undefined),
+          },
+        },
+      ]
     }).compileComponents();
 
     fixture = TestBed.createComponent(Inicio);
@@ -29,6 +45,29 @@ describe('Inicio', () => {
 
     expect(cabecalho).toBeTruthy();
     expect(links.length).toBe(0);
+  });
+
+  it('deve ocultar Minha conta e Sair sem sessão, mantendo o modo escuro', () => {
+    const cabecalho: HTMLElement = fixture.nativeElement.querySelector('.navbar');
+
+    expect(cabecalho.querySelector('app-account-menu')).toBeNull();
+    expect(cabecalho.querySelector('.btn-sair')).toBeNull();
+    expect(cabecalho.querySelector('app-theme-switch')).not.toBeNull();
+  });
+
+  it('deve mostrar os controles ao autenticar e ocultá-los ao encerrar a sessão', () => {
+    const cabecalho: HTMLElement = fixture.nativeElement.querySelector('.navbar');
+
+    autenticado.set(true);
+    fixture.detectChanges();
+    expect(cabecalho.querySelector('app-account-menu .account-trigger')).not.toBeNull();
+    expect(cabecalho.querySelector('.btn-sair')).not.toBeNull();
+
+    autenticado.set(false);
+    fixture.detectChanges();
+    expect(cabecalho.querySelector('app-account-menu')).toBeNull();
+    expect(cabecalho.querySelector('.btn-sair')).toBeNull();
+    expect(cabecalho.querySelector('app-theme-switch')).not.toBeNull();
   });
 
   it('deve incluir medicamentos e pilhas/baterias nas categorias', () => {

@@ -33,7 +33,7 @@ const CONQUISTAS_INICIAIS: BadgeProgresso[] = [
   styleUrl: './perfil.css',
 })
 export class Perfil implements OnInit {
-  private readonly auth = inject(AuthService);
+  readonly auth = inject(AuthService);
   private readonly progressoConquistas = inject(ProgressoConquistas);
   private readonly router = inject(Router);
 

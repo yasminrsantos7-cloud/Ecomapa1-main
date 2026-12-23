@@ -164,7 +164,7 @@ export class Guia {
 
   menuCabecalho: { rotulo: string; link: string }[] = [];
 
-  constructor(private readonly router: Router, private readonly auth: AuthService) {}
+  constructor(private readonly router: Router, readonly auth: AuthService) {}
 
   selecionarCategoria(id: string): void {
     this.categoriaSelecionadaId.set(id);

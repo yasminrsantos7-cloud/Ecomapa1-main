@@ -7,18 +7,20 @@ import { AuthService } from '../services/auth.service';
   standalone: true,
   imports: [RouterLink],
   template: `
-    <div class="account-menu">
-      <button type="button" class="account-trigger" aria-label="Abrir opções da conta" [attr.aria-expanded]="aberto()" (click)="alternarMenu()">
-        <span class="material-symbols-outlined">account_circle</span>
-      </button>
-      @if (aberto()) {
-        <div class="account-popover" role="menu">
-          <span class="account-name">{{ auth.usuarioAtual()?.nome || 'Minha conta' }}</span>
-          <a routerLink="/perfil" role="menuitem" (click)="aberto.set(false)">Meu perfil</a>
-          <button type="button" role="menuitem" (click)="trocarConta()">Trocar de conta</button>
-        </div>
-      }
-    </div>
+    @if (auth.autenticado()) {
+      <div class="account-menu">
+        <button type="button" class="account-trigger" aria-label="Abrir opções da conta" [attr.aria-expanded]="aberto()" (click)="alternarMenu()">
+          <span class="material-symbols-outlined" aria-hidden="true">account_circle</span>
+        </button>
+        @if (aberto()) {
+          <div class="account-popover" role="menu">
+            <span class="account-name">{{ auth.usuarioAtual()?.nome || 'Minha conta' }}</span>
+            <a routerLink="/perfil" role="menuitem" (click)="aberto.set(false)">Meu perfil</a>
+            <button type="button" role="menuitem" (click)="trocarConta()">Trocar de conta</button>
+          </div>
+        }
+      </div>
+    }
   `,
   styles: [`
     :host { display:inline-flex; }

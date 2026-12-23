@@ -136,7 +136,7 @@ export class Inicio {
       .filter((categoria): categoria is ResiduoCategoria => categoria !== undefined);
   }
 
-  constructor(private router: Router, private readonly auth: AuthService) {}
+  constructor(private router: Router, readonly auth: AuthService) {}
 
   buscarResiduo(): void {
     const busca = this.termoBusca.trim();
