@@ -29,10 +29,7 @@
   transition: background-color 0.2s ease, transform 0.2s ease;
 }
 
-.botao-identificar:hover {
-  background: var(--surface);
-  transform: translateY(-2px);
-}
+.botao-identificar:hover { background: var(--surface); transform: translateY(-2px); }
 
 .botao-identificar .material-symbols-outlined {
   color: var(--primary-contrast) !important;
@@ -93,7 +90,6 @@
   width: 40px;
   height: 40px;
   place-items: center;
-  margin: 0;
   border: 0;
   border-radius: 50%;
   background: var(--surface);
@@ -138,10 +134,6 @@
 .chat-limpar .material-symbols-outlined {
   color: inherit !important;
   font-size: 18px;
-}
-
-.chat-limpar:hover {
-  background: var(--surface-raised);
 }
 
 .chat-header > .material-symbols-outlined {
@@ -203,10 +195,6 @@
   border-radius: 16px 16px 4px 16px;
   background: var(--chat-user-bubble);
   color: var(--chat-message-text);
-}
-
-.mensagem-usuario p {
-  color: var(--chat-message-text) !important;
 }
 
 .imagem-mensagem {
@@ -282,10 +270,6 @@
   color: var(--link);
   cursor: pointer;
   font: inherit;
-}
-
-.acao-chat:hover {
-  background: var(--surface);
 }
 
 .acao-chat:disabled {
@@ -483,16 +467,7 @@ h1 {
   color: var(--danger);
 }
 
-.btn-verificar {
-  display: block;
-  margin: 8px auto 0;
-  border: 0;
-  background: transparent;
-  color: var(--primary-contrast);
-  cursor: pointer;
-  font-weight: 600;
-  text-decoration: underline;
-}
+.btn-verificar { display: block; margin: 8px auto 0; border: 0; background: transparent; color: var(--primary-contrast); cursor: pointer; font-weight: 600; text-decoration: underline; }
 
 .seletor-foto {
   display: inline-block;
@@ -639,9 +614,14 @@ input[type='file']:focus-visible + .seletor-foto {
     border-radius: 18px 18px 0 0;
   }
 
-  .chat-header {
-    padding: 20px 22px 14px;
-  }
+  .chat-header { gap: 8px; padding: 16px 12px 12px; }
+
+  .chat-header > .material-symbols-outlined { font-size: 28px; }
+  .chat-header h1 { font-size: 17px; }
+  .chat-header p { font-size: 12px; }
+  .chat-limpar { padding: 7px 8px; }
+  .chat-limpar > span:last-child { display: none; }
+  .botao-fechar-popup { width: 36px; height: 36px; font-size: 26px; }
 
   .chat-mensagens {
     padding: 18px 14px;
