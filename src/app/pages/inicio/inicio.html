@@ -59,19 +59,6 @@
     <section class="hero-section">
       <h1>Pequenas atitudes,<br>um planeta mais feliz!</h1>
       <p>Entenda os impactos do descarte e compare materiais.</p>
-
-      <div class="search-bar" [class.dashboard-mode]="modoDashboard">
-        <input
-          type="text"
-          [(ngModel)]="termoBusca"
-          placeholder="O que você quer descartar?"
-          (keyup.enter)="buscarResiduo()"
-        >
-
-        <button *ngIf="modoDashboard" type="button" class="btn-clear" (click)="limparBusca()" title="Limpar busca">
-          Limpar
-        </button>
-      </div>
     </section>
 
     <div class="dashboard-header" *ngIf="modoDashboard">
