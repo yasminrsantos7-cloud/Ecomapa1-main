@@ -188,6 +188,16 @@
   white-space: pre-wrap;
 }
 
+.horario-mensagem {
+  display: block;
+  margin-top: 4px;
+  color: var(--chat-message-text);
+  font-size: 10px;
+  line-height: 1.2;
+  opacity: .75;
+  text-align: right;
+}
+
 .mensagem-usuario {
   align-self: flex-end;
   border-radius: 16px 16px 4px 16px;

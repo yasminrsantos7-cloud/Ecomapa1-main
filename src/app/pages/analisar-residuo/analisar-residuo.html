@@ -64,6 +64,9 @@
               @if (mensagem.texto) {
                 <p>{{ mensagem.texto }}</p>
               }
+              @if (mensagem.horario) {
+                <time class="horario-mensagem" [dateTime]="mensagem.horario | date:'yyyy-MM-ddTHH:mm:ss'" [attr.title]="mensagem.horario | date:'dd/MM/yyyy HH:mm'">{{ mensagem.horario | date:'HH:mm' }}</time>
+              }
             </article>
           }
           @if (carregando()) {

@@ -1,6 +1,6 @@
 import { HttpClient, HttpErrorResponse } from '@angular/common/http';
 import { Component, effect, ElementRef, HostBinding, HostListener, inject, Input, OnDestroy, OnInit, signal, ViewChild } from '@angular/core';
-import { NgTemplateOutlet } from '@angular/common';
+import { DatePipe, NgTemplateOutlet } from '@angular/common';
 import { RouterLink } from '@angular/router';
 import { AuthService } from '../../services/auth.service';
 import { ProgressoConquistas } from '../../services/progresso-conquistas';
@@ -24,6 +24,7 @@ interface MensagemChat {
   role: 'user' | 'model';
   texto: string;
   imagemUrl?: string;
+  horario?: number;
 }
 
 interface CoordenadasUsuario {
@@ -34,7 +35,7 @@ interface CoordenadasUsuario {
 @Component({
   selector: 'app-analisar-residuo',
   standalone: true,
-  imports: [NgTemplateOutlet, RouterLink, ThemeSwitch],
+  imports: [DatePipe, NgTemplateOutlet, RouterLink, ThemeSwitch],
   templateUrl: './analisar-residuo.html',
   styleUrl: './analisar-residuo.css',
 })
@@ -62,6 +63,7 @@ export class AnalisarResiduo implements OnInit, OnDestroy {
   private readonly mensagemInicialChat: MensagemChat = {
     role: 'model',
     texto: 'Olá! Envie uma foto ou pergunte sobre o descarte de resíduos.',
+    horario: Date.now(),
   };
   readonly mensagensChat = signal<MensagemChat[]>([this.mensagemInicialChat]);
   readonly mensagemChat = signal('');
@@ -123,6 +125,7 @@ export class AnalisarResiduo implements OnInit, OnDestroy {
       return {
         role: mensagem.role,
         texto: mensagem.texto ? `${mensagem.texto}\n${marcadorImagem}` : marcadorImagem,
+        horario: mensagem.horario,
       };
     }));
     this.salvarHistoricoChat();
@@ -361,7 +364,7 @@ export class AnalisarResiduo implements OnInit, OnDestroy {
     const fotoUrl = this.fotoChatUrl() ?? undefined;
     this.mensagensChat.set([
       ...historico,
-      { role: 'user', texto, imagemUrl: fotoUrl },
+      { role: 'user', texto, imagemUrl: fotoUrl, horario: Date.now() },
     ]);
     this.salvarHistoricoChat();
 
@@ -397,7 +400,7 @@ export class AnalisarResiduo implements OnInit, OnDestroy {
           if (requestId !== this.chatRequestId) return;
           this.mensagensChat.update((mensagens) => [
             ...mensagens,
-            { role: 'model', texto: resposta },
+            { role: 'model', texto: resposta, horario: Date.now() },
           ]);
           this.salvarHistoricoChat();
           this.carregando.set(false);
@@ -536,7 +539,11 @@ export class AnalisarResiduo implements OnInit, OnDestroy {
         const mensagem = item as MensagemChat;
         return (mensagem.role === 'user' || mensagem.role === 'model')
           && typeof mensagem.texto === 'string';
-      }).map(({ role, texto }) => ({ role, texto }));
+      }).map(({ role, texto, horario }) => ({
+        role,
+        texto,
+        horario: typeof horario === 'number' && Number.isFinite(horario) ? horario : undefined,
+      }));
       if (mensagens.length) this.mensagensChat.set([this.mensagemInicialChat, ...mensagens]);
     } catch {
       // Ignora dados locais corrompidos ou indisponibilidade do armazenamento do navegador.
@@ -545,11 +552,12 @@ export class AnalisarResiduo implements OnInit, OnDestroy {
 
   private salvarHistoricoChat(): void {
     if (!this.chaveHistoricoChat) return;
-    const mensagens = this.mensagensChat().slice(1).map(({ role, texto, imagemUrl }) => ({
+    const mensagens = this.mensagensChat().slice(1).map(({ role, texto, imagemUrl, horario }) => ({
       role,
       texto: imagemUrl
         ? `${texto}${texto ? '\n' : ''}[Imagem enviada]`
         : texto,
+      ...(typeof horario === 'number' ? { horario } : {}),
     })).filter(({ texto }) => texto.trim().length > 0);
     try {
       if (mensagens.length) {
