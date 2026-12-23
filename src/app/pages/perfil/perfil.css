@@ -52,7 +52,7 @@
   text-decoration: none;
 }
 
-.logo-icon { font-size: 25px; }
+.logo-icon { width: 32px; height: 32px; object-fit: contain; }
 .navbar-actions { display: flex; align-items: center; gap: 10px; }
 
 .profile-main {

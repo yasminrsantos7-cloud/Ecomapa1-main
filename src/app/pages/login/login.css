@@ -87,8 +87,12 @@
 }
 
 .brand-logo {
-  font-size: 42px;
-  line-height: 1;
+  line-height: 0;
+}
+.brand-logo img {
+  width: 64px;
+  height: 64px;
+  object-fit: contain;
 }
 
 .brand-name {
