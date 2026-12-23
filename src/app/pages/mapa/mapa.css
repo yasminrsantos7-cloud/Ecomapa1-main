@@ -1224,7 +1224,7 @@ body app-mapa .recolher-lista {
   }
 
   app-mapa .mapa-container {
-    padding: 20px 14px 74px;
+    padding: 20px 14px 24px;
   }
 
   app-mapa .header-mapa {
@@ -1336,7 +1336,7 @@ body app-mapa .recolher-lista {
 
 @media (max-width: 480px) {
   app-mapa .mapa-container {
-    padding: 16px 12px 72px;
+    padding: 16px 12px 20px;
   }
 
   app-mapa .navbar {
