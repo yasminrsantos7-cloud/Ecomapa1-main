@@ -2,7 +2,7 @@ const LOCAL_API_ORIGIN = 'http://localhost:3000';
 
 /**
  * In production, API paths stay on the frontend origin and are forwarded by
- * Vercel to the Monster API. This keeps the session cookie first-party.
+ * Vercel to the Render API. This keeps the session cookie first-party.
  */
 export function apiUrl(path: string): string {
   const normalizedPath = path.startsWith('/') ? path : `/${path}`;

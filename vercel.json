@@ -9,7 +9,7 @@
           "value": "ecomapaia.vercel.app"
         }
       ],
-      "destination": "https://ecomapa-api.doasp.net/api/:path*"
+      "destination": "https://ecomapa-api-ahfg.onrender.com/api/:path*"
     }
   ]
 }
