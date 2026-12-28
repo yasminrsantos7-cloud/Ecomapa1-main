@@ -15,10 +15,7 @@
         <app-account-menu></app-account-menu>
         <button type="button" class="btn-sair" (click)="sair()" title="Sair do sistema">
           Sair
-        </button>
-      } @else {
-        <a class="menu-login-link btn-login-topo" routerLink="/login">Login</a>
-      }
+        </button> }
       <app-theme-switch></app-theme-switch>
     </div>
   </header>
@@ -45,9 +42,6 @@
             {{ item.rotulo }}
           </a>
         </li>
-        @if (!auth.autenticado()) {
-          <li><a class="menu-login-link" routerLink="/login" (click)="fecharMenu()">Login</a></li>
-        }
       </ul>
     </nav>
 
