@@ -1042,3 +1042,66 @@ body app-mapa .chip-item.ativo .chip-icone .material-symbols-outlined {
 	color: var(--cor-categoria) !important;
 	-webkit-text-fill-color: var(--cor-categoria) !important;
 }
+
+/* Cabeçalho no mobile: logo à esquerda e botões à direita, sem sobreposição.
+   A logo é centralizada no desktop (body .navbar .logo acima); em telas
+   estreitas isso fazia Login/Sair/tema ficarem sobre o nome EcoMapa. */
+@media (max-width: 768px) {
+body .navbar .logo {
+position: static !important;
+top: auto !important;
+left: auto !important;
+transform: none !important;
+flex: 0 1 auto;
+min-width: 0;
+margin-right: auto;
+}
+
+body .navbar .logo-text {
+font-size: 16px;
+white-space: nowrap;
+}
+
+body .navbar .logo-icon {
+flex: 0 0 auto;
+}
+
+body .navbar .navbar-left {
+flex: 0 1 auto;
+min-width: 0;
+margin-right: auto;
+}
+
+body .navbar .navbar-brand {
+gap: 8px;
+min-width: 0;
+}
+
+body .navbar .navbar-actions,
+body .navbar .navbar-right {
+position: static !important;
+right: auto !important;
+flex: 0 0 auto;
+margin-left: auto;
+}
+
+body .navbar .navbar-actions .btn-login-topo,
+body .navbar .navbar-right .btn-login-topo,
+body .navbar .btn-sair {
+flex: 0 0 auto;
+padding: 0.4rem 0.7rem;
+font-size: 13px;
+white-space: nowrap;
+}
+}
+
+@media (max-width: 420px) {
+body .navbar .logo-text {
+font-size: 15px;
+}
+
+body .navbar .logo-icon {
+width: 26px;
+height: 26px;
+}
+}
