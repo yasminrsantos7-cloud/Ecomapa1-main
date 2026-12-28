@@ -14,6 +14,21 @@
 	border-radius: 8px;
 }
 
+.btn-login-topo {
+	display: inline-flex;
+	align-items: center;
+	padding: 0.45rem 0.9rem;
+	border-radius: 999px;
+	background: var(--primary);
+	color: var(--primary-contrast);
+	text-decoration: none;
+}
+
+.btn-login-topo:hover {
+	background: var(--primary-strong);
+	color: var(--primary-contrast);
+}
+
 :root {
 	color-scheme: light;
 	--bg: #f8f2d7;
