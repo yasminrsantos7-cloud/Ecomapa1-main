@@ -9,6 +9,7 @@
       <a *ngFor="let item of menuCabecalho" [routerLink]="item.link">
         {{ item.rotulo }}
       </a>
+      <a class="menu-login-link" routerLink="/login">Login</a>
     </nav>
     <div class="navbar-actions">
       <app-theme-switch></app-theme-switch>

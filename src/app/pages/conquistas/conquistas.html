@@ -7,13 +7,11 @@
     <div class="navbar-actions">
       @if (auth.autenticado()) {
         <app-account-menu></app-account-menu>
-      }
-      <app-theme-switch></app-theme-switch>
-      @if (auth.autenticado()) {
         <button type="button" class="btn-sair" (click)="sair()" title="Sair do sistema">
           Sair
         </button>
       }
+      <app-theme-switch></app-theme-switch>
     </div>
   </header>
 
@@ -36,6 +34,9 @@
             {{ item.rotulo }}
           </a>
         </li>
+        @if (!auth.autenticado()) {
+          <li><a class="menu-login-link" routerLink="/login" (click)="fecharMenu()">Login</a></li>
+        }
       </ul>
     </nav>
 

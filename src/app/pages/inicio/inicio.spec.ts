@@ -62,12 +62,22 @@ describe('Inicio', () => {
     fixture.detectChanges();
     expect(cabecalho.querySelector('app-account-menu .account-trigger')).not.toBeNull();
     expect(cabecalho.querySelector('.btn-sair')).not.toBeNull();
+    // Sair fica imediatamente à esquerda do botão de modo escuro
+    const ordem = Array.from(cabecalho.querySelectorAll('.btn-sair, app-theme-switch'))
+      .map((el) => el.classList.contains('btn-sair') ? 'sair' : 'tema');
+    expect(ordem).toEqual(['sair', 'tema']);
+    expect(cabecalho.querySelector('.menu-login-link')).toBeNull();
 
     autenticado.set(false);
     fixture.detectChanges();
     expect(cabecalho.querySelector('app-account-menu')).toBeNull();
     expect(cabecalho.querySelector('.btn-sair')).toBeNull();
     expect(cabecalho.querySelector('app-theme-switch')).not.toBeNull();
+    // Sem sessão, o Login aparece dentro do menu lateral
+    const login = fixture.nativeElement.querySelector('.sidebar-nav .menu-login-link') as HTMLAnchorElement | null;
+    expect(login).not.toBeNull();
+    expect(login?.getAttribute('href')).toContain('/login');
+    expect(login?.textContent?.trim()).toBe('Login');
   });
 
   it('deve incluir medicamentos e pilhas/baterias nas categorias', () => {

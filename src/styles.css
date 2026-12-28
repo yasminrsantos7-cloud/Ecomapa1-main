@@ -2,6 +2,18 @@
 @import './app/pages/mapa/mapa.css';
 @import 'leaflet/dist/leaflet.css';
 
+/* Item Login dentro do menu lateral e do menu superior */
+.menu-login-link {
+	font-weight: 700;
+	color: var(--primary-strong);
+}
+
+.sidebar-nav .menu-login-link {
+	background: var(--surface-2);
+	border: 1px solid var(--border);
+	border-radius: 8px;
+}
+
 :root {
 	color-scheme: light;
 	--bg: #f8f2d7;
