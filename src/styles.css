@@ -15,19 +15,25 @@
 	color: var(--primary-strong);
 }
 
-.btn-login-topo {
+.navbar .btn-login-topo,
+.navbar-right .btn-login-topo,
+.navbar-actions .btn-login-topo,
+a.btn-login-topo.menu-login-link {
 	display: inline-flex;
 	align-items: center;
 	padding: 0.45rem 0.9rem;
 	border-radius: 999px;
 	background: var(--primary);
-	color: #f8f2d7;
+	color: #f8f2d7 !important;
 	text-decoration: none;
 }
 
-.btn-login-topo:hover {
+.navbar .btn-login-topo:hover,
+.navbar-right .btn-login-topo:hover,
+.navbar-actions .btn-login-topo:hover,
+a.btn-login-topo.menu-login-link:hover {
 	background: var(--primary-strong);
-	color: #f8f2d7;
+	color: #f8f2d7 !important;
 }
 
 :root {
