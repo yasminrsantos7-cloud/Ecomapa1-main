@@ -9,7 +9,10 @@
         <app-account-menu></app-account-menu>
         <button type="button" class="btn-sair" (click)="sair()" title="Sair do sistema">
           Sair
-        </button> }
+        </button>
+      } @else {
+        <a class="menu-login-link btn-login-topo" routerLink="/login">Login</a>
+      }
       <app-theme-switch></app-theme-switch>
     </div>
   </header>

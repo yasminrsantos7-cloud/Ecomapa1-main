@@ -73,9 +73,12 @@ describe('Inicio', () => {
     expect(cabecalho.querySelector('app-account-menu')).toBeNull();
     expect(cabecalho.querySelector('.btn-sair')).toBeNull();
     expect(cabecalho.querySelector('app-theme-switch')).not.toBeNull();
-    // Sem sessão, o Login não aparece mais dentro do menu
+    // Sem sessão, o Login volta no cabeçalho, mas não dentro do menu lateral
+    const loginCabecalho = cabecalho.querySelector('.btn-login-topo') as HTMLAnchorElement | null;
+    expect(loginCabecalho).not.toBeNull();
+    expect(loginCabecalho?.getAttribute('href')).toContain('/login');
+    expect(loginCabecalho?.textContent?.trim()).toBe('Login');
     expect(fixture.nativeElement.querySelector('.sidebar-nav .menu-login-link')).toBeNull();
-    expect(cabecalho.querySelector('.menu-login-link')).toBeNull();
   });
 
   it('deve incluir medicamentos e pilhas/baterias nas categorias', () => {
