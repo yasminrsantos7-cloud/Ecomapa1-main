@@ -209,6 +209,39 @@ export class AnalisarResiduo implements OnInit, OnDestroy {
     this.limparFotoChatPendente();
   }
 
+  baixarFotoChat(): void {
+    const foto = this.fotoChat();
+    if (!foto) return;
+    this.baixarArquivo(foto);
+  }
+
+  baixarFotoDaMensagem(url: string | undefined): void {
+    if (!url) return;
+    const link = document.createElement('a');
+    link.href = url;
+    link.download = `foto-residuo-${Date.now()}.jpg`;
+    document.body.appendChild(link);
+    link.click();
+    link.remove();
+  }
+
+  baixarPreviaAnalise(): void {
+    const arquivo = this.arquivoSelecionado();
+    if (!arquivo) return;
+    this.baixarArquivo(arquivo);
+  }
+
+  private baixarArquivo(arquivo: File): void {
+    const url = URL.createObjectURL(arquivo);
+    const link = document.createElement('a');
+    link.href = url;
+    link.download = arquivo.name || `foto-residuo-${Date.now()}.jpg`;
+    document.body.appendChild(link);
+    link.click();
+    link.remove();
+    window.setTimeout(() => URL.revokeObjectURL(url), 1000);
+  }
+
   async abrirCamera(): Promise<void> {
     this.erro.set('');
     if (!navigator.mediaDevices?.getUserMedia) {

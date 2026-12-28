@@ -206,6 +206,56 @@
   object-fit: contain;
 }
 
+.btn-baixar-foto {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 36px;
+  padding: 7px 12px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--primary);
+  color: var(--primary-contrast);
+  cursor: pointer;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.btn-baixar-foto:hover {
+  background: var(--primary-strong);
+}
+
+.btn-baixar-foto:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+}
+
+.btn-baixar-foto .material-symbols-outlined {
+  font-size: 19px;
+}
+
+.mensagem-chat .btn-baixar-foto {
+  margin-bottom: 8px;
+}
+
+.btn-baixar-anexo {
+  position: absolute;
+  left: 0;
+  bottom: -14px;
+  box-shadow: var(--shadow);
+}
+
+.anexo-pendente {
+  margin-bottom: 22px;
+}
+
+.btn-baixar-analise {
+  margin: 0 8px 16px 0;
+  vertical-align: middle;
+}
+
 .chat-digitando {
   align-self: flex-start;
   margin: 0;

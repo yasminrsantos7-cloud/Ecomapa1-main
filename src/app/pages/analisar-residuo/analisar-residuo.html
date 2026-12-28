@@ -60,6 +60,16 @@
             <article class="mensagem-chat" [class.mensagem-usuario]="mensagem.role === 'user'">
               @if (mensagem.imagemUrl) {
                 <img class="imagem-mensagem" [src]="mensagem.imagemUrl" alt="Foto enviada na conversa" />
+                <button
+                  class="btn-baixar-foto"
+                  type="button"
+                  (click)="baixarFotoDaMensagem(mensagem.imagemUrl)"
+                  aria-label="Baixar foto enviada"
+                  title="Baixar foto"
+                >
+                  <span class="material-symbols-outlined" aria-hidden="true">download</span>
+                  Baixar foto
+                </button>
               }
               @if (mensagem.texto) {
                 <p>{{ mensagem.texto }}</p>
@@ -87,6 +97,16 @@
                 (click)="removerFotoChat()"
                 aria-label="Remover foto anexada"
               >&times;</button>
+              <button
+                class="btn-baixar-foto btn-baixar-anexo"
+                type="button"
+                (click)="baixarFotoChat()"
+                aria-label="Baixar foto da câmera"
+                title="Baixar foto da câmera"
+              >
+                <span class="material-symbols-outlined" aria-hidden="true">download</span>
+                Baixar foto
+              </button>
             </div>
           }
           <div class="chat-barra">
@@ -192,6 +212,17 @@
         <img [src]="url" alt="Pré-visualização do resíduo selecionado" />
         <figcaption>Confira a foto antes de enviar para análise.</figcaption>
       </figure>
+
+      <button
+        class="btn-baixar-foto btn-baixar-analise"
+        type="button"
+        (click)="baixarPreviaAnalise()"
+        aria-label="Baixar foto tirada pela câmera"
+        title="Baixar foto"
+      >
+        <span class="material-symbols-outlined" aria-hidden="true">download</span>
+        Baixar foto
+      </button>
 
       <button
         class="btn-analisar"
