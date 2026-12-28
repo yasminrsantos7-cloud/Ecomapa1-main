@@ -18,6 +18,15 @@ export type Badge = BadgeProgresso;
 export type HistoricoDescarte = RegistroProgresso;
 export type PerfilUsuario = PerfilProgresso;
 
+// Metas das medalhas. Os valores foram aumentados para que as conquistas
+// exijam mais esforço: antes bastavam 500 pontos, 10 descartes e o nível 5
+// com 1.000 pontos, o que era alcançado muito rápido.
+export const META_PRIMEIRO_PASSO_DESCARTES = 1;
+export const META_AMIGO_PONTOS = 2000;
+export const META_GUARDIAO_DESCARTES = 25;
+export const META_EMBAIXADOR_NIVEL = 10;
+export const META_EMBAIXADOR_PONTOS = 5000;
+
 @Component({
   selector: 'app-conquistas',
   standalone: true,
@@ -100,28 +109,28 @@ export class Conquistas implements OnInit {
     {
       id: '1',
       titulo: 'Primeiro Passo',
-      descricao: 'Realize o seu 1º descarte no aplicativo.',
+      descricao: `Realize o seu ${META_PRIMEIRO_PASSO_DESCARTES}º descarte no aplicativo.`,
       desbloqueado: false,
       progresso: 0
     },
     {
       id: '2',
       titulo: 'Amigo do Meio Ambiente',
-      descricao: 'Acumule 500 pontos em descartes.',
+      descricao: `Acumule ${META_AMIGO_PONTOS.toLocaleString('pt-BR')} pontos em descartes.`,
       desbloqueado: false,
       progresso: 0
     },
     {
       id: '3',
       titulo: 'Guardião da Natureza',
-      descricao: 'Realize 10 descartes de resíduos.',
+      descricao: `Realize ${META_GUARDIAO_DESCARTES} descartes de resíduos.`,
       desbloqueado: false,
       progresso: 0
     },
     {
       id: '4',
       titulo: 'Embaixador da Reciclagem',
-      descricao: 'Alcance o nível 5 e acumule 1.000 pontos.',
+      descricao: `Alcance o nível ${META_EMBAIXADOR_NIVEL} e acumule ${META_EMBAIXADOR_PONTOS.toLocaleString('pt-BR')} pontos.`,
       desbloqueado: false,
       progresso: 0
     }
@@ -195,39 +204,55 @@ export class Conquistas implements OnInit {
   atualizarBadges(): void {
     const b1 = this.badges.find(b => b.id === '1');
     if (b1) {
-      b1.progresso = Math.min((this.perfil.totalDescartes / 1) * 100, 100);
-      if (this.perfil.totalDescartes >= 1 && !b1.desbloqueado) {
+      b1.progresso = Math.min((this.perfil.totalDescartes / META_PRIMEIRO_PASSO_DESCARTES) * 100, 100);
+      const atingiu = this.perfil.totalDescartes >= META_PRIMEIRO_PASSO_DESCARTES;
+      if (atingiu && !b1.desbloqueado) {
         b1.desbloqueado = true;
         b1.dataDesbloqueio = new Date().toLocaleDateString('pt-BR');
+      } else if (!atingiu) {
+        b1.desbloqueado = false;
+        delete b1.dataDesbloqueio;
       }
     }
 
     const b2 = this.badges.find(b => b.id === '2');
     if (b2) {
-      b2.progresso = Math.min((this.perfil.pontosAcumulados / 500) * 100, 100);
-      if (this.perfil.pontosAcumulados >= 500 && !b2.desbloqueado) {
+      b2.progresso = Math.min((this.perfil.pontosAcumulados / META_AMIGO_PONTOS) * 100, 100);
+      const atingiu = this.perfil.pontosAcumulados >= META_AMIGO_PONTOS;
+      if (atingiu && !b2.desbloqueado) {
         b2.desbloqueado = true;
         b2.dataDesbloqueio = new Date().toLocaleDateString('pt-BR');
+      } else if (!atingiu) {
+        b2.desbloqueado = false;
+        delete b2.dataDesbloqueio;
       }
     }
 
     const b3 = this.badges.find(b => b.id === '3');
     if (b3) {
-      b3.progresso = Math.min((this.perfil.totalDescartes / 10) * 100, 100);
-      if (this.perfil.totalDescartes >= 10 && !b3.desbloqueado) {
+      b3.progresso = Math.min((this.perfil.totalDescartes / META_GUARDIAO_DESCARTES) * 100, 100);
+      const atingiu = this.perfil.totalDescartes >= META_GUARDIAO_DESCARTES;
+      if (atingiu && !b3.desbloqueado) {
         b3.desbloqueado = true;
         b3.dataDesbloqueio = new Date().toLocaleDateString('pt-BR');
+      } else if (!atingiu) {
+        b3.desbloqueado = false;
+        delete b3.dataDesbloqueio;
       }
     }
 
     const b4 = this.badges.find(b => b.id === '4');
     if (b4) {
-      const progNivel = (this.perfil.nivel / 5) * 50;
-      const progPontos = (this.perfil.pontosAcumulados / 1000) * 50;
+      const progNivel = (this.perfil.nivel / META_EMBAIXADOR_NIVEL) * 50;
+      const progPontos = (this.perfil.pontosAcumulados / META_EMBAIXADOR_PONTOS) * 50;
       b4.progresso = Math.min(Math.round(progNivel + progPontos), 100);
-      if (this.perfil.nivel >= 5 && this.perfil.pontosAcumulados >= 1000 && !b4.desbloqueado) {
+      const atingiu = this.perfil.nivel >= META_EMBAIXADOR_NIVEL && this.perfil.pontosAcumulados >= META_EMBAIXADOR_PONTOS;
+      if (atingiu && !b4.desbloqueado) {
         b4.desbloqueado = true;
         b4.dataDesbloqueio = new Date().toLocaleDateString('pt-BR');
+      } else if (!atingiu) {
+        b4.desbloqueado = false;
+        delete b4.dataDesbloqueio;
       }
     }
   }
@@ -263,13 +288,13 @@ export class Conquistas implements OnInit {
   progressoDaConquista(badge: Badge): string {
     switch (badge.id) {
       case '1':
-        return `${this.perfil.totalDescartes}/1 descarte`;
+        return `${this.perfil.totalDescartes}/${META_PRIMEIRO_PASSO_DESCARTES} descarte`;
       case '2':
-        return `${this.perfil.pontosAcumulados}/500 pontos`;
+        return `${this.perfil.pontosAcumulados}/${META_AMIGO_PONTOS.toLocaleString('pt-BR')} pontos`;
       case '3':
-        return `${this.perfil.totalDescartes}/10 descartes`;
+        return `${this.perfil.totalDescartes}/${META_GUARDIAO_DESCARTES} descartes`;
       case '4':
-        return `Nível ${this.perfil.nivel}/5; ${this.perfil.pontosAcumulados}/1.000 pontos`;
+        return `Nível ${this.perfil.nivel}/${META_EMBAIXADOR_NIVEL}; ${this.perfil.pontosAcumulados}/${META_EMBAIXADOR_PONTOS.toLocaleString('pt-BR')} pontos`;
       default:
         return `${badge.progresso}%`;
     }
@@ -278,17 +303,17 @@ export class Conquistas implements OnInit {
   faltaParaConquista(badge: Badge): string {
     switch (badge.id) {
       case '1': {
-        const faltam = Math.max(0, 1 - this.perfil.totalDescartes);
+        const faltam = Math.max(0, META_PRIMEIRO_PASSO_DESCARTES - this.perfil.totalDescartes);
         return `${faltam} descarte${faltam === 1 ? '' : 's'}`;
       }
       case '2':
-        return `${Math.max(0, 500 - this.perfil.pontosAcumulados)} pontos`;
+        return `${Math.max(0, META_AMIGO_PONTOS - this.perfil.pontosAcumulados).toLocaleString('pt-BR')} pontos`;
       case '3': {
-        const faltam = Math.max(0, 10 - this.perfil.totalDescartes);
+        const faltam = Math.max(0, META_GUARDIAO_DESCARTES - this.perfil.totalDescartes);
         return `${faltam} descarte${faltam === 1 ? '' : 's'}`;
       }
       case '4':
-        return `${Math.max(0, 5 - this.perfil.nivel)} níveis e ${Math.max(0, 1000 - this.perfil.pontosAcumulados)} pontos`;
+        return `${Math.max(0, META_EMBAIXADOR_NIVEL - this.perfil.nivel)} níveis e ${Math.max(0, META_EMBAIXADOR_PONTOS - this.perfil.pontosAcumulados).toLocaleString('pt-BR')} pontos`;
       default:
         return 'meta não cadastrada';
     }
@@ -309,6 +334,18 @@ export class Conquistas implements OnInit {
     this.perfil = dados.perfil;
     this.badges = dados.badges;
     this.historico = dados.historico;
+    // Sincroniza descrições e desbloqueios já salvos com as metas atuais,
+    // para que medalhas antigas não permaneçam fáceis após o aumento.
+    const descricoes: Record<string, string> = {
+      '1': `Realize o seu ${META_PRIMEIRO_PASSO_DESCARTES}º descarte no aplicativo.`,
+      '2': `Acumule ${META_AMIGO_PONTOS.toLocaleString('pt-BR')} pontos em descartes.`,
+      '3': `Realize ${META_GUARDIAO_DESCARTES} descartes de resíduos.`,
+      '4': `Alcance o nível ${META_EMBAIXADOR_NIVEL} e acumule ${META_EMBAIXADOR_PONTOS.toLocaleString('pt-BR')} pontos.`,
+    };
+    for (const badge of this.badges) {
+      if (descricoes[badge.id]) badge.descricao = descricoes[badge.id];
+    }
+    this.atualizarBadges();
   }
 
   resetarProgresso(): void {
