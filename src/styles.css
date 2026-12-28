@@ -12,6 +12,7 @@
 	background: var(--surface-2);
 	border: 1px solid var(--border);
 	border-radius: 8px;
+	color: var(--primary-strong);
 }
 
 .btn-login-topo {
@@ -20,13 +21,13 @@
 	padding: 0.45rem 0.9rem;
 	border-radius: 999px;
 	background: var(--primary);
-	color: var(--primary-contrast);
+	color: #f8f2d7;
 	text-decoration: none;
 }
 
 .btn-login-topo:hover {
 	background: var(--primary-strong);
-	color: var(--primary-contrast);
+	color: #f8f2d7;
 }
 
 :root {
