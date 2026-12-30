@@ -1395,7 +1395,6 @@ body app-mapa .recolher-lista {
   }
 }
 
-/* Estado sem categoria selecionada: exibe a orientação sem o cartão tracejado. */
 app-mapa .empty-points.empty-selection {
   min-height: 0;
   padding: 12px;

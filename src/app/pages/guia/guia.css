@@ -9,7 +9,6 @@
   color: var(--text);
 }
 
-/* ---------- Navbar e menu ---------- */
 .navbar {
   position: relative;
   display: flex;
@@ -113,7 +112,6 @@
   transition: background-color 0.2s ease;
 }
 
-/* corrigido: antes o hover usava a mesma cor do fundo e não aparecia */
 .sidebar-nav a:hover {
   background-color: var(--surface-2);
 }
@@ -133,7 +131,6 @@
   pointer-events: auto;
 }
 
-/* ---------- Página Guia ---------- */
 .guia-container {
   max-width: 1000px;
   margin: 0 auto;
@@ -451,7 +448,6 @@
   cursor: pointer;
 }
 
-/* ---------- Responsivo ---------- */
 @media (max-width: 767px) {
   .navbar {
     height: 72px;

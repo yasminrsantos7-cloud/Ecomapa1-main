@@ -23,7 +23,6 @@ export class AuthService {
   readonly autenticado = computed(() => this.usuarioSignal() !== null);
 
   constructor() {
-    // Contas do protótipo antigo incluíam senhas em claro; não migrar esses dados.
     localStorage.removeItem('usuario_cadastrado');
   }
 

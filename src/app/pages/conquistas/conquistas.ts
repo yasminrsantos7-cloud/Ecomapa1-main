@@ -18,9 +18,6 @@ export type Badge = BadgeProgresso;
 export type HistoricoDescarte = RegistroProgresso;
 export type PerfilUsuario = PerfilProgresso;
 
-// Metas das medalhas. Os valores foram aumentados para que as conquistas
-// exijam mais esforço: antes bastavam 500 pontos, 10 descartes e o nível 5
-// com 1.000 pontos, o que era alcançado muito rápido.
 export const META_PRIMEIRO_PASSO_DESCARTES = 1;
 export const META_AMIGO_PONTOS = 2000;
 export const META_GUARDIAO_DESCARTES = 25;
@@ -334,8 +331,6 @@ export class Conquistas implements OnInit {
     this.perfil = dados.perfil;
     this.badges = dados.badges;
     this.historico = dados.historico;
-    // Sincroniza descrições e desbloqueios já salvos com as metas atuais,
-    // para que medalhas antigas não permaneçam fáceis após o aumento.
     const descricoes: Record<string, string> = {
       '1': `Realize o seu ${META_PRIMEIRO_PASSO_DESCARTES}º descarte no aplicativo.`,
       '2': `Acumule ${META_AMIGO_PONTOS.toLocaleString('pt-BR')} pontos em descartes.`,

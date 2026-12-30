@@ -36,7 +36,6 @@ async function hashPassword(password) {
 async function verifyPassword(password, storedHash) {
   const [saltHex, expectedHex] = String(storedHash || '').split(':');
   if (!/^[a-f\d]{32}$/i.test(saltHex || '') || !/^[a-f\d]{128}$/i.test(expectedHex || '')) {
-    // Keep the work factor similar for unknown accounts without exposing whether an email exists.
     const fakeSalt = Buffer.alloc(16);
     await scrypt(typeof password === 'string' ? password : '', fakeSalt, 64, { N: 16384, r: 8, p: 1, maxmem: 64 * 1024 * 1024 });
     return false;

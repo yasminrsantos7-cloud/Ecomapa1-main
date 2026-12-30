@@ -1,8 +1,6 @@
-/* Estilos globais da aplicação Angular. */
 @import './app/pages/mapa/mapa.css';
 @import 'leaflet/dist/leaflet.css';
 
-/* Botão Login no cabeçalho (menu superior) */
 .navbar .btn-login-topo,
 .navbar-right .btn-login-topo,
 .navbar-actions .btn-login-topo,
@@ -971,7 +969,6 @@ body .comparison-close {
 	}
 }
 
-/* Garante texto bege em componentes verdes, prevalecendo sobre CSS local de cada página. */
 body :is(
 	.botao-identificar, .menu-toggle-btn, .btn-reciclar, .btn-cta, .btn-submit,
 	.btn-rota-lg, .btn-rota:hover, .btn-analisar, .seletor-foto, .camera-capturar,
@@ -989,7 +986,6 @@ body :is(
 	color: var(--primary-contrast) !important;
 }
 
-/* O login mantém um único cartão externo, sem painel/sombra duplicados no formulário. */
 body .login-container .login-form-container,
 body .login-container .login-form {
 	border: 0 !important;
@@ -997,14 +993,12 @@ body .login-container .login-form {
 	box-shadow: none !important;
 }
 
-/* A Guia mantém o cartão da seção, sem um segundo painel envolvendo ícone e etapas. */
 body .passo-a-passo-section .conteudo-fluxo {
 	border: 0 !important;
 	background: transparent !important;
 	box-shadow: none !important;
 }
 
-/* A lista vazia do mapa não deve parecer um cartão branco alto. */
 body app-mapa .lista-pontos.lista-vazia {
 	min-height: 0;
 	max-height: none;
@@ -1018,7 +1012,6 @@ body app-mapa .lista-pontos.lista-vazia::before {
 	display: none;
 }
 
-/* Mantém o texto e o ícone de Como chegar legíveis sobre o botão verde. */
 body app-mapa .card-ponto .btn-rota,
 body app-mapa .card-ponto .btn-rota:hover,
 body app-mapa .card-ponto .btn-rota:focus-visible {
@@ -1032,7 +1025,6 @@ body app-mapa .card-ponto .btn-rota .material-symbols-outlined {
 	-webkit-text-fill-color: var(--primary-contrast) !important;
 }
 
-/* No filtro ativo, preserve o ícone colorido sobre um disco bege de alto contraste. */
 body app-mapa .chip-item.ativo .chip-icone {
 	background-color: var(--primary-contrast) !important;
 	color: var(--cor-categoria) !important;
@@ -1043,9 +1035,6 @@ body app-mapa .chip-item.ativo .chip-icone .material-symbols-outlined {
 	-webkit-text-fill-color: var(--cor-categoria) !important;
 }
 
-/* Cabeçalho no mobile: logo à esquerda e botões à direita, sem sobreposição.
-   A logo é centralizada no desktop (body .navbar .logo acima); em telas
-   estreitas isso fazia Login/Sair/tema ficarem sobre o nome EcoMapa. */
 @media (max-width: 768px) {
 body .navbar .logo {
 position: static !important;

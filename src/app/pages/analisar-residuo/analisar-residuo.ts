@@ -409,7 +409,6 @@ export class AnalisarResiduo implements OnInit, OnDestroy {
       formData.append('latitude', String(localizacao.latitude));
       formData.append('longitude', String(localizacao.longitude));
     }
-    // Mantém o histórico completo na interface, mas limita o contexto enviado à API.
     formData.append('historico', JSON.stringify(
       historico.slice(-8).map(({ role, texto: conteudo }) => ({ role, text: conteudo })),
     ));
@@ -579,7 +578,6 @@ export class AnalisarResiduo implements OnInit, OnDestroy {
       }));
       if (mensagens.length) this.mensagensChat.set([this.mensagemInicialChat, ...mensagens]);
     } catch {
-      // Ignora dados locais corrompidos ou indisponibilidade do armazenamento do navegador.
     }
   }
 
@@ -599,7 +597,6 @@ export class AnalisarResiduo implements OnInit, OnDestroy {
         localStorage.removeItem(this.chaveHistoricoChat);
       }
     } catch {
-      // A indisponibilidade ou quota local não deve impedir o uso do chat.
     }
   }
 

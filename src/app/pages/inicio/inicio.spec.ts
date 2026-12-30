@@ -62,7 +62,6 @@ describe('Inicio', () => {
     fixture.detectChanges();
     expect(cabecalho.querySelector('app-account-menu .account-trigger')).not.toBeNull();
     expect(cabecalho.querySelector('.btn-sair')).not.toBeNull();
-    // Sair fica imediatamente à esquerda do botão de modo escuro
     const ordem = Array.from(cabecalho.querySelectorAll('.btn-sair, app-theme-switch'))
       .map((el) => el.classList.contains('btn-sair') ? 'sair' : 'tema');
     expect(ordem).toEqual(['sair', 'tema']);
@@ -73,7 +72,6 @@ describe('Inicio', () => {
     expect(cabecalho.querySelector('app-account-menu')).toBeNull();
     expect(cabecalho.querySelector('.btn-sair')).toBeNull();
     expect(cabecalho.querySelector('app-theme-switch')).not.toBeNull();
-    // Sem sessão, o Login volta no cabeçalho, mas não dentro do menu lateral
     const loginCabecalho = cabecalho.querySelector('.btn-login-topo') as HTMLAnchorElement | null;
     expect(loginCabecalho).not.toBeNull();
     expect(loginCabecalho?.getAttribute('href')).toContain('/login');
